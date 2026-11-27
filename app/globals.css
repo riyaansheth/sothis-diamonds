@@ -486,7 +486,7 @@
   }
 }
 .loader {
-  animation: loader-bailout 0.5s 9s forwards;
+  animation: loader-bailout 0.5s 2.5s forwards;
 }
 /* The opening waits for the loader: its headline and line start when the page is released, and when
    the loader has already revealed the stone, the opening doesn't reveal it a second time. */

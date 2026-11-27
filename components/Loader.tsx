@@ -15,10 +15,10 @@ const RETURN_MS = 500; // returning visitors: no spin, the stone settles straigh
 const MAX_MS = 1000; // never hold the page longer than this: the opening photo can finish loading behind it
 
 // Runs while the HTML is parsed. Marks the page as having a loader (the opening then skips its own
-// stone reveal, so there's one opening, not two) and releases it after 9 s if the app's JS never runs.
+// stone reveal, so there's one opening, not two) and releases it after 2.5 s if the app's JS is slow or never runs.
 // Also starts the page at the top (no restored scroll position), since scrolling is locked until release,
 // and marks returning visitors (html[data-returning]) before the first paint, for the short version.
-const BOOT = `try{localStorage.getItem("${VISITED}")==="1"&&(document.documentElement.dataset.returning="")}catch(e){}window.__sothisBoot=1;history.scrollRestoration="manual";scrollTo(0,0);document.documentElement.dataset.loader="";setTimeout(function(){document.documentElement.dataset.loaded=""},9000)`;
+const BOOT = `try{localStorage.getItem("${VISITED}")==="1"&&(document.documentElement.dataset.returning="")}catch(e){}window.__sothisBoot=performance.now();history.scrollRestoration="manual";scrollTo(0,0);document.documentElement.dataset.loader="";setTimeout(function(){document.documentElement.dataset.loaded=""},2500)`;
 
 // The loader plays once per full page load of the homepage. Its boot script only runs when it arrives
 // in server HTML (a real page load), never on client-side navigation, so its flag tells the two apart.
@@ -85,7 +85,9 @@ export function Loader({ t }: { t: Dictionary["loader"] }) {
     let last = -1;
     let raf = 0;
     let timer = 0;
-    const start = performance.now();
+    // The clock starts when the loader first painted (the boot script), not when the app took over,
+    // so a slow script download doesn't add to the second.
+    const start = (window as { __sothisBoot?: number }).__sothisBoot ?? performance.now();
     trackProgress((p) => (real = p));
 
     const leave = () => {
@@ -112,7 +114,8 @@ export function Loader({ t }: { t: Dictionary["loader"] }) {
       if (elapsed > MAX_MS) real = 1;
       // The bar follows real progress, paced so it never outruns the reveal, and eases between values.
       const target = Math.min(real, reduce ? 1 : elapsed / reveal);
-      shown += (target - shown) * (reduce ? 1 : 0.12);
+      const late = elapsed > reveal + 100; // the app arrived after the reveal: no catching up
+      shown += (target - shown) * (reduce || late ? 1 : 0.12);
       if (target - shown < 0.002) shown = target;
       fill.current?.style.setProperty("transform", `scaleX(${shown.toFixed(4)})`);
       if (pct.current) pct.current.textContent = `${Math.round(shown * 100)}%`;
@@ -126,7 +129,7 @@ export function Loader({ t }: { t: Dictionary["loader"] }) {
         } else {
           if (settleFrom < 0) settleFrom = Math.ceil(angle / 360) * 360; // finish the current turn
           angle += (settleFrom - angle) * 0.14;
-          if (settleFrom - angle < 0.5) angle = settleFrom;
+          if (late || settleFrom - angle < 0.5) angle = settleFrom;
         }
         spinner.current?.style.setProperty("transform", `rotate(${angle.toFixed(2)}deg)`);
       }
