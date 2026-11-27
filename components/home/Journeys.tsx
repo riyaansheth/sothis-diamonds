@@ -78,6 +78,15 @@ export function SellJourney({ lang, kind }: { lang: Locale; kind: Kind }) {
 
   return (
     <>
+    {/* Quick valuation first: what are you selling */}
+    <section className="wrap py-20 text-center lg:py-28">
+      <RevealHeading lines={[t.quick.title]} className="text-4xl sm:text-5xl" />
+      <p className="mx-auto mt-5 max-w-xl text-platinum-2">{t.quick.body}</p>
+      <div className="mx-auto mt-12 max-w-5xl text-left">
+        <QuickValuation t={quick} action={href("/sell-your-diamond/")} />
+      </div>
+    </section>
+
     {/* 4. How selling works: pinned numeral, steps scroll past */}
     <section className="steps-section border-y border-line">
       <div className="wrap">
@@ -115,15 +124,6 @@ export function SellJourney({ lang, kind }: { lang: Locale; kind: Kind }) {
           </li>
         ))}
       </ul>
-    </section>
-
-    {/* 5. Quick valuation */}
-    <section className="wrap py-28 text-center lg:py-36">
-      <RevealHeading lines={[t.quick.title]} className="text-4xl sm:text-5xl" />
-      <p className="mx-auto mt-5 max-w-xl text-platinum-2">{t.quick.body}</p>
-      <div className="mx-auto mt-12 max-w-5xl text-left">
-        <QuickValuation t={quick} action={href("/sell-your-diamond/")} />
-      </div>
     </section>
 
     {/* 7. Our story */}

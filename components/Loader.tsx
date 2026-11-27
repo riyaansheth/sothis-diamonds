@@ -10,7 +10,7 @@ const STONE = "/media/2026/09/choir-studio/round-7.06ct-F-SI2-transparent-v2.png
 const VISITED = "sothis-visited";
 const STONE_SIZES = "(min-width: 1024px) 60vw, 100vw"; // same as the opening, so it's the same file
 
-const REVEAL_MS = 2300; // the choreography; exits as soon as both this and the real loading are done
+const REVEAL_MS = 1000; // the choreography; exits as soon as both this and the real loading are done
 const RETURN_MS = 500; // returning visitors: no spin, the stone settles straight onto the photo
 const MAX_MS = 8000; // never hold the page longer than this, even if an asset fails
 
@@ -104,7 +104,7 @@ export function Loader({ t }: { t: Dictionary["loader"] }) {
       }
       html.dataset.loaded = ""; // the headline and the rest of the opening start now
       setPhase("leaving");
-      timer = window.setTimeout(() => setPhase("done"), reduce ? 300 : 1400);
+      timer = window.setTimeout(() => setPhase("done"), reduce ? 300 : 800);
     };
 
     const frame = (now: number) => {
@@ -122,7 +122,7 @@ export function Loader({ t }: { t: Dictionary["loader"] }) {
       lastT = now;
       if (!reduce) {
         if (shown < 0.999) {
-          if (!returning) angle += dt * 90; // a quarter turn a second while loading
+          if (!returning) angle += dt * 360; // one turn a second while loading
         } else {
           if (settleFrom < 0) settleFrom = Math.ceil(angle / 360) * 360; // finish the current turn
           angle += (settleFrom - angle) * 0.14;

@@ -74,17 +74,18 @@ export function HomeChoice({ sides }: { sides: [Side, Side] }) {
       <div
         aria-hidden={hidden || undefined}
         data-role={open === side ? "chosen" : hidden ? "other" : undefined}
-        className={`${panel} paths-half home-${s.silk}`}
+        className={`${panel} paths-half home-${s.silk} ${side ? "" : "pt-24 md:pt-12"}`}
       >
         <span aria-hidden className={`paths-bg ${s.silk === "buy" ? "bg-[url(/brand/bg-buy-burgundy.webp)]" : "bg-[url(/brand/bg-sell-black.webp)]"}`} />
         <span aria-hidden className="paths-sheen" />
         <span aria-hidden className="paths-glow" />
-        {/* The piece itself is drawn by PieceLayer over this slot, so it carries on to the next page. */}
-        <div aria-hidden className="paths-window absolute left-1/2 top-[6%] isolate aspect-square w-[min(30rem,80vw)] -translate-x-1/2 md:top-1/2 md:w-[min(30rem,34vw)] md:-translate-y-[72%]">
+        {/* The piece itself is drawn by PieceLayer over this slot, so it carries on to the next page. On phones
+            the slot sits in the flow above the title, so the piece never covers the words. */}
+        <div aria-hidden className="paths-window relative isolate mx-auto mb-auto aspect-square w-[min(14rem,55vw)] md:absolute md:left-1/2 md:top-1/2 md:mb-0 md:w-[min(30rem,34vw)] md:-translate-x-1/2 md:-translate-y-[72%]">
           <div className="pointer-events-none absolute inset-x-[22%] bottom-[16%] h-[14%] rounded-full bg-[radial-gradient(closest-side,rgb(0_0_0/0.35),transparent)] blur-md" />
           <PieceSlot piece={s.piece} className={"bracelet" in s.piece ? "absolute inset-[4%]" : "absolute inset-[12%]"} />
         </div>
-        <span className="relative font-display text-[clamp(3rem,7.5vw,6rem)] leading-none whitespace-nowrap">{s.title}</span>
+        <span className="relative mt-4 font-display text-[clamp(3rem,7.5vw,6rem)] md:mt-0 leading-none whitespace-nowrap">{s.title}</span>
         <span className="relative mt-4 grid max-w-sm text-ink/80">
           <span className={s.after ? "home-before col-start-1 row-start-1" : "col-start-1 row-start-1"}>{s.body}</span>
           {s.after && <span className="home-after col-start-1 row-start-1">{s.after}</span>}

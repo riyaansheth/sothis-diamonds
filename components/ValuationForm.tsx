@@ -47,7 +47,6 @@ function fieldsFor(type: ItemType, t: T, c?: C): Field[] {
         { name: "colour", kind: "select", options: withUnknown(COLOURS) },
         { name: "clarity", kind: "select", options: withUnknown(CLARITY) },
         { name: "report", kind: "select", options: t.choices.report },
-        { name: "stoneColour", kind: "colour" },
       ];
     case "coloured":
       return [
@@ -55,7 +54,6 @@ function fieldsFor(type: ItemType, t: T, c?: C): Field[] {
         { name: "carat", kind: "number" },
         { name: "origin", kind: "text" },
         { name: "report", kind: "select", options: t.choices.report },
-        { name: "stoneColour", kind: "colour" },
       ];
     case "watch":
       return [
