@@ -12,7 +12,7 @@ const STONE_SIZES = "(min-width: 1024px) 60vw, 100vw"; // same as the opening, s
 
 const REVEAL_MS = 1000; // the choreography; exits as soon as both this and the real loading are done
 const RETURN_MS = 500; // returning visitors: no spin, the stone settles straight onto the photo
-const MAX_MS = 8000; // never hold the page longer than this, even if an asset fails
+const MAX_MS = 1000; // never hold the page longer than this: the opening photo can finish loading behind it
 
 // Runs while the HTML is parsed. Marks the page as having a loader (the opening then skips its own
 // stone reveal, so there's one opening, not two) and releases it after 9 s if the app's JS never runs.
