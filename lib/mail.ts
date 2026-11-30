@@ -1,11 +1,14 @@
 import nodemailer from "nodemailer";
+import { site } from "./site";
 
-// Form deliveries to the shop inbox over SMTP (Google Workspace: smtp.gmail.com:465 with an app
-// password). Configured only on the server (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_TO);
-// without them nothing is sent and the forms say so. Never logs the message or the sender's details.
+// Form deliveries to the shop inbox, info@sothisdiamonds.com (where the old site sent every form and
+// order), over SMTP. The login is set only on the server (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS;
+// MAIL_TO overrides the inbox); without it nothing is sent and the forms say so. Never logs the
+// message or the sender's details.
 
-const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_TO } = process.env;
-export const mailConfigured = Boolean(SMTP_HOST && SMTP_USER && SMTP_PASS && MAIL_TO);
+const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
+const MAIL_TO = process.env.MAIL_TO || site.email;
+export const mailConfigured = Boolean(SMTP_HOST && SMTP_USER && SMTP_PASS);
 
 const transport = mailConfigured
   ? nodemailer.createTransport({ host: SMTP_HOST, port: Number(SMTP_PORT || 465), secure: Number(SMTP_PORT || 465) === 465, auth: { user: SMTP_USER, pass: SMTP_PASS } })
