@@ -65,6 +65,9 @@ export async function POST(request: Request) {
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
     body: form({
       mode: "payment",
+      // Always in euros, the shop's currency: no Adaptive Pricing (Stripe converting to the buyer's
+      // currency with a 4% fee on top), whatever the dashboard setting.
+      adaptive_pricing: { enabled: false },
       // Stripe's page in the language the order was placed in (/fr/..., /nl/...); English has no prefix.
       locale: (hasLocale(back.split("/")[1] ?? "") ? back.split("/")[1] : "en") as "en" | "fr" | "nl" | "de" | "it" | "es",
       customer_email: str("email"),
