@@ -25,7 +25,7 @@ export function ProductCard({ product: p, href, t, crop, priority }: { product: 
     <article className="group flex flex-col">
       <div className="relative aspect-square overflow-hidden rounded-sm bg-ivory-deep ring-1 ring-line">
         {p.image ? (
-          <CroppedImage src={mediaUrl(p.image)} alt={name} crop={crop} priority={priority} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
+          <CroppedImage src={mediaUrl(p.image)} alt={name} crop={crop} priority={priority} sizes="(min-width: 1024px) 25vw, 50vw" />
         ) : (
           !p.video && <p className="absolute inset-0 grid place-items-center text-sm text-platinum-2">{t.noPhoto}</p>
         )}
@@ -40,13 +40,13 @@ export function ProductCard({ product: p, href, t, crop, priority }: { product: 
         <WishlistButton id={p.id} t={t} />
       </div>
 
-      <h3 className="mt-5 text-xl">
+      <h3 className="mt-3 text-base leading-tight sm:mt-5 sm:text-xl">
         <Link href={href} className="normal-case hover:text-burgundy">{name}</Link>
       </h3>
       <Specs product={p} t={t} />
-      <p className="mt-auto pt-4 text-lg font-semibold">{p.price ? <Price usd={p.price} /> : null}</p>
+      <p className="mt-auto pt-3 text-base font-semibold sm:pt-4 sm:text-lg">{p.price ? <Price usd={p.price} /> : null}</p>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:mt-4 sm:gap-x-4 sm:gap-y-2 sm:text-sm">
         <CartButton product={p} t={t} />
         <button type="button" onClick={() => setOpen(true)} className="text-platinum-2 underline-offset-4 hover:text-ink hover:underline">
           {t.quickView}
@@ -91,7 +91,7 @@ export function ProductCard({ product: p, href, t, crop, priority }: { product: 
 
 function Specs({ product, t }: { product: Product; t: T }) {
   return (
-    <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm">
+    <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs sm:mt-3 sm:gap-x-6 sm:gap-y-1 sm:text-sm">
       {keySpecs(product).map(([key, value]) => (
         <div key={key} className="contents">
           <dt className="text-platinum-2">{t.specs[key]}</dt>
@@ -137,7 +137,7 @@ export function WishlistButton({ id, t }: { id: number; t: T }) {
       aria-pressed={on}
       aria-label={on ? t.wishlisted : t.wishlist}
       onClick={() => toggle("wishlist", id)}
-      className="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-ivory/70 text-ink backdrop-blur hover:text-burgundy aria-pressed:text-burgundy"
+      className="absolute right-2 top-2 grid size-8 place-items-center sm:right-3 sm:top-3 sm:size-10 rounded-full bg-ivory/70 text-ink backdrop-blur hover:text-burgundy aria-pressed:text-burgundy"
     >
       <svg viewBox="0 0 24 24" className="size-5 stroke-current [stroke-width:1.5]" fill={on ? "currentColor" : "none"} aria-hidden>
         <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />

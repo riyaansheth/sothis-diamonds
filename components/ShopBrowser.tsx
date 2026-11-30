@@ -223,7 +223,7 @@ function ShopView({ items, t, card, params }: Props & { params: URLSearchParams 
         </div>
 
         {shown.length ? (
-          <ul className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-14 xl:grid-cols-3">
             {shown.map((p, i) => (
               <li key={p.id}>
                 <ProductCard product={p} href={p.href} t={card} priority={i < 3} />

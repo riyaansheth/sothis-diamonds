@@ -18,7 +18,7 @@ export function ShopPage({ lang, title, filter, crumbs }: { lang: Locale; title:
     <div className="wrap pb-28 pt-32">
       <Breadcrumbs items={crumbs} />
       <header className="mt-8 max-w-2xl">
-        <RevealHeading lines={[title]} as="h1" className="text-5xl sm:text-6xl" />
+        <RevealHeading lines={[title]} as="h1" className="text-[clamp(2.75rem,12vw,5.25rem)] sm:text-6xl" />
         <p className="mt-4 text-platinum-2">{t.shop.intro}</p>
       </header>
 
