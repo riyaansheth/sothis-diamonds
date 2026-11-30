@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import { CookieBanner } from "@/components/CookieBanner";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PieceLayer } from "@/components/PieceLayer";
 import { WhatsAppChat } from "@/components/WhatsAppChat";
 import { getDictionary, hasLocale, localePath, locales } from "@/lib/i18n";
+import { GOOGLE, bootstrap } from "@/lib/analytics";
 import { businessGraph } from "@/lib/schema";
 import { site } from "@/lib/site";
 import "../globals.css";
@@ -52,6 +54,9 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         <WhatsAppChat t={t.whatsapp} />
         <Footer lang={lang} t={t} />
         <CookieBanner t={t.cookies} policyHref={localePath(lang, "/cookie-policy-sothis-diamonds/")} />
+        {/* Google tag (GA4 + Ads) under Consent Mode: denied until the visitor accepts cookies. */}
+        <Script id="gtag-init" strategy="afterInteractive">{bootstrap}</Script>
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE.tag}`} strategy="afterInteractive" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessGraph(lang)) }} />
       </body>
     </html>

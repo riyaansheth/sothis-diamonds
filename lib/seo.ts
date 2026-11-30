@@ -1,6 +1,7 @@
 import { termBySlug, type Doc } from "./content";
 import { allProducts, mediaUrl, type Product } from "./products";
 import type { Route } from "./routes";
+import { site } from "./site";
 
 // Search titles and descriptions. English copy for now: the other languages reuse it until their
 // dictionaries are translated.
@@ -76,7 +77,7 @@ for (const p of allProducts) nameCounts.set(productSeoName(p), (nameCounts.get(p
 const uniqueName = (p: Product) => (nameCounts.get(productSeoName(p))! > 1 ? `${productSeoName(p)} (${p.sku})` : productSeoName(p));
 
 export function productMeta(p: Product) {
-  const price = p.price ? `$${Math.round(p.price).toLocaleString("en-US")}` : null;
+  const price = p.price ? `€${Math.round(p.price * site.eurPerUsd).toLocaleString("en-IE")}` : null;
   if (isDiamond(p)) {
     const a = p.attributes;
     const facts = [a.cut && `${a.cut} cut`, p.specs.Measurements && `${p.specs.Measurements} mm`].filter(Boolean).join(", ");

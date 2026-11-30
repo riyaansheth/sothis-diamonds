@@ -313,6 +313,8 @@ export const es: Dictionary = {
     consent: "Acepto recibir correos electrónicos de Sothis Diamonds. Puedo darme de baja en cualquier momento.",
     submit: "Suscribirse",
     notLive: "La suscripción aún no está conectada en esta versión de prueba.",
+    subscribed: "Gracias, su suscripción está confirmada.",
+    failed: "Algo ha fallado. Inténtelo de nuevo o escríbanos.",
   },
   closing: {
     title: "¿Piensa vender? Obtenga una valoración experta, gratuita y sin compromiso.",
@@ -709,6 +711,8 @@ export const es: Dictionary = {
     submit: "Enviar mensaje",
     aboutStone: "Sobre la piedra {sku}: ",
     customise: "Me gustaría personalizar {piece} (referencia {sku}). Lo que tengo en mente: ",
+    sentTitle: "Gracias",
+    sentBody: "Su mensaje se ha enviado. Le responderemos personalmente, normalmente en un día laborable.",
     previewTitle: "Su mensaje está listo",
     previewBody: "Esta versión de prueba aún no envía mensajes, así que no se ha enviado nada. Mientras tanto, escriba a {email} o llámenos.",
   },
@@ -725,9 +729,10 @@ export const es: Dictionary = {
     about: "Hola, me interesa {name} (referencia {sku}). ",
   },
   cookies: {
-    text: "Utilizamos cookies para que el sitio funcione y para entender cómo se usa.",
+    text: "Utilizamos cookies para que el sitio funcione y, si acepta, cookies de Google Analytics y Google Ads para medir las visitas y los anuncios.",
     policy: "Política de cookies",
     accept: "Aceptar",
     decline: "Solo las necesarias",
+    settings: "Configuración de cookies",
   },
 };

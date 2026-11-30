@@ -20,6 +20,7 @@ const SHOP = { fr: "boutique", nl: "winkelen", de: "shop", it: "negozio", es: "t
 const nextConfig: NextConfig = {
   // Keep the old site's URLs exactly: every path ends in a slash (/sell-diamond/), as Google has them indexed.
   trailingSlash: true,
+  poweredByHeader: false,
   // deploy.sh builds into a separate folder and swaps it in, so the running site never serves a half-built one.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {
@@ -72,6 +73,19 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        // Baseline security headers on every response. (No strict CSP: the 3D pieces, the Google tag
+        // and Next's inline scripts would each need exceptions; framing and sniffing are what matter here.)
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://checkout.stripe.com" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(self)" },
+        ],
+      },
       {
         // Product photos, stone videos and backgrounds (served as-is, e.g. CSS backgrounds and <video>).
         source: "/media/:path*",

@@ -1,14 +1,16 @@
 import { NextResponse } from "next/server";
+import { sendForm } from "@/lib/mail";
 import { checkPhotos } from "@/lib/photos";
+import { limited } from "@/lib/rateLimit";
 
-// Valuation requests from the sell pages and the calculator. Validates everything server-side.
-// Delivery (email to the gemmologists) isn't wired yet: the response says so, and the form tells the
-// visitor plainly that nothing was sent.
+// Valuation requests from the sell pages and the calculator: validated server-side, then emailed to the
+// shop with the photos (lib/mail). Without mail settings nothing is sent, and the form tells the visitor so.
 
 const TYPES = new Set(["diamond", "coloured", "watch", "antique", "other"]);
 const TEXT_FIELDS = ["carat", "shape", "colour", "stoneColour", "clarity", "report", "stone", "origin", "brand", "model", "reference", "year", "boxPapers", "piece", "era", "mainStones", "hallmarks", "metal", "cut", "condition", "notes", "name", "email", "phone", "country", "contactBy", "lang", "calculator"];
 
 export async function POST(request: Request) {
+  if (limited(request)) return NextResponse.json({ error: "Too many requests." }, { status: 429 });
   let form: FormData;
   try {
     form = await request.formData();
@@ -32,10 +34,12 @@ export async function POST(request: Request) {
   const request_ = Object.fromEntries(TEXT_FIELDS.map((k) => [k, str(k, k === "notes" ? 2000 : 200)]).filter(([, v]) => v));
   const ref = `SD-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 
-  // TODO(delivery): email `request_` and the photos to the gemmologists (provider and inbox to be
-  // decided with the client), then return delivered: true. Until then nothing leaves the server.
-  // Log only non-personal details.
-  console.info(`[valuation] ${ref} type=${type} photos=${photos.length} fields=${Object.keys(request_).length}`);
-
-  return NextResponse.json({ ref, delivered: false });
+  const delivered = await sendForm({
+    subject: `Valuation request ${ref}: ${type}${request_.carat ? ` ${request_.carat} ct` : ""} from ${request_.name}`,
+    replyTo: request_.email,
+    fields: { reference: ref, type, ...request_ },
+    photos,
+  });
+  console.info(`[valuation] ${ref} type=${type} delivered=${delivered} photos=${photos.length} fields=${Object.keys(request_).length}`);
+  return NextResponse.json({ ref, delivered });
 }

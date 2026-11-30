@@ -93,8 +93,9 @@ export function productSchema(p: Product, url: string, description?: string) {
     offers: p.price
       ? {
           "@type": "Offer",
-          price: p.price,
-          priceCurrency: "USD",
+          // Euros, as the page shows by default and checkout charges.
+          price: Math.round(p.price * site.eurPerUsd),
+          priceCurrency: "EUR",
           availability: p.in_stock ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
           itemCondition: "https://schema.org/NewCondition",
           url,

@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Dictionary } from "@/lib/dictionaries/en";
+import { trackPurchase } from "@/lib/analytics";
+import { site } from "@/lib/site";
 import { Price, useStore } from "./Store";
 
 /** What the store pages need from a product; built on the server from the export. */
@@ -106,7 +108,17 @@ export function CheckoutView({ items, t, links }: { items: Item[]; t: T; links: 
   const [limit, setLimit] = useState(0);
   const paid = useSyncExternalStore(noSubscribe, paidSession, () => null);
   useEffect(() => {
-    if (paid && cart.length) clearCart();
+    if (!paid || !cart.length) return;
+    // The order, for Analytics and Ads, once per Stripe session (a reload doesn't count it twice).
+    const bought = byIds(items, cart);
+    const eur = (usd: number) => Math.round(usd * site.eurPerUsd * 100) / 100;
+    trackPurchase({
+      transaction_id: paid,
+      currency: "EUR",
+      value: eur(bought.reduce((sum, i) => sum + i.price, 0)),
+      items: bought.map((i) => ({ item_id: String(i.id), item_name: i.name, price: eur(i.price), quantity: 1 })),
+    });
+    clearCart();
   }, [paid]); // eslint-disable-line react-hooks/exhaustive-deps -- once, on return from Stripe
   const lines = byIds(items, cart).filter((i) => i.inStock);
   if (paid)

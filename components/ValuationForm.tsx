@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Dictionary } from "@/lib/dictionaries/en";
 import { MAX_BYTES, MAX_PHOTOS, PHOTO_ACCEPT, PHOTO_TYPES } from "@/lib/photos";
+import { trackLead } from "@/lib/analytics";
 import { site } from "@/lib/site";
 import { ColourPicker } from "./ColourPicker";
 import { announceStone, StonePreview } from "./StonePreview";
@@ -193,8 +194,10 @@ export function ValuationForm({ t, lang, fixedType, calculator: c }: { t: T; lan
     try {
       const res = await fetch("/api/valuation/", { method: "POST", body });
       if (!res.ok) throw new Error(String(res.status));
-      setResult(await res.json());
+      const data = await res.json();
+      setResult(data);
       setStatus("done");
+      if (data.delivered) trackLead(c ? "calculator" : `valuation_${type}`);
       try {
         sessionStorage.removeItem(DRAFT);
       } catch {}

@@ -14,6 +14,7 @@ import { SellPage } from "@/components/templates/SellPage";
 import { STORE_PAGES, StorePage } from "@/components/templates/StorePage";
 import { ShopPage } from "@/components/templates/ShopPage";
 import { allProducts, displayName, mediaUrl } from "@/lib/products";
+import { PAGE_META_I18N } from "@/lib/seoI18n";
 import { PAGE_META, docMeta, indexable, productImage, productMeta } from "@/lib/seo";
 import { allRoutes, alternates, href, resolve, type Route } from "@/lib/routes";
 
@@ -65,6 +66,16 @@ function titleFor(route: Route) {
   }
 }
 
+/** The label a dictionary gives a site path in its link lists ([label, path] pairs). */
+function linkLabel(dict: unknown, path: string): string | undefined {
+  if (Array.isArray(dict)) {
+    if (dict.length === 2 && dict[1] === path && typeof dict[0] === "string") return dict[0];
+    for (const x of dict) { const hit = linkLabel(x, path); if (hit) return hit; }
+  } else if (dict && typeof dict === "object") {
+    for (const x of Object.values(dict)) { const hit = linkLabel(x, path); if (hit) return hit; }
+  }
+}
+
 export async function generateMetadata({ params }: PageProps<"/[lang]/[...slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
   const found = load(lang, slug);
@@ -75,7 +86,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[...slug]"
   let description = seo.description;
   let image: string | undefined;
 
-  if (route.kind === "page" && PAGE_META[route.slug]) ({ title, description } = PAGE_META[route.slug]);
+  // Legal pages in another language: the name the footer gives them there.
+  if (route.kind === "page" && found.lang !== "en" && LEGAL.includes(route.slug)) {
+    const label = linkLabel(getDictionary(found.lang), `/${route.slug}/`);
+    if (label) title = `${label} | Sothis Diamonds`;
+  }
+  if (route.kind === "page" && PAGE_META[route.slug]) ({ title, description } = (found.lang !== "en" && PAGE_META_I18N[found.lang][route.slug]) || PAGE_META[route.slug]);
   if (route.kind === "product") {
     const p = allProducts.find((x) => x.slug === route.slug);
     if (p) {

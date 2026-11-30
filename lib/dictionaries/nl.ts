@@ -313,6 +313,8 @@ export const nl: Dictionary = {
     consent: "Ik ga akkoord met het ontvangen van e-mails van Sothis Diamonds. Ik kan me op elk moment uitschrijven.",
     submit: "Inschrijven",
     notLive: "Inschrijven is in deze preview nog niet gekoppeld.",
+    subscribed: "Dank u, u bent ingeschreven.",
+    failed: "Er ging iets mis. Probeer het opnieuw of mail ons.",
   },
   closing: {
     title: "Overweegt u te verkopen? Vraag een deskundige taxatie, gratis en zonder verplichting.",
@@ -709,6 +711,8 @@ export const nl: Dictionary = {
     submit: "Bericht versturen",
     aboutStone: "Over steen {sku}: ",
     customise: "Ik wil graag {piece} personaliseren (referentie {sku}). Wat ik in gedachten heb: ",
+    sentTitle: "Dank u",
+    sentBody: "Uw bericht is verzonden. We antwoorden u persoonlijk, meestal binnen één werkdag.",
     previewTitle: "Uw bericht is klaar",
     previewBody: "Deze preview verstuurt nog geen berichten, dus er is niets verzonden. Mail intussen naar {email} of bel ons.",
   },
@@ -725,9 +729,10 @@ export const nl: Dictionary = {
     about: "Hallo, ik heb interesse in {name} (referentie {sku}). ",
   },
   cookies: {
-    text: "We gebruiken cookies om de site te laten werken en om te begrijpen hoe ze wordt gebruikt.",
+    text: "We gebruiken cookies om de site te laten werken en, als u aanvaardt, cookies van Google Analytics en Google Ads om bezoeken en advertenties te meten.",
     policy: "Cookiebeleid",
     accept: "Aanvaarden",
     decline: "Alleen noodzakelijke",
+    settings: "Cookie-instellingen",
   },
 };

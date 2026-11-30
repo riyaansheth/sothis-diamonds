@@ -311,6 +311,8 @@ export const en = {
     consent: "I agree to receive emails from Sothis Diamonds. I can unsubscribe at any time.",
     submit: "Subscribe",
     notLive: "Sign-up isn’t connected in this preview yet.",
+    subscribed: "Thank you, you’re subscribed.",
+    failed: "Something went wrong. Please try again or email us.",
   },
   closing: {
     title: "Thinking of selling? Get an expert valuation, free and without obligation.",
@@ -707,6 +709,8 @@ export const en = {
     submit: "Send message",
     aboutStone: "About stone {sku}: ",
     customise: "I’d like to customise {piece} (reference {sku}). What I have in mind: ",
+    sentTitle: "Thank you",
+    sentBody: "Your message has been sent. We’ll reply personally, usually within one business day.",
     previewTitle: "Your message is ready",
     previewBody: "This preview doesn’t send messages yet, so nothing has been sent. Please email {email} or call us in the meantime.",
   },
@@ -723,10 +727,11 @@ export const en = {
     about: "Hello, I’m interested in {name} (reference {sku}). ",
   },
   cookies: {
-    text: "We use cookies to keep the site working and to understand how it’s used.",
+    text: "We use cookies to keep the site working and, if you accept, Google Analytics and Google Ads cookies to measure visits and adverts.",
     policy: "Cookie policy",
     accept: "Accept",
     decline: "Only necessary",
+    settings: "Cookie settings",
   },
 };
 

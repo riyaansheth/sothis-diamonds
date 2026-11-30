@@ -1,0 +1,73 @@
+import type { Locale } from "./i18n";
+
+type Meta = { title: string; description: string };
+
+// Search titles and descriptions of the main pages in the other languages (English is PAGE_META in
+// lib/seo.ts). Same intent per page: the query it should own, the address, free valuation, no commission.
+export const PAGE_META_I18N: Record<Exclude<Locale, "en">, Record<string, Meta>> = {
+  fr: {
+    "sell-diamond": { title: "Vendre votre diamant à Anvers : estimation gratuite | Sothis", description: "Vendez votre diamant à des spécialistes anversois, Hoveniersstraat 2. Estimation gratuite par des gemmologues certifiés, offre claire, sans commission, enlèvement assuré." },
+    "sell-your-diamond": { title: "Demander une estimation gratuite de diamant | Sothis", description: "Parlez-nous de votre diamant, bague, montre ou bijou et recevez une estimation gratuite et sans engagement, avec une offre claire de nos spécialistes anversois." },
+    "sell-watches": { title: "Vendre votre Rolex ou montre de luxe à Anvers | Sothis", description: "Vendez votre Rolex ou montre de luxe à Anvers, avec ou sans papiers. Estimation gratuite, offre claire, sans commission et enlèvement entièrement assuré." },
+    "sell-colored-stones": { title: "Vendre saphirs, rubis et émeraudes à Anvers | Sothis", description: "Vendez vos saphirs, rubis et émeraudes à des spécialistes anversois. Estimation gratuite, offre claire et sans commission." },
+    "sell-other-jewellery": { title: "Vendre vos bijoux en or et diamants à Anvers | Sothis", description: "Vendez bagues, colliers, bracelets, boucles d’oreilles et bijoux de créateurs à Anvers. Estimation gratuite, offre claire, sans commission, enlèvement assuré." },
+    "antique-jewellery": { title: "Vendre vos bijoux anciens et vintage à Anvers | Sothis", description: "Vendez vos pièces signées Van Cleef & Arpels, Cartier et Bulgari, bijoux anciens et diamants de taille ancienne à des spécialistes anversois. Estimation gratuite." },
+    shop: { title: "Acheter des diamants certifiés GIA en ligne | Anvers | Sothis", description: "Diamants certifiés et haute joaillerie de notre stock anversois : pierres classées GIA, HRD et IGI, livraison entièrement assurée." },
+    "about-sothis-diamonds": { title: "À propos de Sothis Diamonds, diamantaire à Anvers", description: "Sothis Diamonds achète et vend diamants et haute joaillerie depuis Hoveniersstraat 2, au cœur du quartier diamantaire d’Anvers." },
+    "contact-us": { title: "Contacter Sothis Diamonds, Hoveniersstraat 2 Anvers", description: "Contactez Sothis Diamonds, Hoveniersstraat 2, 2018 Anvers : appelez, écrivez ou envoyez un message pour vendre ou acheter diamants et bijoux." },
+    blog: { title: "Guides diamant : vente, valeur et classement | Sothis", description: "Les guides de notre équipe anversoise : vendre un diamant, connaître sa valeur, lire un certificat et comparer les offres." },
+    "diamond-valuation-calculator": { title: "Calculateur de valeur de diamant : estimez votre pierre | Sothis", description: "Estimez la valeur de votre diamant selon son carat, sa couleur, sa pureté et sa taille, puis obtenez une estimation gratuite de nos spécialistes anversois." },
+  },
+  nl: {
+    "sell-diamond": { title: "Uw diamant verkopen in Antwerpen: gratis taxatie | Sothis", description: "Verkoop uw diamant aan Antwerpse specialisten, Hoveniersstraat 2. Gratis taxatie door gecertificeerde gemmologen, een duidelijk bod, geen commissie en verzekerde ophaling." },
+    "sell-your-diamond": { title: "Vraag een gratis diamanttaxatie aan | Sothis Diamonds", description: "Vertel ons over uw diamant, ring, horloge of juweel en ontvang een gratis, vrijblijvende taxatie en een duidelijk bod van onze Antwerpse specialisten." },
+    "sell-watches": { title: "Uw Rolex of luxehorloge verkopen in Antwerpen | Sothis", description: "Verkoop uw Rolex of luxehorloge in Antwerpen, met of zonder papieren. Gratis taxatie, een duidelijk bod, geen commissie en volledig verzekerde ophaling." },
+    "sell-colored-stones": { title: "Saffieren, robijnen en smaragden verkopen in Antwerpen | Sothis", description: "Verkoop saffieren, robijnen en smaragden aan Antwerpse specialisten. Gratis taxatie, een duidelijk bod en geen commissie." },
+    "sell-other-jewellery": { title: "Gouden en diamanten juwelen verkopen in Antwerpen | Sothis", description: "Verkoop ringen, halskettingen, armbanden, oorbellen en designerjuwelen in Antwerpen. Gratis taxatie, een duidelijk bod, geen commissie en verzekerde ophaling." },
+    "antique-jewellery": { title: "Antieke en vintage juwelen verkopen in Antwerpen | Sothis", description: "Verkoop gesigneerde stukken van Van Cleef & Arpels, Cartier en Bulgari, antieke juwelen en oude geslepen diamanten aan Antwerpse specialisten. Gratis taxatie." },
+    shop: { title: "GIA-gecertificeerde diamanten online kopen | Antwerpen | Sothis", description: "Gecertificeerde diamanten en fijne juwelen uit onze Antwerpse voorraad: stenen met GIA-, HRD- en IGI-rapport en volledig verzekerde verzending." },
+    "about-sothis-diamonds": { title: "Over Sothis Diamonds: diamanthandelaar in Antwerpen", description: "Sothis Diamonds koopt en verkoopt diamanten en fijne juwelen vanuit Hoveniersstraat 2, in het hart van de Antwerpse diamantwijk." },
+    "contact-us": { title: "Contact Sothis Diamonds, Hoveniersstraat 2 Antwerpen", description: "Neem contact op met Sothis Diamonds, Hoveniersstraat 2, 2018 Antwerpen: bel, mail of stuur een bericht over het verkopen of kopen van diamanten en juwelen." },
+    blog: { title: "Diamantgidsen: verkopen, waarde en gradering | Sothis", description: "Gidsen van ons Antwerpse team over diamanten verkopen, wat uw diamant waard is, graderingsrapporten en het vergelijken van biedingen." },
+    "diamond-valuation-calculator": { title: "Diamantwaarde berekenen: schat uw diamant | Sothis", description: "Schat wat uw diamant waard is op basis van karaat, kleur, zuiverheid en slijpvorm, en vraag daarna een gratis taxatie aan bij onze Antwerpse specialisten." },
+  },
+  de: {
+    "sell-diamond": { title: "Diamant verkaufen in Antwerpen: kostenlose Bewertung | Sothis", description: "Verkaufen Sie Ihren Diamanten an Antwerpener Spezialisten, Hoveniersstraat 2. Kostenlose Bewertung durch zertifizierte Gemmologen, klares Angebot, keine Provision." },
+    "sell-your-diamond": { title: "Kostenlose Diamantbewertung anfragen | Sothis Diamonds", description: "Erzählen Sie uns von Ihrem Diamanten, Ring, Ihrer Uhr oder Ihrem Schmuck und erhalten Sie eine kostenlose, unverbindliche Bewertung mit klarem Angebot." },
+    "sell-watches": { title: "Rolex oder Luxusuhr verkaufen in Antwerpen | Sothis", description: "Verkaufen Sie Ihre Rolex oder Luxusuhr in Antwerpen, mit oder ohne Papiere. Kostenlose Bewertung, klares Angebot, keine Provision und voll versicherte Abholung." },
+    "sell-colored-stones": { title: "Saphire, Rubine und Smaragde verkaufen in Antwerpen | Sothis", description: "Verkaufen Sie Saphire, Rubine und Smaragde an Antwerpener Spezialisten. Kostenlose Bewertung, klares Angebot und keine Provision." },
+    "sell-other-jewellery": { title: "Gold- und Diamantschmuck verkaufen in Antwerpen | Sothis", description: "Verkaufen Sie Ringe, Ketten, Armbänder, Ohrringe und Designerschmuck in Antwerpen. Kostenlose Bewertung, klares Angebot, keine Provision, versicherte Abholung." },
+    "antique-jewellery": { title: "Antiken und Vintage-Schmuck verkaufen in Antwerpen | Sothis", description: "Verkaufen Sie signierte Stücke von Van Cleef & Arpels, Cartier und Bulgari, antiken Schmuck und Diamanten im Altschliff an Antwerpener Spezialisten." },
+    shop: { title: "GIA-zertifizierte Diamanten online kaufen | Antwerpen | Sothis", description: "Zertifizierte Diamanten und feiner Schmuck aus unserem Antwerpener Bestand: Steine mit GIA-, HRD- und IGI-Gutachten und voll versichertem Versand." },
+    "about-sothis-diamonds": { title: "Über Sothis Diamonds: Diamanthändler in Antwerpen", description: "Sothis Diamonds kauft und verkauft Diamanten und feinen Schmuck in der Hoveniersstraat 2, im Herzen des Antwerpener Diamantenviertels." },
+    "contact-us": { title: "Kontakt Sothis Diamonds, Hoveniersstraat 2 Antwerpen", description: "Kontaktieren Sie Sothis Diamonds, Hoveniersstraat 2, 2018 Antwerpen: Rufen Sie an, schreiben Sie oder senden Sie eine Nachricht zum Verkauf oder Kauf." },
+    blog: { title: "Diamant-Ratgeber: Verkauf, Wert und Graduierung | Sothis", description: "Ratgeber unseres Antwerpener Teams zum Diamantverkauf, zum Wert Ihres Diamanten, zu Gutachten und zum Vergleich von Angeboten." },
+    "diamond-valuation-calculator": { title: "Diamantwert-Rechner: Ihren Diamanten schätzen | Sothis", description: "Schätzen Sie den Wert Ihres Diamanten nach Karat, Farbe, Reinheit und Schliff und erhalten Sie anschließend eine kostenlose Bewertung unserer Spezialisten." },
+  },
+  it: {
+    "sell-diamond": { title: "Vendere il suo diamante ad Anversa: valutazione gratuita | Sothis", description: "Venda il suo diamante a specialisti di Anversa, Hoveniersstraat 2. Valutazione gratuita di gemmologi certificati, offerta chiara, nessuna commissione, ritiro assicurato." },
+    "sell-your-diamond": { title: "Richiedi una valutazione gratuita del diamante | Sothis", description: "Ci parli del suo diamante, anello, orologio o gioiello e ricevi una valutazione gratuita e senza impegno, con un’offerta chiara dai nostri specialisti." },
+    "sell-watches": { title: "Vendere Rolex o orologi di lusso ad Anversa | Sothis", description: "Venda il suo Rolex o orologio di lusso ad Anversa, con o senza documenti. Valutazione gratuita, offerta chiara, nessuna commissione e ritiro assicurato." },
+    "sell-colored-stones": { title: "Vendere zaffiri, rubini e smeraldi ad Anversa | Sothis", description: "Venda zaffiri, rubini e smeraldi a specialisti di Anversa. Valutazione gratuita, offerta chiara e nessuna commissione." },
+    "sell-other-jewellery": { title: "Vendere gioielli in oro e diamanti ad Anversa | Sothis", description: "Venda anelli, collane, bracciali, orecchini e gioielli firmati ad Anversa. Valutazione gratuita, offerta chiara, nessuna commissione e ritiro assicurato." },
+    "antique-jewellery": { title: "Vendere gioielli antichi e vintage ad Anversa | Sothis", description: "Venda pezzi firmati Van Cleef & Arpels, Cartier e Bulgari, gioielli antichi e diamanti dal taglio antico a specialisti di Anversa. Valutazione gratuita." },
+    shop: { title: "Acquista diamanti certificati GIA online | Anversa | Sothis", description: "Diamanti certificati e gioielli raffinati dal nostro stock di Anversa: pietre con certificato GIA, HRD e IGI e spedizione completamente assicurata." },
+    "about-sothis-diamonds": { title: "Chi è Sothis Diamonds: commerciante di diamanti ad Anversa", description: "Sothis Diamonds compra e vende diamanti e gioielli raffinati da Hoveniersstraat 2, nel cuore del quartiere dei diamanti di Anversa." },
+    "contact-us": { title: "Contatta Sothis Diamonds, Hoveniersstraat 2 Anversa", description: "Contatti Sothis Diamonds, Hoveniersstraat 2, 2018 Anversa: chiami, scriva o invii un messaggio per vendere o acquistare diamanti e gioielli." },
+    blog: { title: "Guide sui diamanti: vendita, valore e gradazione | Sothis", description: "Le guide del nostro team di Anversa su come vendere un diamante, quanto vale, come leggere un certificato e confrontare le offerte." },
+    "diamond-valuation-calculator": { title: "Calcolatore del valore del diamante | Sothis Diamonds", description: "Stimi quanto vale il suo diamante in base a carati, colore, purezza e taglio, poi richieda una valutazione gratuita ai nostri specialisti di Anversa." },
+  },
+  es: {
+    "sell-diamond": { title: "Vender su diamante en Amberes: tasación gratuita | Sothis", description: "Venda su diamante a especialistas de Amberes, Hoveniersstraat 2. Tasación gratuita por gemólogos certificados, oferta clara, sin comisión y recogida asegurada." },
+    "sell-your-diamond": { title: "Solicite una tasación gratuita de diamante | Sothis", description: "Cuéntenos sobre su diamante, anillo, reloj o joya y reciba una tasación gratuita y sin compromiso, con una oferta clara de nuestros especialistas de Amberes." },
+    "sell-watches": { title: "Vender su Rolex o reloj de lujo en Amberes | Sothis", description: "Venda su Rolex o reloj de lujo en Amberes, con o sin papeles. Tasación gratuita, oferta clara, sin comisión y recogida totalmente asegurada." },
+    "sell-colored-stones": { title: "Vender zafiros, rubíes y esmeraldas en Amberes | Sothis", description: "Venda zafiros, rubíes y esmeraldas a especialistas de Amberes. Tasación gratuita, oferta clara y sin comisión." },
+    "sell-other-jewellery": { title: "Vender joyas de oro y diamantes en Amberes | Sothis", description: "Venda anillos, collares, pulseras, pendientes y joyas de diseño en Amberes. Tasación gratuita, oferta clara, sin comisión y recogida asegurada." },
+    "antique-jewellery": { title: "Vender joyas antiguas y vintage en Amberes | Sothis", description: "Venda piezas firmadas de Van Cleef & Arpels, Cartier y Bulgari, joyas antiguas y diamantes de talla antigua a especialistas de Amberes. Tasación gratuita." },
+    shop: { title: "Comprar diamantes certificados GIA online | Amberes | Sothis", description: "Diamantes certificados y alta joyería de nuestro inventario en Amberes: piedras con informe GIA, HRD e IGI y envío totalmente asegurado." },
+    "about-sothis-diamonds": { title: "Sobre Sothis Diamonds: comerciante de diamantes en Amberes", description: "Sothis Diamonds compra y vende diamantes y alta joyería desde Hoveniersstraat 2, en el corazón del barrio de los diamantes de Amberes." },
+    "contact-us": { title: "Contacto Sothis Diamonds, Hoveniersstraat 2 Amberes", description: "Contacte con Sothis Diamonds, Hoveniersstraat 2, 2018 Amberes: llame, escriba o envíe un mensaje para vender o comprar diamantes y joyas." },
+    blog: { title: "Guías de diamantes: venta, valor y graduación | Sothis", description: "Guías de nuestro equipo de Amberes sobre vender un diamante, cuánto vale, cómo leer un informe de graduación y comparar ofertas." },
+    "diamond-valuation-calculator": { title: "Calculadora del valor de un diamante | Sothis Diamonds", description: "Calcule cuánto vale su diamante según su quilataje, color, pureza y talla, y después solicite una tasación gratuita a nuestros especialistas de Amberes." },
+  },
+};

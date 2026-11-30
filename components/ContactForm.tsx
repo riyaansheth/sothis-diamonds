@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import type { Dictionary } from "@/lib/dictionaries/en";
 import { MAX_BYTES, MAX_PHOTOS, PHOTO_ACCEPT, PHOTO_TYPES } from "@/lib/photos";
+import { trackLead } from "@/lib/analytics";
 import { site } from "@/lib/site";
 
 /**
@@ -15,24 +16,27 @@ export function ContactForm({ t, f }: { t: Dictionary["contact"]; f: Dictionary[
   const stone = params.get("stone")?.slice(0, 40);
   const piece = params.get("piece")?.slice(0, 120);
   const prefill = !stone ? "" : params.has("customise") ? t.customise.replace("{piece}", piece || stone).replace("{sku}", stone) : t.aboutStone.replace("{sku}", stone);
-  const [status, setStatus] = useState<"idle" | "sending" | "preview" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "preview" | "error">("idle");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
     try {
       const res = await fetch("/api/contact/", { method: "POST", body: new FormData(e.currentTarget) });
-      setStatus(res.ok && (await res.json()).delivered === false ? "preview" : "error");
+      if (!res.ok) return setStatus("error");
+      const { delivered } = await res.json();
+      if (delivered) trackLead("contact");
+      setStatus(delivered ? "sent" : "preview");
     } catch {
       setStatus("error");
     }
   }
 
-  if (status === "preview")
+  if (status === "sent" || status === "preview")
     return (
       <div role="status" className="border-l-2 border-burgundy pl-5">
-        <p className="font-display text-2xl">{t.previewTitle}</p>
-        <p className="mt-2 text-platinum-2">{t.previewBody.replace("{email}", site.email)}</p>
+        <p className="font-display text-2xl">{status === "sent" ? t.sentTitle : t.previewTitle}</p>
+        <p className="mt-2 text-platinum-2">{status === "sent" ? t.sentBody : t.previewBody.replace("{email}", site.email)}</p>
       </div>
     );
 

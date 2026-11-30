@@ -35,15 +35,23 @@ export function QuickValuation({ t, action }: { t: Dictionary["quick"]; action: 
   );
 }
 
-// ponytail: no mailing-list provider chosen yet; the form validates and says so instead of pretending to subscribe.
+// Sign-ups are emailed to the shop inbox (no mailing-list provider yet); without mail settings it says so.
 export function Newsletter({ t }: { t: Dictionary["newsletter"] }) {
   const [message, setMessage] = useState("");
   return (
     <form
       className="grid gap-4"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        setMessage(t.notLive);
+        const form = e.currentTarget;
+        try {
+          const res = await fetch("/api/newsletter/", { method: "POST", body: new FormData(form) });
+          const { delivered } = res.ok ? await res.json() : { delivered: null };
+          setMessage(delivered ? t.subscribed : delivered === false ? t.notLive : t.failed);
+          if (delivered) form.reset();
+        } catch {
+          setMessage(t.failed);
+        }
       }}
     >
       <div className="flex flex-col gap-3 sm:flex-row">

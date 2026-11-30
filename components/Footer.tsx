@@ -4,6 +4,7 @@ import { localePath, type Locale } from "@/lib/i18n";
 import { site, telHref } from "@/lib/site";
 import { LanguageLinks, Logo } from "./Header";
 import { CurrencySwitch } from "./Store";
+import { CookieSettings } from "./CookieBanner";
 
 // Approved design, locked: same footer on every page. Rendered once in app/[lang]/layout.tsx — don't add per-page footers.
 export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
@@ -51,7 +52,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
         <LanguageLinks lang={lang} label={t.nav.language} />
         <CurrencySwitch label={t.nav.currency} />
         <p className="lg:ml-auto">{f.payments}</p>
-        <p className="w-full">© {new Date().getFullYear()} {site.name}. {f.rights}</p>
+        <p className="w-full">© {new Date().getFullYear()} {site.name}. {f.rights} <CookieSettings label={t.cookies.settings} className="ml-3 underline underline-offset-4 hover:text-burgundy" /></p>
       </div>
     </footer>
   );
