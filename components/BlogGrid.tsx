@@ -28,7 +28,7 @@ function BlogGridView({ items, lang, t, requested }: Props & { requested: number
   return (
     <>
       <div className="grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((p) => <PostCard key={p.slug} post={p} lang={lang} />)}
+        {shown.map((p) => <PostCard key={p.slug} post={p} lang={lang} level={2} />)}
       </div>
       {pages > 1 && (
         <nav aria-label={t.page.replace("{n}", String(page))} className="mt-20 flex items-center justify-center gap-2 text-sm">

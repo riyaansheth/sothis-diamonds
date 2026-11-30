@@ -249,7 +249,7 @@ export function ValuationForm({ t, lang, fixedType, calculator: c }: { t: T; lan
                   f.kind === "colour" ? (
                     <fieldset key={f.name} className="sm:col-span-2">
                       <legend className="mb-2 text-sm text-platinum-2">
-                        {labelOf(f)} <span className="text-platinum-2/70">({t.optional})</span>
+                        {labelOf(f)} <span className="text-platinum-2">({t.optional})</span>
                       </legend>
                       <p className="mb-3 text-xs text-platinum-2">{t.stoneColourHint}</p>
                       <ColourPicker value={values[f.name] ?? ""} onChange={(hex) => set(f.name, hex)} label={labelOf(f)} clear={t.clearColour} />
@@ -415,7 +415,7 @@ function Labeled({ label, required, t, children }: { label: string; required?: b
     <label className="grid gap-2 text-sm">
       <span className="text-platinum-2">
         {label}
-        {!required && <span className="text-platinum-2/70"> ({t.optional})</span>}
+        {!required && <span className="text-platinum-2"> ({t.optional})</span>}
       </span>
       {children}
     </label>

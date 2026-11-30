@@ -45,7 +45,9 @@ export function announceStone(spec: Announced) {
 }
 
 /** The described stone, large, beside the form (sell pages). Nothing while the item isn't a stone. */
-export function StoneStage({ unknown }: { unknown: string }) {
+/** `reserve`: the form on this page always describes a stone, so its space is kept from the first paint
+ *  (otherwise the form below jumps down when the stone arrives). */
+export function StoneStage({ unknown, reserve = false }: { unknown: string; reserve?: boolean }) {
   const [spec, setSpec] = useState<Announced>(null);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- pick up what the form already announced
@@ -54,12 +56,12 @@ export function StoneStage({ unknown }: { unknown: string }) {
     window.addEventListener(EVENT, on);
     return () => window.removeEventListener(EVENT, on);
   }, []);
-  if (!spec) return null;
+  if (!spec && !reserve) return null;
   return (
     // As large as the space left under the text allows (the column is sticky, so it stays in view).
     <figure aria-hidden className="mx-auto mt-4 w-52 lg:mx-0 lg:w-[min(100%,34rem,calc(100svh-31rem))] lg:min-w-64">
-      <StonePreview {...spec} zoom={1.3} className="w-full" />
-      <figcaption className="mt-2 min-h-5 text-center text-sm text-platinum-2">{[spec.carat && `${spec.carat} ct`, spec.shape, spec.colour].filter((v) => v && v !== unknown).join(", ")}</figcaption>
+      {spec ? <StonePreview {...spec} zoom={1.3} className="w-full" /> : <div className="aspect-square w-full" />}
+      <figcaption className="mt-2 min-h-5 text-center text-sm text-platinum-2">{spec ? [spec.carat && `${spec.carat} ct`, spec.shape, spec.colour].filter((v) => v && v !== unknown).join(", ") : ""}</figcaption>
     </figure>
   );
 }

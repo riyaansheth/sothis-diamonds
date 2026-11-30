@@ -37,7 +37,7 @@ export function SellPage({ lang, kind, crumbs }: { lang: Locale; kind: PageKey; 
               </li>
             ))}
           </ul>
-          <StoneStage unknown={t.form.fields.unknown} />
+          <StoneStage unknown={t.form.fields.unknown} reserve={kind === "diamond" || kind === "coloured"} />
         </div>
 
         <div id="valuation" className="bg-ivory-deep p-6 sm:p-10">

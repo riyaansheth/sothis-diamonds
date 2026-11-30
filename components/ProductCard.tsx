@@ -11,7 +11,8 @@ import { StoneVideo } from "./StoneVideo";
 
 type T = Dictionary["stones"];
 
-export function ProductCard({ product: p, href, t, crop, preload }: { product: Product; href: string; t: T; crop?: Crop; preload?: boolean }) {
+export function ProductCard({ product: p, href, t, crop, preload, level = 3 }: { product: Product; href: string; t: T; crop?: Crop; preload?: boolean; level?: 2 | 3 }) {
+  const H = level === 2 ? "h2" : "h3";
   const quick = useRef<HTMLDialogElement>(null);
   // The quick view's video and photo only exist while it's open; otherwise every card on a page
   // would download (and autoplay) its stone video in a hidden dialog.
@@ -40,9 +41,9 @@ export function ProductCard({ product: p, href, t, crop, preload }: { product: P
         <WishlistButton id={p.id} t={t} />
       </div>
 
-      <h3 className="mt-3 text-base leading-tight sm:mt-5 sm:text-xl">
+      <H className="mt-3 text-base leading-tight sm:mt-5 sm:text-xl">
         <Link href={href} className="normal-case hover:text-burgundy">{name}</Link>
-      </h3>
+      </H>
       <Specs product={p} t={t} />
       <p className="mt-auto pt-3 text-base font-semibold sm:pt-4 sm:text-lg">{p.price ? <Price usd={p.price} /> : null}</p>
 

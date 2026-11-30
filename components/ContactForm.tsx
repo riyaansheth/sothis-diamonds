@@ -68,7 +68,7 @@ export function ContactForm({ t, f }: { t: Dictionary["contact"]; f: Dictionary[
       </label>
       {/* Optional photos, sent with the message (same limits as the valuation form). */}
       <label className="block sm:col-span-2">
-        <span className="mb-1.5 block text-sm text-platinum-2">{f.photos} <span className="text-platinum-2/70">({f.optional})</span></span>
+        <span className="mb-1.5 block text-sm text-platinum-2">{f.photos} <span className="text-platinum-2">({f.optional})</span></span>
         <input
           type="file"
           name="photos"

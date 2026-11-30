@@ -34,7 +34,7 @@ export function BlogPage({ lang, crumbs, category }: { lang: Locale; crumbs: Cru
 
       {featured && (
         <div className="mt-16 border-b border-line pb-20">
-          <PostCard post={postSummary(featured, lang)} lang={lang} large />
+          <PostCard post={postSummary(featured, lang)} lang={lang} large level={2} />
         </div>
       )}
       <div className="mt-20">
