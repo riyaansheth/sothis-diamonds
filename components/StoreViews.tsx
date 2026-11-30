@@ -160,7 +160,7 @@ export function CheckoutView({ items, t, links }: { items: Item[]; t: T; links: 
           t.billing,
           <>
             <label className="flex items-center gap-3 text-sm">
-              <input type="checkbox" checked={same} onChange={(e) => setSame(e.target.checked)} className="size-4 accent-wine" />
+              <input type="checkbox" checked={same} onChange={(e) => setSame(e.target.checked)} className="size-5 accent-wine" />
               {t.sameBilling}
             </label>
             {!same && <div className="mt-5"><Address t={t} prefix="bill_" auto="billing" /></div>}

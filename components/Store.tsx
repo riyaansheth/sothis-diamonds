@@ -50,7 +50,7 @@ export function CurrencySwitch({ label }: { label: string }) {
           type="button"
           aria-pressed={currency === c}
           onClick={() => setCurrency(c)}
-          className="rounded-full border border-line px-3 py-1 text-sm text-platinum-2 transition-colors hover:text-ink aria-pressed:border-burgundy aria-pressed:text-ink"
+          className="rounded-full border border-line px-3 py-1.5 text-sm text-platinum-2 transition-colors hover:text-ink aria-pressed:border-burgundy aria-pressed:text-ink"
         >
           {c}
         </button>

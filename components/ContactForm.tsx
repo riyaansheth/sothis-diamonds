@@ -81,7 +81,7 @@ export function ContactForm({ t, f }: { t: Dictionary["contact"]; f: Dictionary[
         <span className="mt-1.5 block text-xs text-platinum-2">{f.photosHint}</span>
       </label>
       <div className="flex flex-wrap items-center gap-5 sm:col-span-2">
-        <button type="submit" disabled={status === "sending"} className="btn btn-primary">{status === "sending" ? f.sending : t.submit}</button>
+        <button type="submit" disabled={status === "sending"} className="btn btn-primary w-full sm:w-auto">{status === "sending" ? f.sending : t.submit}</button>
         {status === "error" && <p role="alert" className="text-sm text-burgundy">{f.error.replace("{email}", site.email)}</p>}
       </div>
     </form>

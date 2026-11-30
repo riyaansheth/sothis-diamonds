@@ -174,7 +174,7 @@ function ShopView({ items, t, card, params }: Props & { params: URLSearchParams 
         {options.lab.map((v) => <Chip key={v} on={filters.lab.includes(v)} onClick={() => toggle("lab", v)}>{v}</Chip>)}
       </Group>
       <label className="flex items-center gap-3 text-sm">
-        <input type="checkbox" checked={filters.stock} onChange={() => set({ stock: filters.stock ? null : "1" })} className="size-4 accent-burgundy" />
+        <input type="checkbox" checked={filters.stock} onChange={() => set({ stock: filters.stock ? null : "1" })} className="size-5 accent-burgundy" />
         {t.filters.inStock}
       </label>
       {active > 0 && (

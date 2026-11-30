@@ -117,12 +117,12 @@ export function ProductPage({ product: p, lang }: { product: Product; lang: Loca
           <p className="mt-6 text-3xl font-semibold">{p.price ? <Price usd={p.price} /> : null}</p>
           <p className={`mt-1 text-sm ${p.in_stock ? "text-platinum-2" : "text-burgundy"}`}>{p.in_stock ? tp.inStock : tp.sold}</p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
             <CartButton product={p} t={t.stones} solid />
             <Link href={`${localePath(lang, "/contact-us/")}?stone=${encodeURIComponent(p.sku)}`} className="btn btn-secondary">{tp.enquire}</Link>
           </div>
           <div className="mt-5 flex items-center gap-5 text-sm">
-            <div className="relative size-10"><WishlistButton id={p.id} t={t.stones} /></div>
+            <WishlistButton id={p.id} t={t.stones} className="relative size-10" />
             <CompareButton id={p.id} t={t.stones} />
           </div>
           {/* Customisation: the contact form opens with this piece already written into the message. */}

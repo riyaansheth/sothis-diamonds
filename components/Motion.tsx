@@ -109,6 +109,8 @@ export function StepsScroller({ steps, heading, action, stage, buyStage, stepLab
 
   return (
     <div ref={root} className="grid gap-x-16 lg:grid-cols-[1fr_1fr]">
+      {/* Phones: the heading comes before the pinned stage, so the stage never slides over it. */}
+      <div className="pt-16 lg:hidden">{heading}</div>
       <div ref={pin} className="steps-pin sticky top-20 z-10 -mx-4 bg-[#1e0509] px-4 pb-4 pt-6 lg:top-0 lg:mx-0 lg:flex lg:h-dvh lg:flex-col lg:justify-center lg:bg-transparent lg:px-0 lg:pb-8 lg:pt-24">
         <div className="hidden lg:block">{heading}</div>
         <div className="mx-auto aspect-square h-[36vh] max-w-full lg:mx-0 lg:mt-4 lg:h-auto lg:w-[min(32rem,36vw,52vh)]">
@@ -126,7 +128,6 @@ export function StepsScroller({ steps, heading, action, stage, buyStage, stepLab
       </div>
 
       <div>
-        <div className="pt-16 lg:hidden">{heading}</div>
         <ol ref={list} className={compact ? "pb-[20vh] pt-[30vh] lg:pb-[35vh] lg:pt-[50vh]" : "pb-[35vh] pt-[30vh] lg:pb-[50vh] lg:pt-[50vh]"}>
           {steps.map(([title, body], i) => (
             <li

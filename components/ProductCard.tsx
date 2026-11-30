@@ -46,9 +46,10 @@ export function ProductCard({ product: p, href, t, crop, priority }: { product: 
       <Specs product={p} t={t} />
       <p className="mt-auto pt-3 text-base font-semibold sm:pt-4 sm:text-lg">{p.price ? <Price usd={p.price} /> : null}</p>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:mt-4 sm:gap-x-4 sm:gap-y-2 sm:text-sm">
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 text-xs sm:mt-3 sm:text-sm">
         <CartButton product={p} t={t} />
-        <button type="button" onClick={() => setOpen(true)} className="text-platinum-2 underline-offset-4 hover:text-ink hover:underline">
+        {/* Phones: the card already opens the stone, so no quick view. */}
+        <button type="button" onClick={() => setOpen(true)} className="hidden py-2 text-platinum-2 underline-offset-4 hover:text-ink hover:underline sm:inline">
           {t.quickView}
         </button>
         <CompareButton id={p.id} t={t} />
@@ -111,7 +112,7 @@ export function CartButton({ product, t, solid }: { product: Product; t: T; soli
       type="button"
       aria-pressed={inCart}
       onClick={() => toggle("cart", product.id)}
-      className={solid ? "btn btn-primary" : "font-semibold text-burgundy underline-offset-4 hover:underline"}
+      className={solid ? "btn btn-primary" : "py-2 font-semibold text-burgundy underline-offset-4 hover:underline"}
     >
       {inCart ? t.added : t.addToCart}
     </button>
@@ -122,13 +123,13 @@ export function CompareButton({ id, t }: { id: number; t: T }) {
   const { compare, toggle } = useStore();
   const on = compare.includes(id);
   return (
-    <button type="button" aria-pressed={on} onClick={() => toggle("compare", id)} className="text-platinum-2 underline-offset-4 hover:text-ink hover:underline aria-pressed:text-ink">
+    <button type="button" aria-pressed={on} onClick={() => toggle("compare", id)} className="py-2 text-platinum-2 underline-offset-4 hover:text-ink hover:underline aria-pressed:text-ink">
       {on ? t.comparing : t.compare}
     </button>
   );
 }
 
-export function WishlistButton({ id, t }: { id: number; t: T }) {
+export function WishlistButton({ id, t, className = "absolute right-2 top-2 size-8 sm:right-3 sm:top-3 sm:size-10" }: { id: number; t: T; className?: string }) {
   const { wishlist, toggle } = useStore();
   const on = wishlist.includes(id);
   return (
@@ -137,7 +138,7 @@ export function WishlistButton({ id, t }: { id: number; t: T }) {
       aria-pressed={on}
       aria-label={on ? t.wishlisted : t.wishlist}
       onClick={() => toggle("wishlist", id)}
-      className="absolute right-2 top-2 grid size-8 place-items-center sm:right-3 sm:top-3 sm:size-10 rounded-full bg-ivory/70 text-ink backdrop-blur hover:text-burgundy aria-pressed:text-burgundy"
+      className={`${className} grid place-items-center rounded-full bg-ivory/70 text-ink backdrop-blur hover:text-burgundy aria-pressed:text-burgundy`}
     >
       <svg viewBox="0 0 24 24" className="size-5 stroke-current [stroke-width:1.5]" fill={on ? "currentColor" : "none"} aria-hidden>
         <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />

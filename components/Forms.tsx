@@ -52,7 +52,7 @@ export function Newsletter({ t }: { t: Dictionary["newsletter"] }) {
         <button type="submit" className="btn btn-primary">{t.submit}</button>
       </div>
       <label className="flex items-start gap-3 text-sm text-platinum-2">
-        <input type="checkbox" name="consent" required className="mt-1 size-4 accent-burgundy" />
+        <input type="checkbox" name="consent" required className="mt-0.5 size-5 shrink-0 accent-burgundy" />
         {t.consent}
       </label>
       <p role="status" className="text-sm text-burgundy">{message}</p>

@@ -59,7 +59,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
     >
       <div className="grid h-20 w-full grid-cols-[1fr_auto_1fr] items-center gap-2 px-[clamp(1rem,3vw,3rem)]">
         <div className="flex items-center gap-4 sm:gap-6">
-          <button type="button" onClick={() => menu.current?.showModal()} className="flex items-center gap-2 py-2 text-sm tracking-[0.04em] hover:text-burgundy">
+          <button type="button" onClick={() => menu.current?.showModal()} className="-ml-2 flex min-h-10 min-w-10 items-center justify-center gap-2 px-2 py-2 text-sm tracking-[0.04em] hover:text-burgundy sm:justify-start">
             <svg viewBox="0 0 24 24" className={icon} aria-hidden><path d="M4 8h16M4 16h16" /></svg>
             <span className="sr-only sm:not-sr-only">{t.menu}</span>
           </button>
@@ -142,7 +142,7 @@ export function LanguageLinks({ lang, label }: { lang: Locale; label: string }) 
           lang={l}
           aria-current={l === lang ? "true" : undefined}
           title={languageNames[l]}
-          className="rounded-full border border-transparent px-2.5 py-1 text-sm uppercase text-platinum-2 hover:text-ink aria-[current]:border-burgundy aria-[current]:text-ink"
+          className="rounded-full border border-transparent px-2.5 py-1.5 text-sm uppercase text-platinum-2 hover:text-ink aria-[current]:border-burgundy aria-[current]:text-ink"
         >
           {l}
         </Link>

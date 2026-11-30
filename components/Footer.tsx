@@ -22,14 +22,14 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
         <div className="space-y-6">
           <Logo className="h-11 w-auto" alt={site.name} />
           <p className="max-w-xs text-platinum-2">{f.tagline}</p>
-          <address className="space-y-1 not-italic text-platinum-2">
-            <a href={site.mapUrl} className="block hover:text-burgundy">
+          <address className="not-italic text-platinum-2">
+            <a href={site.mapUrl} className="block py-1.5 hover:text-burgundy">
               {site.address.street}, {site.address.postcode} {site.address.city}, {site.address.country}
             </a>
             {site.phones.map((p) => (
-              <a key={p} href={telHref(p)} className="block hover:text-burgundy">{p}</a>
+              <a key={p} href={telHref(p)} className="block py-1.5 hover:text-burgundy">{p}</a>
             ))}
-            <a href={`mailto:${site.email}`} className="block hover:text-burgundy">{site.email}</a>
+            <a href={`mailto:${site.email}`} className="block py-1.5 hover:text-burgundy">{site.email}</a>
           </address>
         </div>
 
@@ -37,9 +37,9 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
           {columns.map(([title, links]) => (
             <nav key={title} aria-label={title}>
               <h2 className="mb-4 font-sans text-sm font-semibold">{title}</h2>
-              <ul className="space-y-2 text-platinum-2">
+              <ul className="space-y-0.5 text-platinum-2">
                 {links.map(([label, path]) => (
-                  <li key={path}><Link href={href(path)} className="hover:text-burgundy">{label}</Link></li>
+                  <li key={path}><Link href={href(path)} className="inline-block py-1.5 hover:text-burgundy">{label}</Link></li>
                 ))}
               </ul>
             </nav>

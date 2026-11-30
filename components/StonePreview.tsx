@@ -54,7 +54,7 @@ export function StoneStage({ unknown }: { unknown: string }) {
   if (!spec) return null;
   return (
     // As large as the space left under the text allows (the column is sticky, so it stays in view).
-    <figure aria-hidden className="mt-4 w-[min(100%,34rem,calc(100svh-31rem))] min-w-64">
+    <figure aria-hidden className="mx-auto mt-4 w-52 lg:mx-0 lg:w-[min(100%,34rem,calc(100svh-31rem))] lg:min-w-64">
       <StonePreview {...spec} zoom={1.3} className="w-full" />
       <figcaption className="mt-2 min-h-5 text-center text-sm text-platinum-2">{[spec.carat && `${spec.carat} ct`, spec.shape, spec.colour].filter((v) => v && v !== unknown).join(", ")}</figcaption>
     </figure>

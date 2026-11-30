@@ -230,7 +230,7 @@ export function ValuationForm({ t, lang, fixedType, calculator: c }: { t: T; lan
             <div className="mt-5 grid gap-2 sm:grid-cols-2">
               {(Object.keys(t.types) as ItemType[]).map((k) => (
                 <label key={k} className="flex cursor-pointer items-center gap-3 border border-line p-4 has-[:checked]:border-wine has-[:checked]:bg-ivory-deep">
-                  <input type="radio" name="type" value={k} checked={type === k} onChange={() => set("type", k)} className="accent-burgundy" />
+                  <input type="radio" name="type" value={k} checked={type === k} onChange={() => set("type", k)} className="size-5 accent-burgundy" />
                   {t.types[k]}
                 </label>
               ))}
@@ -335,7 +335,7 @@ export function ValuationForm({ t, lang, fixedType, calculator: c }: { t: T; lan
             }}
             className="mt-4 grid place-items-center border border-dashed border-line px-6 py-10 text-center"
           >
-            <input ref={files} type="file" accept={PHOTO_ACCEPT} multiple className="sr-only" onChange={(e) => addPhotos(e.target.files)} />
+            <input ref={files} type="file" accept={PHOTO_ACCEPT} multiple tabIndex={-1} aria-label={t.photos} className="sr-only" onChange={(e) => addPhotos(e.target.files)} />
             <button type="button" onClick={() => files.current?.click()} className="btn btn-secondary" disabled={photos.length >= MAX_PHOTOS}>
               {t.addPhotos} ({photos.length}/{MAX_PHOTOS})
             </button>
@@ -368,14 +368,14 @@ export function ValuationForm({ t, lang, fixedType, calculator: c }: { t: T; lan
               <div className="flex flex-wrap gap-2">
                 {t.contactOptions.map((o) => (
                   <label key={o} className="flex cursor-pointer items-center gap-2 border border-line px-4 py-2 text-sm has-[:checked]:border-wine">
-                    <input type="radio" name="contactBy" value={o} checked={values.contactBy === o} onChange={() => set("contactBy", o)} className="accent-burgundy" />
+                    <input type="radio" name="contactBy" value={o} checked={values.contactBy === o} onChange={() => set("contactBy", o)} className="size-5 accent-burgundy" />
                     {o}
                   </label>
                 ))}
               </div>
             </fieldset>
             <label className="flex items-start gap-3 text-sm text-platinum-2 sm:col-span-2">
-              <input type="checkbox" checked={values.consent === "yes"} onChange={(e) => set("consent", e.target.checked ? "yes" : "")} className="mt-1 size-4 accent-burgundy" />
+              <input type="checkbox" checked={values.consent === "yes"} onChange={(e) => set("consent", e.target.checked ? "yes" : "")} className="mt-0.5 size-5 shrink-0 accent-burgundy" />
               {t.consent}
             </label>
           </div>
@@ -389,7 +389,7 @@ export function ValuationForm({ t, lang, fixedType, calculator: c }: { t: T; lan
         {status === "error" && <p role="alert" className="-mt-6 text-sm text-burgundy">{t.error.replace("{email}", site.email)}</p>}
 
         <div>
-          <button type="submit" className="btn btn-primary" disabled={status === "sending"}>
+          <button type="submit" className="btn btn-primary w-full sm:w-auto" disabled={status === "sending"}>
             {status === "sending" ? t.sending : (c?.submit ?? t.submit)}
           </button>
         </div>

@@ -92,7 +92,7 @@ export function HomeChoice({ sides }: { sides: [Side, Side] }) {
         </span>
         <span className="home-cta relative mt-6 flex gap-8">
           {(s.links ?? [[s.cta, s.href]]).map(([label, to]) => (
-            <Link key={to} href={to} onClick={choose(side, to)} tabIndex={hidden ? -1 : undefined} className="border-b border-white/70 py-2 text-sm tracking-[0.04em] text-burgundy hover:border-burgundy">
+            <Link key={to} href={to} onClick={choose(side, to)} tabIndex={hidden ? -1 : undefined} className="min-w-12 border-b border-white/70 py-2.5 text-center text-sm tracking-[0.04em] text-burgundy hover:border-burgundy">
               {label}
             </Link>
           ))}

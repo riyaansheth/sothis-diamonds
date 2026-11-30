@@ -31,6 +31,17 @@
   --text-5xl: 5.25rem;
 }
 
+/* Phones: the display sizes step down, so a title like "Diamond Valuation Calculator" or a long product
+   name fits the screen and the price and buttons stay near the top. */
+@media (max-width: 639px) {
+  :root {
+    --text-2xl: 1.875rem;
+    --text-3xl: 2.25rem;
+    --text-4xl: 2.625rem;
+    --text-5xl: 3rem;
+  }
+}
+
 
 /* The original light palette, for sections that sit on light photo backdrops (silk, Antwerp print,
    light product surfaces). Redefining the tokens re-colours everything inside. */
@@ -1278,7 +1289,8 @@ html[data-opening] body {
   :is(h1, h2, h3, h4, h5, summary, legend, a, button, .btn) {
     text-transform: capitalize;
   }
-  :is(.prose, .prose *, a[href^="mailto:"]) {
+  /* Descriptions inside a link (a category's one-line summary) are sentences, not titles. */
+  :is(.prose, .prose *, a[href^="mailto:"], :is(a, button) :is(p, .text-platinum-2)) {
     text-transform: none;
   }
 }
