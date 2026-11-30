@@ -167,7 +167,7 @@ export function Loader({ t }: { t: Dictionary["loader"] }) {
         <div ref={stage} aria-hidden className="loader-stage absolute left-1/2 top-1/2 aspect-square w-[min(78vw,62vh,36rem)] -translate-x-1/2 -translate-y-1/2">
           <div className="loader-stone absolute inset-0">
             <div ref={spinner} className="absolute inset-0 will-change-transform">
-              <Image src={STONE} alt="" fill priority sizes={STONE_SIZES} className="object-contain" />
+              <Image src={STONE} alt="" fill preload sizes={STONE_SIZES} className="object-contain" />
             </div>
           </div>
           {/* A narrow studio light crossing the stone, clipped to the brilliant (18%–82% of the image). */}

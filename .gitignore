@@ -83,3 +83,6 @@ Thumbs.db
 !.vscode/settings.json
 *.swp
 export/media-backups/
+export/media-web/
+export/media-web-test1/
+export/media-originals/

@@ -11,7 +11,7 @@ import { StoneVideo } from "./StoneVideo";
 
 type T = Dictionary["stones"];
 
-export function ProductCard({ product: p, href, t, crop, priority }: { product: Product; href: string; t: T; crop?: Crop; priority?: boolean }) {
+export function ProductCard({ product: p, href, t, crop, preload }: { product: Product; href: string; t: T; crop?: Crop; preload?: boolean }) {
   const quick = useRef<HTMLDialogElement>(null);
   // The quick view's video and photo only exist while it's open; otherwise every card on a page
   // would download (and autoplay) its stone video in a hidden dialog.
@@ -25,7 +25,7 @@ export function ProductCard({ product: p, href, t, crop, priority }: { product: 
     <article className="group flex flex-col">
       <div className="relative aspect-square overflow-hidden rounded-sm bg-ivory-deep ring-1 ring-line">
         {p.image ? (
-          <CroppedImage src={mediaUrl(p.image)} alt={name} crop={crop} priority={priority} sizes="(min-width: 1024px) 25vw, 50vw" />
+          <CroppedImage src={mediaUrl(p.image)} alt={name} crop={crop} preload={preload} sizes="(min-width: 1024px) 25vw, 50vw" />
         ) : (
           !p.video && <p className="absolute inset-0 grid place-items-center text-sm text-platinum-2">{t.noPhoto}</p>
         )}

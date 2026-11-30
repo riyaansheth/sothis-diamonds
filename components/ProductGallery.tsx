@@ -17,7 +17,7 @@ export function ProductGallery({ slides, name, t }: { slides: Slide[]; name: str
     s.kind === "video" ? (
       <StoneVideo src={s.src} poster={s.poster && `/_next/image/?url=${encodeURIComponent(s.poster)}&w=1080&q=75`} className="size-full object-cover" />
     ) : (
-      <Image src={s.src} alt={name} fill priority={!large} sizes={large ? "90vw" : "(min-width: 1024px) 50vw, 100vw"} className={large ? "object-contain" : "object-cover"} />
+      <Image src={s.src} alt={name} fill preload={!large} sizes={large ? "90vw" : "(min-width: 1024px) 50vw, 100vw"} className={large ? "object-contain" : "object-cover"} />
     );
 
   return (

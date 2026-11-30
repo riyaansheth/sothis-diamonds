@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useNear } from "@/lib/useNear";
 
 // The visitor's stone in 3D, built as they describe it: the shape sets the cut, the carat its size,
 // the colour grade (or a picked colour) its tint. Until they describe it, a white round brilliant.
@@ -23,10 +24,12 @@ export function StonePreview({ shape, carat, colour, hue, grades, className, zoo
   // Size grows with the cube root of the weight (its diameter), within the frame; unknown weight shows as about 5 ct.
   const size = ct > 0 ? Math.min(1.12, Math.max(0.7, 0.72 + 0.16 * Math.cbrt(ct))) : 1;
 
+  const box = useRef<HTMLDivElement>(null);
+  const near = useNear(box);
   return (
-    <div className={`relative aspect-square ${className ?? ""}`}>
+    <div ref={box} className={`relative aspect-square ${className ?? ""}`}>
       {/* Shapes it has no model for ("Other", "I don't know") show as a round. */}
-      <Stone3D shape={shape || "Round"} color={hue || tint(colour, grades)} size={size * zoom} className="absolute inset-0" />
+      {near && <Stone3D shape={shape || "Round"} color={hue || tint(colour, grades)} size={size * zoom} className="absolute inset-0" />}
     </div>
   );
 }

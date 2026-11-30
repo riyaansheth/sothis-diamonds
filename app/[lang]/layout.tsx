@@ -56,7 +56,8 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         <CookieBanner t={t.cookies} policyHref={localePath(lang, "/cookie-policy-sothis-diamonds/")} />
         {/* Google tag (GA4 + Ads) under Consent Mode: denied until the visitor accepts cookies. */}
         <Script id="gtag-init" strategy="afterInteractive">{bootstrap}</Script>
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE.tag}`} strategy="afterInteractive" />
+        {/* The library itself waits until the page is idle, so it never competes with the page loading; events queue until then. */}
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE.tag}`} strategy="lazyOnload" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessGraph(lang)) }} />
       </body>
     </html>

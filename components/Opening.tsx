@@ -189,7 +189,7 @@ export function Opening({ photo, title, line, scroll }: { photo: string; title: 
       <div className="relative h-[100svh] min-h-[34rem] overflow-hidden" style={{ opacity: "calc(1 - var(--fade, 0))" }}>
         {/* The photo, zoomed toward the stone, with a soft-edged hole that opens where the stone is. */}
         <div aria-hidden className="opening-backdrop absolute inset-0 bg-[#2a0d14] will-change-transform">
-          <Image src={photo} alt="" fill priority unoptimized className="object-cover" />
+          <Image src={photo} alt="" fill preload unoptimized className="object-cover" />
           <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" />
         </div>
         {/* The stone's box, over the stone in the photo: the loader lands here, and the dive brightens it. */}

@@ -108,7 +108,7 @@ export function ArticlePage({ doc, lang, crumbs, kind }: { doc: Doc; lang: Local
           // At the image's own shape: the guides' heroes are wide with their title set in the picture,
           // the posts' are square, so a fixed crop cut one or the other.
           <div className="mt-12 w-full max-w-3xl bg-ivory-deep">
-            <Image src={hero} alt="" width={0} height={0} priority sizes="(min-width: 768px) 48rem, 100vw" className="h-auto w-full" />
+            <Image src={hero} alt="" width={0} height={0} preload sizes="(min-width: 768px) 48rem, 100vw" className="h-auto w-full" />
           </div>
         )}
       </header>

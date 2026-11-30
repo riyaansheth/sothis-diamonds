@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
+import { useNear } from "@/lib/useNear";
 import { Diamond3DLazy } from "../Diamond3DLazy";
 import { seg, setVars, useScrub } from "./useScrub";
 
@@ -23,6 +24,7 @@ const INSET = 0.16; // the product photo's inset inside the plate
 export function NewChapter({ inspected, worn, wornAt = WORN, t }: { inspected?: string; worn: string; wornAt?: Worn; t: { title: string; body: string; inspection: string } }) {
   const cut = inspected ? CUT : STONE;
   const root = useRef<HTMLElement>(null);
+  const near = useNear(root);
 
   useScrub(root, (p, pinned) => {
     const el = root.current;
@@ -74,7 +76,7 @@ export function NewChapter({ inspected, worn, wornAt = WORN, t }: { inspected?: 
               {inspected ? (
                 <Image src={inspected} alt="" fill unoptimized className="object-contain drop-shadow-[0_20px_30px_rgb(0_0_0/0.45)]" />
               ) : (
-                <Diamond3DLazy cut="round" color="#ffffff" className="absolute inset-0" />
+                near && <Diamond3DLazy cut="round" color="#ffffff" className="absolute inset-0" />
               )}
             </div>
           </div>

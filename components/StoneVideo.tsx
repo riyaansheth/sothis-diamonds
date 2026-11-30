@@ -15,7 +15,14 @@ export function StoneVideo({ src, poster, className, playOnHover, still }: { src
     if (!video) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!playOnHover) {
-      if (!reduce) video.play().catch(() => {});
+      if (reduce) return;
+      // After the page has loaded: the poster paints first and the video doesn't compete with it.
+      const play = () => void video.play().catch(() => {});
+      if (document.readyState === "complete") play();
+      else {
+        window.addEventListener("load", play, { once: true });
+        return () => window.removeEventListener("load", play);
+      }
       return;
     }
     const host = video.closest<HTMLElement>(".group") ?? video.parentElement;
@@ -31,5 +38,5 @@ export function StoneVideo({ src, poster, className, playOnHover, still }: { src
   }, [playOnHover]);
 
   // `still`: shows its first frame until played (#t makes Safari draw it; metadata is a small download).
-  return <video ref={ref} src={still ? `${src}#t=0.1` : src} poster={poster} muted loop playsInline preload={playOnHover && !still ? "none" : "metadata"} aria-hidden className={className} />;
+  return <video ref={ref} src={still ? `${src}#t=0.1` : src} poster={poster} muted loop playsInline preload={playOnHover && !still ? "none" : still ? "metadata" : "none"} aria-hidden className={className} />;
 }

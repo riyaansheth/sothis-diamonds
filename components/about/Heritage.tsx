@@ -42,7 +42,7 @@ export function Heritage({ photo, t, crumbs }: {
         {/* The print: a small matted frame that opens past the edges of the screen (desktop). */}
         <figure className="heritage-frame relative mx-4 mt-16 sm:mx-auto sm:w-[60vw] lg:absolute lg:mx-0 lg:mt-0">
           <div className="relative aspect-[4/5] overflow-hidden lg:aspect-auto lg:size-full">
-            <Image src={photo} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+            <Image src={photo} alt="" fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
           </div>
           <figcaption className="heritage-cap mt-3 max-w-sm text-xs text-platinum-2 [text-shadow:0_1px_6px_#000,0_0_2px_#000] lg:absolute lg:-bottom-8 lg:left-[14px] lg:mt-0">
             {t.caption}
