@@ -8,10 +8,13 @@ import { site } from "./site";
 
 const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
 const MAIL_TO = process.env.MAIL_TO || site.email;
+// "[TEST SITE]" on the test server, so its form tests are told apart in the shared inbox.
+const PREFIX = process.env.MAIL_SUBJECT_PREFIX ? `${process.env.MAIL_SUBJECT_PREFIX} ` : "";
 export const mailConfigured = Boolean(SMTP_HOST && SMTP_USER && SMTP_PASS);
 
 const transport = mailConfigured
-  ? nodemailer.createTransport({ host: SMTP_HOST, port: Number(SMTP_PORT || 465), secure: Number(SMTP_PORT || 465) === 465, auth: { user: SMTP_USER, pass: SMTP_PASS } })
+  ? // Port 465 is TLS from the start; 587 (what the old site used with Google) upgrades with STARTTLS.
+    nodemailer.createTransport({ host: SMTP_HOST, port: Number(SMTP_PORT || 587), secure: Number(SMTP_PORT || 587) === 465, requireTLS: Number(SMTP_PORT || 587) !== 465, auth: { user: SMTP_USER, pass: SMTP_PASS } })
   : null;
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -29,7 +32,7 @@ export async function sendForm({ subject, replyTo, fields, photos }: { subject: 
       from: `"Sothis Diamonds website" <${SMTP_USER}>`,
       to: MAIL_TO,
       replyTo,
-      subject: subject.replace(/[\r\n]+/g, " "),
+      subject: `${PREFIX}${subject}`.replace(/[\r\n]+/g, " "),
       text,
       html,
       attachments: await Promise.all(photos.map(async (p) => ({ filename: p.name, content: Buffer.from(await p.arrayBuffer()), contentType: p.type || undefined }))),
