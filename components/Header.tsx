@@ -94,9 +94,8 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
             {t.contact}
           </Link>
           <nav aria-label={t.account} className="flex items-center">
-            <IconLink href={href("/my-account/")} label={t.account} className="hidden sm:grid">
-              <svg viewBox="0 0 24 24" className={icon}><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
-            </IconLink>
+            {/* Accounts come after launch (guest checkout meanwhile); the account icon returns with them:
+            <IconLink href={href("/my-account/")} label={t.account} className="hidden sm:grid">…person icon…</IconLink> */}
             <IconLink href={href("/wishlist/")} label={t.wishlist} count={wishlist.length}>
               <svg viewBox="0 0 24 24" className={icon}><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" /></svg>
             </IconLink>
