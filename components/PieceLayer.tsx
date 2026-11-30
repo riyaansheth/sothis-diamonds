@@ -62,12 +62,15 @@ function measure(slot: HTMLElement | undefined) {
     [top, left, bottom, right] = [Math.max(top, c.top), Math.max(left, c.left), Math.min(bottom, c.bottom), Math.min(right, c.right)];
   }
   const h = BASE * (r.height / r.width);
+  // Page coordinates, not the viewport's: the layer scrolls with the page natively, so the piece can't lag
+  // behind a scroll (iPhone Safari scrolls off the main thread and a fixed layer trailed the stone).
+  const [x, y] = [r.left + scrollX, r.top + scrollY];
   const s = r.width / BASE;
   const px = (n: number) => `${(n / s).toFixed(1)}px`;
   return {
     visible: opacity > 0.01 && right > left && bottom > top,
     height: `${h}px`,
-    transform: `translate(${(r.left + r.width / 2 - BASE / 2).toFixed(1)}px, ${(r.top + r.height / 2 - h / 2).toFixed(1)}px) scale(${s.toFixed(4)})`,
+    transform: `translate(${(x + r.width / 2 - BASE / 2).toFixed(1)}px, ${(y + r.height / 2 - h / 2).toFixed(1)}px) scale(${s.toFixed(4)})`,
     opacity: opacity.toFixed(3),
     clip: `inset(${px(top - r.top)} ${px(r.right - right)} ${px(r.bottom - bottom)} ${px(left - r.left)})`, // in the box's unscaled pixels
   };
@@ -77,7 +80,12 @@ function measure(slot: HTMLElement | undefined) {
 function place(box: HTMLElement, p: ReturnType<typeof measure>) {
   const st = box.style;
   const set = (k: "visibility" | "height" | "transform" | "opacity" | "clipPath", v: string) => void (st[k] !== v && (st[k] = v));
-  if (!p) return set("visibility", "hidden");
+  if (!p) {
+    // Parked at the origin with no height, so a piece from another page never stretches this one.
+    set("visibility", "hidden");
+    set("height", "0px");
+    return set("transform", "none");
+  }
   set("visibility", p.visible ? "visible" : "hidden");
   set("height", p.height);
   set("transform", p.transform);
@@ -111,7 +119,9 @@ export function PieceLayer() {
     };
   }, []);
 
-  return keys.map((key) => {
+  // The layer spans the page's width at its top; pieces are placed in page coordinates. Sideways overflow
+  // is clipped so a parked 420px box never makes a phone page scroll sideways.
+  return <div className="absolute inset-x-0 top-0 z-20 h-0 overflow-x-clip">{keys.map((key) => {
     const piece = pieces.get(key)!;
     const active = live.includes(key);
     // The half the slot sits in: a click on the piece opens it (after the stone's spin starts),
@@ -121,7 +131,7 @@ export function PieceLayer() {
       <div
         key={key}
         ref={(el) => void (el ? boxes.current.set(key, el) : boxes.current.delete(key))}
-        className="fixed left-0 top-0 z-20 origin-center will-change-transform"
+        className="absolute left-0 top-0 origin-center will-change-transform"
         style={{ visibility: "hidden", width: BASE }}
         onClick={() => half()?.click()}
         onPointerEnter={() => half()?.setAttribute("data-hover", "")}
@@ -134,5 +144,5 @@ export function PieceLayer() {
         )}
       </div>
     );
-  });
+  })}</div>;
 }

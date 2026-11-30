@@ -827,12 +827,16 @@ html[data-returning] :is(.loader-light, .loader-foot) {
   min-height: 100dvh;
   transition: min-height 1s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+/* Phones: each half is at least half the screen and grows to fit its piece, title and links (on a short
+   screen a fixed half let them spill upward, the stone under the logo and the bracelet cut at the seam). */
 .home-choice .paths > :is(a, button, .paths-half) {
   min-height: 50dvh;
+  flex-basis: auto;
 }
 @media (min-width: 768px) {
   .home-choice .paths > :is(a, button, .paths-half) {
     min-height: 0;
+    flex-basis: 0;
   }
 }
 .home-after {
