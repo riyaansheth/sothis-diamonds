@@ -78,7 +78,8 @@ export function NewChapter({ inspected, worn, wornAt = WORN, t }: { inspected?: 
               )}
             </div>
           </div>
-          <p className="absolute left-6 top-24 text-xs font-semibold uppercase tracking-[0.14em] text-platinum-2">{t.inspection}</p>
+          {/* Lined up with the page margin (.wrap), not the screen edge. */}
+          <p className="absolute top-24 text-xs font-semibold uppercase tracking-[0.14em] text-platinum-2" style={{ left: "max(clamp(1rem, 4vw, 3rem), calc((100% - 80rem) / 2 + clamp(1rem, 4vw, 3rem)))" }}>{t.inspection}</p>
         </div>
 
         {/* Presentation: the same ring, worn, opening around the stone as the plate arrives on it. */}
@@ -88,7 +89,7 @@ export function NewChapter({ inspected, worn, wornAt = WORN, t }: { inspected?: 
           <span aria-hidden className="absolute inset-x-0 top-0 hidden h-32 bg-gradient-to-b from-black/45 to-transparent lg:block" />
         </div>
 
-        <div className="wrap relative flex py-16 lg:absolute lg:inset-y-0 lg:left-[60%] lg:right-0 lg:mx-0 lg:max-w-none lg:items-center lg:px-12 lg:py-0 xl:px-16" style={{ opacity: "var(--copy, 1)" }}>
+        <div className="wrap relative flex py-16 lg:absolute lg:inset-y-0 lg:left-[60%] lg:right-0 lg:mx-0 lg:w-auto lg:max-w-none lg:items-center lg:px-12 lg:py-0 xl:px-16" style={{ opacity: "var(--copy, 1)" }}>
           <div className="min-w-0 max-w-md" style={{ transform: "translateY(calc((1 - var(--copy, 1)) * 2rem))" }}>
             <h2 id="chapter-title" className="font-display text-[2.75rem] leading-[1.05] sm:text-6xl lg:text-[2.4rem] xl:text-[2.9rem]">{t.title}</h2>
             <p className="mt-6 text-lg text-platinum-2">{t.body}</p>

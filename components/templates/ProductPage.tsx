@@ -112,7 +112,8 @@ export function ProductPage({ product: p, lang }: { product: Product; lang: Loca
 
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="text-sm text-platinum-2">{tp.reference} {p.sku}</p>
-          <h1 className="mt-2 text-4xl normal-case sm:text-5xl">{name}</h1>
+          {/* Long jewellery names take a smaller size, so the price and buttons stay near the top. */}
+          <h1 className={`mt-2 normal-case ${name.length > 28 ? "text-3xl leading-[1.12] sm:text-[2.75rem]" : "text-4xl sm:text-5xl"}`}>{name}</h1>
           {isDiamond && <p className="mt-3 text-platinum-2">{[p.attributes.color, p.attributes.clarity, p.attributes.lab].filter(Boolean).join(", ")}</p>}
           <p className="mt-6 text-3xl font-semibold">{p.price ? <Price usd={p.price} /> : null}</p>
           <p className={`mt-1 text-sm ${p.in_stock ? "text-platinum-2" : "text-burgundy"}`}>{p.in_stock ? tp.inStock : tp.sold}</p>

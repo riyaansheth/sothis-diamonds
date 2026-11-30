@@ -39,7 +39,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
               <h2 className="mb-4 font-sans text-sm font-semibold">{title}</h2>
               <ul className="space-y-0.5 text-platinum-2">
                 {links.map(([label, path]) => (
-                  <li key={path}><Link href={href(path)} className="inline-block py-1.5 hover:text-burgundy">{label}</Link></li>
+                  <li key={path}><Link href={href(path)} className="inline-block py-1.5 [hyphens:auto] hover:text-burgundy">{label}</Link></li>
                 ))}
               </ul>
             </nav>

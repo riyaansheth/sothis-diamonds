@@ -138,7 +138,7 @@ export function SellJourney({ lang, kind }: { lang: Locale; kind: Kind }) {
         )}
       </div>
       <div className="max-w-xl">
-        <RevealHeading lines={[t.story.title]} className="text-4xl sm:text-5xl" />
+        <RevealHeading lines={[t.story.title]} className="text-4xl sm:text-5xl lg:text-[clamp(3.25rem,5vw,5.25rem)]" />
         {t.story.body.map((p) => (
           <p key={p} className="mt-6 text-lg text-platinum-2">{p}</p>
         ))}

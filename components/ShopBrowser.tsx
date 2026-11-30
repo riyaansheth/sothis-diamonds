@@ -14,7 +14,8 @@ export type ShopItem = Product & { href: string };
 const SORTS = ["default", "popularity", "newest", "price-asc", "price-desc", "carat"] as const;
 const PER_PAGE = [12, 24, 48] as const;
 const WHITE = ["D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O-P", "Q-R", "S-T", "U-V", "W-X", "Y-Z", "Y"];
-const CLARITY = ["FL", "IF", "VVS1", "VVS2", "VS1", "VS2", "SI1", "SI2", "I1", "I2", "I3"];
+const CLARITY = ["FL", "IF", "VVS1", "VVS2", "VS1", "VS2", "SI1", "SI2", "SI3", "I1", "I2", "I3"];
+const CUT = ["Ideal", "Excellent", "Very Good", "Good", "Fair", "Poor"];
 
 const carat = (p: Product) => Number.parseFloat(p.attributes.carat ?? "") || 0;
 const isFancy = (p: Product) => (p.attributes.color ?? "").toLowerCase().startsWith("fancy");
@@ -74,7 +75,7 @@ function ShopView({ items, t, card, params }: Props & { params: URLSearchParams 
       type: uniq(jewelleryType),
       color: [...uniq((p) => (isFancy(p) ? undefined : p.attributes.color), WHITE), ...(items.some(isFancy) ? ["fancy"] : [])],
       clarity: uniq((p) => p.attributes.clarity, CLARITY),
-      cut: uniq((p) => p.attributes.cut),
+      cut: uniq((p) => p.attributes.cut, CUT),
       lab: uniq((p) => p.attributes.lab),
       carat: carats.length ? [Math.floor(Math.min(...carats) * 10) / 10, Math.ceil(Math.max(...carats) * 10) / 10] : null,
       price: prices.length ? [Math.floor(Math.min(...prices) / 100) * 100, Math.ceil(Math.max(...prices) / 100) * 100] : null,
