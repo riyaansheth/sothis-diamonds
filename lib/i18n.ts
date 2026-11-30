@@ -1,5 +1,10 @@
 import pagePaths from "@/export/data/page_paths.json";
+import { de } from "./dictionaries/de";
 import { en, type Dictionary } from "./dictionaries/en";
+import { es } from "./dictionaries/es";
+import { fr } from "./dictionaries/fr";
+import { it } from "./dictionaries/it";
+import { nl } from "./dictionaries/nl";
 
 export const locales = ["en", "fr", "nl", "de", "it", "es"] as const;
 export type Locale = (typeof locales)[number];
@@ -16,8 +21,9 @@ export const languageNames: Record<Locale, string> = {
 
 export const hasLocale = (value: string): value is Locale => (locales as readonly string[]).includes(value);
 
-// ponytail: only English copy exists for the new design; other languages fall back to it until translated.
-const dictionaries: Record<Locale, Dictionary> = { en, fr: en, nl: en, de: en, it: en, es: en };
+// Customer reviews stay in the customers' own words in every language.
+const withReviews = (d: Dictionary): Dictionary => ({ ...d, reviews: { ...d.reviews, items: en.reviews.items } });
+const dictionaries: Record<Locale, Dictionary> = { en, fr: withReviews(fr), nl: withReviews(nl), de: withReviews(de), it: withReviews(it), es: withReviews(es) };
 export const getDictionary = (locale: Locale) => dictionaries[locale];
 
 const translated = pagePaths as Record<string, Partial<Record<Locale, string>>>;

@@ -62,6 +62,18 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Other languages run longer (German compounds above all): long words hyphenate and may break, so
+     they wrap instead of pushing the page sideways on a phone. */
+  html:not([lang="en"]) body {
+    overflow-wrap: break-word;
+  }
+  html:not([lang="en"]) :is(p, li, dd, h1, h2, h3) {
+    hyphens: auto;
+  }
+  html:not([lang="en"]) :is(button, a, label, .btn) {
+    hyphens: manual;
+  }
+
   h1,
   h2,
   h3 {

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { allProducts, displayName } from "@/lib/products";
+import { hasLocale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 // Checkout: validates the order, prices it from the catalogue (never from the browser) and opens a
@@ -64,7 +65,8 @@ export async function POST(request: Request) {
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
     body: form({
       mode: "payment",
-      locale: "auto",
+      // Stripe's page in the language the order was placed in (/fr/..., /nl/...); English has no prefix.
+      locale: (hasLocale(back.split("/")[1] ?? "") ? back.split("/")[1] : "en") as "en" | "fr" | "nl" | "de" | "it" | "es",
       customer_email: str("email"),
       line_items: products.map((p) => ({
         quantity: 1,

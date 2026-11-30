@@ -140,7 +140,9 @@ export default async function CatchAll({ params }: PageProps<"/[lang]/[...slug]"
   if (route.kind === "product_cat" || route.kind === "product_tag") {
     const term = termBySlug(route.kind, route.slug);
     if (!term) notFound();
-    const title = titleFor(route) ?? term.name;
+    // The main categories are named in the page's language (the shop menu's labels); others keep the shop's name.
+    const named = route.kind === "product_cat" ? t.nav.buyLinks.find(([, path]) => path === `/product-category/${term.slug}/`)?.[0] : undefined;
+    const title = named ?? titleFor(route) ?? term.name;
     const inTerm = route.kind === "product_cat" ? (p: (typeof allProducts)[number]) => p.categories.includes(term.name) : (p: (typeof allProducts)[number]) => (p.tags ?? []).includes(term.name);
     return <ShopPage lang={found.lang} title={title} filter={inTerm} crumbs={[home, shop, { label: title, href: href(found.lang, route) }]} />;
   }

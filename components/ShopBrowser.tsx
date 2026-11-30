@@ -5,9 +5,8 @@ import { useMemo, useRef, type ReactNode } from "react";
 import type { Dictionary } from "@/lib/dictionaries/en";
 import type { Product } from "@/lib/products";
 import { jewelleryType } from "@/lib/shapes";
-import { site } from "@/lib/site";
 import { ProductCard } from "./ProductCard";
-import { useStore } from "./Store";
+import { useMoney } from "./Store";
 
 type T = Dictionary["shop"];
 export type ShopItem = Product & { href: string };
@@ -43,7 +42,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 function ShopView({ items, t, card, params }: Props & { params: URLSearchParams }) {
   const pathname = usePathname();
-  const { currency } = useStore();
+  const money = useMoney();
   const drawer = useRef<HTMLDialogElement>(null);
 
   const set = (patch: Record<string, string | null>) => {
@@ -132,7 +131,6 @@ function ShopView({ items, t, card, params }: Props & { params: URLSearchParams 
   const pages = Math.max(1, Math.ceil(results.length / perPage));
   const shown = results.slice((Math.min(page, pages) - 1) * perPage, Math.min(page, pages) * perPage);
   const active = ["shape", "type", "color", "clarity", "cut", "lab", "carat", "price", "stock"].filter((k) => params.get(k)).length;
-  const rate = currency === "EUR" ? site.eurPerUsd : 1;
 
   const panel = (
     <div className="space-y-8">
@@ -156,7 +154,7 @@ function ShopView({ items, t, card, params }: Props & { params: URLSearchParams 
             max={options.price[1]}
             step={100}
             value={filters.price ?? options.price}
-            format={(v) => new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-IE", { style: "currency", currency, maximumFractionDigits: 0 }).format(v * rate)}
+            format={money}
             onChange={(v) => set({ price: `${v[0]}-${v[1]}` })}
           />
         </Group>
