@@ -235,7 +235,7 @@ export function ValuationForm({ t, lang, fixedType, calculator: c }: { t: T; lan
 
   if (paidRef) {
     return (
-      <div ref={top} role="status" className="bg-ivory-deep p-10 text-center">
+      <div ref={top} role="status" className="scroll-mt-28 bg-ivory-deep p-10 text-center">
         <p className="font-display text-3xl">{t.paidTitle}</p>
         <p className="mx-auto mt-4 max-w-md text-platinum-2">{t.paidBody.replace("{ref}", paidRef)}</p>
       </div>
