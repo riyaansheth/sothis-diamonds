@@ -20,6 +20,7 @@ export type Message = {
   fields: Record<string, string>;
   photos: Photo[];
   delivered: boolean;
+  read_at: string | null;
 };
 
 export const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), ".data");
@@ -42,7 +43,20 @@ function open() {
       delivered INTEGER NOT NULL DEFAULT 0,
       ref TEXT UNIQUE
     );
-    CREATE INDEX IF NOT EXISTS messages_created ON messages (created_at);`);
+    CREATE INDEX IF NOT EXISTS messages_created ON messages (created_at);
+    CREATE TABLE IF NOT EXISTS replies (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      message_id INTEGER NOT NULL REFERENCES messages (id),
+      created_at TEXT NOT NULL,
+      to_addr TEXT NOT NULL,
+      subject TEXT NOT NULL,
+      body TEXT NOT NULL,
+      delivered INTEGER NOT NULL DEFAULT 0
+    );
+    CREATE INDEX IF NOT EXISTS replies_message ON replies (message_id);`);
+  // Added later: when an admin first opened the message (null = unread).
+  const cols = db.prepare("PRAGMA table_info(messages)").all() as { name: string }[];
+  if (!cols.some((c) => c.name === "read_at")) db.exec("ALTER TABLE messages ADD COLUMN read_at TEXT");
   return db;
 }
 
@@ -83,14 +97,51 @@ export function markDelivered(id: number | null, delivered: boolean) {
   }
 }
 
+/** Opening a message in the admin marks it read (first time only); "Mark as unread" clears it. */
+export function markRead(id: number, read: boolean) {
+  if (read) open().prepare("UPDATE messages SET read_at = COALESCE(read_at, ?) WHERE id = ?").run(new Date().toISOString(), id);
+  else open().prepare("UPDATE messages SET read_at = NULL WHERE id = ?").run(id);
+}
+
+export type Reply = { id: number; message_id: number; created_at: string; to_addr: string; subject: string; body: string; delivered: boolean };
+
+export function message(id: number) {
+  const row = open().prepare("SELECT * FROM messages WHERE id = ?").get(id) as Row | undefined;
+  return row ? parse(row) : null;
+}
+
+/** A reply written on the admin page, saved before it is emailed so the text is never lost. */
+export function addReply({ messageId, to, subject, body }: { messageId: number; to: string; subject: string; body: string }) {
+  const r = open()
+    .prepare("INSERT INTO replies (message_id, created_at, to_addr, subject, body) VALUES (?, ?, ?, ?, ?)")
+    .run(messageId, new Date().toISOString(), to, subject, body);
+  return Number(r.lastInsertRowid);
+}
+
+export function markReplyDelivered(id: number, delivered: boolean) {
+  open().prepare("UPDATE replies SET delivered = ? WHERE id = ?").run(delivered ? 1 : 0, id);
+}
+
+/** Replies for the messages on the page, oldest first, keyed by message id. */
+export function repliesFor(ids: number[]) {
+  const out: Record<number, Reply[]> = {};
+  if (!ids.length) return out;
+  const rows = open()
+    .prepare(`SELECT * FROM replies WHERE message_id IN (${ids.map(() => "?").join(",")}) ORDER BY created_at, id`)
+    .all(...ids) as (Omit<Reply, "delivered"> & { delivered: number })[];
+  for (const r of rows) (out[r.message_id] ??= []).push({ ...r, delivered: r.delivered === 1 });
+  return out;
+}
+
 type Row = Omit<Message, "fields" | "photos" | "delivered"> & { fields: string; photos: string; delivered: number };
 const parse = (r: Row): Message => ({ ...r, fields: JSON.parse(r.fields), photos: JSON.parse(r.photos), delivered: r.delivered === 1 });
 
 /** Newest first; `q` searches subject, sender and every field. */
-export function list({ kind, q, page, perPage = 50 }: { kind?: string; q?: string; page: number; perPage?: number }) {
+export function list({ kind, read, q, page, perPage = 50 }: { kind?: string; read?: boolean; q?: string; page: number; perPage?: number }) {
   const d = open();
   const where: string[] = [];
   const args: string[] = [];
+  if (read) where.push("read_at IS NOT NULL");
   if (kind) {
     where.push("kind = ?");
     args.push(kind);
@@ -104,6 +155,7 @@ export function list({ kind, q, page, perPage = 50 }: { kind?: string; q?: strin
   const total = (d.prepare(`SELECT COUNT(*) AS n FROM messages ${w}`).get(...args) as { n: number }).n;
   const rows = d.prepare(`SELECT * FROM messages ${w} ORDER BY created_at DESC, id DESC LIMIT ${perPage} OFFSET ${(page - 1) * perPage}`).all(...args) as Row[];
   const counts = Object.fromEntries((d.prepare("SELECT kind, COUNT(*) AS n FROM messages GROUP BY kind").all() as { kind: string; n: number }[]).map((r) => [r.kind, r.n]));
+  counts.read = (d.prepare("SELECT COUNT(*) AS n FROM messages WHERE read_at IS NOT NULL").get() as { n: number }).n;
   return { total, rows: rows.map(parse), counts };
 }
 

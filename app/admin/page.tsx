@@ -1,8 +1,12 @@
 import { adminConfigured, isAdmin } from "@/lib/admin";
-import { list, type Message } from "@/lib/inbox";
+import { list, repliesFor, type Message, type Reply } from "@/lib/inbox";
+import { mailConfigured } from "@/lib/mail";
+import MessageRow from "./MessageRow";
 
 // Every message the website has sent to info@ (contact, valuation, newsletter, orders), newest first,
-// with date and time (Brussels), all fields and photos. Behind the admin password.
+// with date and time (Brussels), all fields and photos. Opened messages turn grey and are listed under
+// "Read"; each can be answered from here (the reply is emailed from info@ and kept under the message).
+// Behind the admin password.
 
 const KINDS = [
   ["", "All"],
@@ -10,6 +14,7 @@ const KINDS = [
   ["valuation", "Valuations"],
   ["order", "Orders"],
   ["newsletter", "Newsletter"],
+  ["read", "Read"],
 ] as const;
 
 const when = (iso: string) =>
@@ -38,10 +43,10 @@ function Login({ error }: { error?: string }) {
   );
 }
 
-function Row({ m }: { m: Message }) {
+function Row({ m, replies, back, status }: { m: Message; replies: Reply[]; back: string; status?: "sent" | "failed" }) {
   const name = m.fields.name || m.fields.customer || "";
-  return (
-    <details className="group border-b border-line">
+  const canReply = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(m.reply_to);
+  const summary = (
       <summary className="grid cursor-pointer list-none grid-cols-[9.5rem_6rem_1fr] items-baseline gap-3 px-2 py-3 hover:bg-ivory-deep max-md:grid-cols-[1fr_auto] max-md:gap-1">
         <time dateTime={m.created_at} className="text-sm tabular-nums text-platinum-2">{when(m.created_at)}</time>
         <span className="text-xs uppercase tracking-wide text-platinum-2 max-md:order-first max-md:col-span-2">{m.kind}{m.photos.length ? ` · ${m.photos.length} photo${m.photos.length > 1 ? "s" : ""}` : ""}</span>
@@ -50,9 +55,13 @@ function Row({ m }: { m: Message }) {
           <span className="block truncate text-sm text-platinum-2">
             {[name, m.reply_to].filter(Boolean).join(" · ")}
             {!m.delivered && <span className="ml-2 text-red-400">email not delivered</span>}
+            {replies.length > 0 && <span className="ml-2 text-emerald-400">replied</span>}
           </span>
         </span>
       </summary>
+  );
+  return (
+    <MessageRow id={m.id} read={Boolean(m.read_at)} open={Boolean(status)} summary={summary}>
       <div className="px-2 pb-5">
         <dl className="grid grid-cols-[10rem_1fr] gap-x-4 gap-y-1.5 text-sm max-md:grid-cols-1">
           {Object.entries(m.fields).filter(([, v]) => v).map(([k, v]) => (
@@ -76,11 +85,43 @@ function Row({ m }: { m: Message }) {
             ))}
           </div>
         )}
-        {m.reply_to && (
-          <a href={`mailto:${m.reply_to}?subject=${encodeURIComponent(`Re: ${m.subject}`)}`} className="mt-4 inline-block rounded border border-line px-3 py-1.5 text-sm hover:bg-ivory-deep">Reply by email</a>
+        {replies.length > 0 && (
+          <ol className="mt-5 flex flex-col gap-3">
+            {replies.map((r) => (
+              <li key={r.id} className="rounded border border-line bg-ivory-deep p-3 text-sm">
+                <p className="mb-1 text-platinum-2">
+                  Your reply · <time dateTime={r.created_at}>{when(r.created_at)}</time> · to {r.to_addr}
+                  {!r.delivered && <span className="ml-2 text-red-400">not sent</span>}
+                </p>
+                <p className="whitespace-pre-wrap break-words">{r.body}</p>
+              </li>
+            ))}
+          </ol>
+        )}
+        {status === "sent" && <p role="status" className="mt-4 text-sm text-emerald-400">Reply sent to {m.reply_to}.</p>}
+        {status === "failed" && <p role="alert" className="mt-4 text-sm text-red-400">The reply was saved but the email didn&apos;t go out. Try again, or write from info@ directly.</p>}
+        {canReply ? (
+          <form method="post" action="/api/admin/reply/" className="mt-5 flex flex-col gap-2">
+            <input type="hidden" name="id" value={m.id} />
+            <input type="hidden" name="back" value={back} />
+            <label htmlFor={`s${m.id}`} className="text-sm text-platinum-2">Reply to {m.reply_to}</label>
+            <input id={`s${m.id}`} name="subject" required maxLength={300} defaultValue={`Re: ${m.subject}`} className="rounded border border-line bg-ivory-deep px-3 py-2 text-sm" />
+            <textarea name="body" required rows={6} maxLength={20000} aria-label="Reply" placeholder="Write your reply…" className="rounded border border-line bg-ivory-deep px-3 py-2 text-sm" />
+            <p className="text-xs text-platinum-2">Sent from {"info@sothisdiamonds.com"} with the shop signature. The customer&apos;s answer comes back to info@.</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <button disabled={!mailConfigured} className="rounded bg-wine px-4 py-2 text-sm font-medium text-on-accent hover:bg-wine-2 disabled:opacity-50">Send reply</button>
+              <button formAction="/api/admin/read/" formNoValidate name="unread" value="1" className="text-sm text-platinum-2 underline">Mark as unread</button>
+            </div>
+          </form>
+        ) : (
+          <form method="post" action="/api/admin/read/" className="mt-5">
+            <input type="hidden" name="id" value={m.id} />
+            <input type="hidden" name="back" value={back} />
+            <button name="unread" value="1" className="text-sm text-platinum-2 underline">Mark as unread</button>
+          </form>
         )}
       </div>
-    </details>
+    </MessageRow>
   );
 }
 
@@ -91,9 +132,13 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const kind = KINDS.some(([k]) => k && k === sp.kind) ? sp.kind : undefined;
   const q = sp.q?.trim().slice(0, 100) || undefined;
   const page = Math.max(1, Number(sp.page) || 1);
-  const { total, rows, counts } = list({ kind, q, page });
+  const read = kind === "read";
+  const { total, rows, counts } = list({ kind: read ? undefined : kind, read, q, page });
+  const replies = repliesFor(rows.map((m) => m.id));
+  const back = href({ kind, q, page });
+  const status = (id: number) => (Number(sp.replied) === id ? "sent" : Number(sp.replyfailed) === id ? "failed" : undefined);
   const pages = Math.max(1, Math.ceil(total / 50));
-  const all = Object.values(counts).reduce((a, b) => a + b, 0);
+  const all = Object.entries(counts).reduce((a, [k, n]) => (k === "read" ? a : a + n), 0);
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
@@ -120,9 +165,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       </form>
 
       {rows.length === 0 ? (
-        <p className="py-12 text-center text-platinum-2">{q || kind ? "No messages match." : "No messages yet. Every form sent from the website from now on appears here."}</p>
+        <p className="py-12 text-center text-platinum-2">{read && !q ? "No read messages yet. Messages you open are listed here." : q || kind ? "No messages match." : "No messages yet. Every form sent from the website from now on appears here."}</p>
       ) : (
-        <section className="border-t border-line">{rows.map((m) => <Row key={m.id} m={m} />)}</section>
+        <section className="border-t border-line">{rows.map((m) => <Row key={m.id} m={m} replies={replies[m.id] ?? []} back={back} status={status(m.id)} />)}</section>
       )}
 
       {pages > 1 && (

@@ -52,3 +52,26 @@ async function deliver({ subject, replyTo, fields, photos }: { subject: string; 
     return false;
   }
 }
+
+const signature = `\n\n--\n${site.name}\n${site.address.street}, ${site.address.postcode} ${site.address.city}, ${site.address.country}\n${site.phones[0]}\n${site.url.replace("https://", "")}`;
+
+/** A reply typed on the admin page, emailed to the customer from the shop address (it lands in the
+ *  account's Sent folder like any other mail). Replies to it come back to info@. */
+export async function sendReply({ to, subject, body }: { to: string; subject: string; body: string }) {
+  if (!transport) return false;
+  const text = `${body.trim()}${signature}`;
+  try {
+    await transport.sendMail({
+      from: `"${site.name}" <${SMTP_USER}>`,
+      to,
+      replyTo: MAIL_TO,
+      subject: `${PREFIX}${subject}`.replace(/[\r\n]+/g, " "),
+      text,
+      html: `<div style="font:15px/1.5 sans-serif;white-space:pre-wrap">${esc(text)}</div>`,
+    });
+    return true;
+  } catch (e) {
+    console.error(`[mail] reply failed: ${(e as Error).message}`);
+    return false;
+  }
+}
