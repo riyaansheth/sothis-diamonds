@@ -35,7 +35,7 @@ function Login({ error }: { error?: string }) {
         <form method="post" action="/api/admin/login/" className="flex flex-col gap-3">
           <label htmlFor="pw" className="text-sm text-platinum-2">Password</label>
           <input id="pw" name="password" type="password" autoComplete="current-password" required autoFocus className="rounded border border-line bg-ivory-deep px-3 py-2 text-ink" />
-          {error && <p className="text-sm text-red-400">{error === "wait" ? "Too many attempts. Try again in 15 minutes." : "Wrong password."}</p>}
+          {error && <p className="text-sm text-red-700">{error === "wait" ? "Too many attempts. Try again in 15 minutes." : "Wrong password."}</p>}
           <button className="rounded bg-wine px-4 py-2 font-medium text-on-accent hover:bg-wine-2">Sign in</button>
         </form>
       )}
@@ -47,24 +47,24 @@ function Row({ m, replies, back, status }: { m: Message; replies: Reply[]; back:
   const name = m.fields.name || m.fields.customer || "";
   const canReply = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(m.reply_to);
   const summary = (
-      <summary className="grid cursor-pointer list-none grid-cols-[9.5rem_6rem_1fr] items-baseline gap-3 px-2 py-3 hover:bg-ivory-deep max-md:grid-cols-[1fr_auto] max-md:gap-1">
+      <summary className="grid cursor-pointer list-none grid-cols-[9.5rem_6rem_1fr] items-baseline gap-3 px-4 py-3 hover:bg-ivory max-md:grid-cols-[1fr_auto] max-md:gap-1">
         <time dateTime={m.created_at} className="text-sm tabular-nums text-platinum-2">{when(m.created_at)}</time>
         <span className="text-xs uppercase tracking-wide text-platinum-2 max-md:order-first max-md:col-span-2">{m.kind}{m.photos.length ? ` · ${m.photos.length} photo${m.photos.length > 1 ? "s" : ""}` : ""}</span>
         <span className="min-w-0 max-md:col-span-2">
-          <span className="block truncate">{m.subject}</span>
+          <span className="block truncate font-semibold group-data-read:font-normal">{m.subject}</span>
           <span className="block truncate text-sm text-platinum-2">
             {[name, m.reply_to].filter(Boolean).join(" · ")}
-            {m.payment === "pending" && <span className="ml-2 text-amber-400">awaiting payment</span>}
-            {m.payment === "paid" && <span className="ml-2 text-emerald-400">fee paid</span>}
-            {!m.delivered && m.payment !== "pending" && <span className="ml-2 text-red-400">email not delivered</span>}
-            {replies.length > 0 && <span className="ml-2 text-emerald-400">replied</span>}
+            {m.payment === "pending" && <span className="ml-2 text-amber-700">awaiting payment</span>}
+            {m.payment === "paid" && <span className="ml-2 text-emerald-700">fee paid</span>}
+            {!m.delivered && m.payment !== "pending" && <span className="ml-2 text-red-700">email not delivered</span>}
+            {replies.length > 0 && <span className="ml-2 text-emerald-700">replied</span>}
           </span>
         </span>
       </summary>
   );
   return (
     <MessageRow id={m.id} read={Boolean(m.read_at)} open={Boolean(status)} summary={summary}>
-      <div className="px-2 pb-5">
+      <div className="px-4 pb-5">
         <dl className="grid grid-cols-[10rem_1fr] gap-x-4 gap-y-1.5 text-sm max-md:grid-cols-1">
           {Object.entries(m.fields).filter(([, v]) => v).map(([k, v]) => (
             <div key={k} className="contents">
@@ -90,18 +90,18 @@ function Row({ m, replies, back, status }: { m: Message; replies: Reply[]; back:
         {replies.length > 0 && (
           <ol className="mt-5 flex flex-col gap-3">
             {replies.map((r) => (
-              <li key={r.id} className="rounded border border-line bg-ivory-deep p-3 text-sm">
+              <li key={r.id} className="rounded border border-line bg-ivory p-3 text-sm">
                 <p className="mb-1 text-platinum-2">
                   Your reply · <time dateTime={r.created_at}>{when(r.created_at)}</time> · to {r.to_addr}
-                  {!r.delivered && <span className="ml-2 text-red-400">not sent</span>}
+                  {!r.delivered && <span className="ml-2 text-red-700">not sent</span>}
                 </p>
                 <p className="whitespace-pre-wrap break-words">{r.body}</p>
               </li>
             ))}
           </ol>
         )}
-        {status === "sent" && <p role="status" className="mt-4 text-sm text-emerald-400">Reply sent to {m.reply_to}.</p>}
-        {status === "failed" && <p role="alert" className="mt-4 text-sm text-red-400">The reply was saved but the email didn&apos;t go out. Try again, or write from info@ directly.</p>}
+        {status === "sent" && <p role="status" className="mt-4 text-sm text-emerald-700">Reply sent to {m.reply_to}.</p>}
+        {status === "failed" && <p role="alert" className="mt-4 text-sm text-red-700">The reply was saved but the email didn&apos;t go out. Try again, or write from info@ directly.</p>}
         {canReply ? (
           <form method="post" action="/api/admin/reply/" className="mt-5 flex flex-col gap-2">
             <input type="hidden" name="id" value={m.id} />
@@ -163,13 +163,13 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         {kind && <input type="hidden" name="kind" value={kind} />}
         <label htmlFor="q" className="sr-only">Search</label>
         <input id="q" name="q" defaultValue={q} placeholder="Search name, email, phone, reference…" className="min-w-0 flex-1 rounded border border-line bg-ivory-deep px-3 py-2" />
-        <button className="rounded border border-line px-4 py-2 hover:bg-ivory-deep">Search</button>
+        <button className="rounded border border-line bg-ivory-deep px-4 py-2 hover:bg-ivory">Search</button>
       </form>
 
       {rows.length === 0 ? (
         <p className="py-12 text-center text-platinum-2">{read && !q ? "No read messages yet. Messages you open are listed here." : q || kind ? "No messages match." : "No messages yet. Every form sent from the website from now on appears here."}</p>
       ) : (
-        <section className="border-t border-line">{rows.map((m) => <Row key={m.id} m={m} replies={replies[m.id] ?? []} back={back} status={status(m.id)} />)}</section>
+        <section className="overflow-hidden rounded-lg border border-line bg-ivory-deep shadow-sm">{rows.map((m) => <Row key={m.id} m={m} replies={replies[m.id] ?? []} back={back} status={status(m.id)} />)}</section>
       )}
 
       {pages > 1 && (

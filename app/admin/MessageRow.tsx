@@ -10,7 +10,7 @@ export default function MessageRow({ id, read, open, summary, children }: { id: 
       id={`m${id}`}
       open={open}
       data-read={isRead || undefined}
-      className="group border-b border-line data-read:[&>summary]:opacity-50"
+      className="group border-b border-line last:border-b-0 data-read:[&>summary]:opacity-60"
       onToggle={(e) => {
         if (!e.currentTarget.open || isRead) return;
         setRead(true);
