@@ -115,6 +115,9 @@ export function ValuationForm({ t, lang, fixedType, calculator: c }: { t: T; lan
   const [result, setResult] = useState<{ ref: string; delivered: boolean } | null>(null);
   const top = useRef<HTMLDivElement>(null);
   const files = useRef<HTMLInputElement>(null);
+  // Back from Stripe Checkout (the valuation fee): ?valuation=paid&ref=… or ?valuation=cancelled.
+  const paidRef = params.get("valuation") === "paid" ? (params.get("ref") ?? "").slice(0, 40) : null;
+  const cancelled = params.get("valuation") === "cancelled";
 
   const type = (fixedType ?? values.type) as ItemType | undefined;
   const fields = useMemo(() => (type ? fieldsFor(type, t, c) : []), [type, t, c]);
@@ -142,6 +145,27 @@ export function ValuationForm({ t, lang, fixedType, calculator: c }: { t: T; lan
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from browser storage
     setValues(next);
   }, [params, fixedType]);
+
+  // Back from Stripe: show the outcome where the form is, not at the top of the page.
+  useEffect(() => {
+    if (paidRef || cancelled) top.current?.scrollIntoView({ block: "start" });
+  }, [paidRef, cancelled]);
+
+  // Back-button from Stripe's page restores this page from the cache: let the form be sent again.
+  useEffect(() => {
+    const reset = (e: PageTransitionEvent) => e.persisted && setStatus("idle");
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
+
+  // Paid: the request is with the shop, so the draft can go.
+  useEffect(() => {
+    if (!paidRef) return;
+    trackLead("valuation_paid");
+    try {
+      sessionStorage.removeItem(DRAFT);
+    } catch {}
+  }, [paidRef]);
 
   // Sell pages show the stone being described beside the form (StoneStage).
   useEffect(() => {
@@ -190,11 +214,14 @@ export function ValuationForm({ t, lang, fixedType, calculator: c }: { t: T; lan
     for (const k of ["notes", "name", "email", "phone", "country", "contactBy"]) if (values[k]) body.set(k, values[k]);
     body.set("lang", lang);
     if (c) body.set("calculator", "yes");
+    body.set("returnPath", window.location.pathname);
     photos.forEach((p) => body.append("photos", p));
     try {
       const res = await fetch("/api/valuation/", { method: "POST", body });
       if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
+      // The fee is paid on Stripe's page; the draft stays until the payment comes back as done.
+      if (data.url) return window.location.assign(data.url);
       setResult(data);
       setStatus("done");
       if (data.delivered) trackLead(c ? "calculator" : `valuation_${type}`);
@@ -205,6 +232,15 @@ export function ValuationForm({ t, lang, fixedType, calculator: c }: { t: T; lan
       setStatus("error");
     }
   };
+
+  if (paidRef) {
+    return (
+      <div ref={top} role="status" className="bg-ivory-deep p-10 text-center">
+        <p className="font-display text-3xl">{t.paidTitle}</p>
+        <p className="mx-auto mt-4 max-w-md text-platinum-2">{t.paidBody.replace("{ref}", paidRef)}</p>
+      </div>
+    );
+  }
 
   if (status === "done" && result) {
     return (
@@ -390,11 +426,13 @@ export function ValuationForm({ t, lang, fixedType, calculator: c }: { t: T; lan
           </ul>
         )}
         {status === "error" && <p role="alert" className="-mt-6 text-sm text-burgundy">{t.error.replace("{email}", site.email)}</p>}
+        {cancelled && status === "idle" && <p role="alert" className="-mt-6 text-sm text-burgundy">{t.cancelled}</p>}
 
         <div>
           <button type="submit" className="btn btn-primary w-full sm:w-auto" disabled={status === "sending"}>
             {status === "sending" ? t.sending : (c?.submit ?? t.submit)}
           </button>
+          <p className="mt-3 text-sm text-platinum-2">{t.feeNote}</p>
         </div>
       </form>
     </div>

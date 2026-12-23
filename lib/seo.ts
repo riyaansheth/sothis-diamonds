@@ -11,28 +11,28 @@ const BRAND = "Sothis Diamonds";
 /** Money pages: the query each one should own, in its title and description. */
 export const PAGE_META: Record<string, { title: string; description: string }> = {
   "sell-diamond": {
-    title: "Sell Your Diamond in Antwerp: Free Valuation | Sothis",
-    description: "Sell your diamond to Antwerp specialists at Hoveniersstraat 2. Free valuation by certified gemmologists, a clear offer, no commission and fully insured pickup.",
+    title: "Sell Your Diamond in Antwerp: Expert Valuation | Sothis",
+    description: "Sell your diamond to Antwerp specialists at Hoveniersstraat 2. Expert valuation by certified gemmologists, a clear offer, no commission and fully insured pickup.",
   },
   "sell-your-diamond": {
-    title: "Request a Free Diamond Valuation | Sothis Diamonds",
-    description: "Tell us about your diamond, ring, watch or jewellery and get a free, no-obligation valuation and a clear offer from our Antwerp specialists.",
+    title: "Request a Diamond Valuation | Sothis Diamonds",
+    description: "Tell us about your diamond, ring, watch or jewellery and get an expert valuation and a clear offer from our Antwerp specialists.",
   },
   "sell-watches": {
     title: "Sell Your Rolex or Luxury Watch in Antwerp | Sothis",
-    description: "Sell your Rolex or luxury watch in Antwerp, with or without papers. Free valuation, a clear offer, no commission and fully insured pickup.",
+    description: "Sell your Rolex or luxury watch in Antwerp, with or without papers. Expert valuation, a clear offer, no commission and fully insured pickup.",
   },
   "sell-colored-stones": {
     title: "Sell Sapphires, Rubies & Emeralds in Antwerp | Sothis",
-    description: "Sell sapphires, rubies and emeralds to Antwerp specialists. Free valuation, a clear offer and no commission.",
+    description: "Sell sapphires, rubies and emeralds to Antwerp specialists. Expert valuation, a clear offer and no commission.",
   },
   "sell-other-jewellery": {
     title: "Sell Gold & Diamond Jewellery in Antwerp | Sothis",
-    description: "Sell rings, necklaces, bracelets, earrings and designer jewellery in Antwerp. Free valuation, a clear offer, no commission and insured pickup.",
+    description: "Sell rings, necklaces, bracelets, earrings and designer jewellery in Antwerp. Expert valuation, a clear offer, no commission and insured pickup.",
   },
   "antique-jewellery": {
     title: "Sell Antique & Vintage Jewellery in Antwerp | Sothis",
-    description: "Sell signed Van Cleef & Arpels, Cartier and Bulgari pieces, antique jewellery and old cut diamonds to Antwerp specialists. Free valuation, no commission.",
+    description: "Sell signed Van Cleef & Arpels, Cartier and Bulgari pieces, antique jewellery and old cut diamonds to Antwerp specialists. Expert valuation, no commission.",
   },
   shop: {
     title: "Buy GIA Certified Diamonds Online | Antwerp | Sothis",
@@ -52,7 +52,7 @@ export const PAGE_META: Record<string, { title: string; description: string }> =
   },
   "diamond-valuation-calculator": {
     title: "Diamond Value Calculator: Estimate Your Diamond | Sothis",
-    description: "Estimate what your diamond is worth from its carat, colour, clarity and cut, then get a free expert valuation from our Antwerp specialists.",
+    description: "Estimate what your diamond is worth from its carat, colour, clarity and cut, then get an expert valuation from our Antwerp specialists.",
   },
 };
 

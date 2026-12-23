@@ -1,6 +1,7 @@
+import { readFile } from "node:fs/promises";
 import nodemailer from "nodemailer";
 import { site } from "./site";
-import { record, markDelivered, type Kind } from "./inbox";
+import { record, markDelivered, photoPath, type Kind, type Message } from "./inbox";
 
 // Form deliveries to the shop inbox, info@sothisdiamonds.com (where the old site sent every form and
 // order), over SMTP. The login is set only on the server (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS;
@@ -24,12 +25,31 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
  *  Every message is also saved for the admin page first (lib/inbox), even if the email then fails. */
 export async function sendForm({ kind, ref, subject, replyTo, fields, photos }: { kind: Kind; ref?: string; subject: string; replyTo: string; fields: Record<string, string>; photos: File[] }) {
   const id = await record({ kind, ref, subject, replyTo, fields, photos });
-  const sent = await deliver({ subject, replyTo, fields, photos });
+  const attachments = await Promise.all(photos.map(async (p) => ({ filename: p.name, content: Buffer.from(await p.arrayBuffer()), contentType: p.type || undefined })));
+  const sent = await deliver({ subject, replyTo, fields, attachments });
   markDelivered(id, sent);
   return sent;
 }
 
-async function deliver({ subject, replyTo, fields, photos }: { subject: string; replyTo: string; fields: Record<string, string>; photos: File[] }) {
+/** Emails a message that was saved earlier (a valuation once its fee is paid), photos read from disk. */
+export async function sendSaved(m: Message, subject = m.subject) {
+  const attachments = (
+    await Promise.all(
+      m.photos.map(async (p) => {
+        const file = photoPath(p);
+        const content = file ? await readFile(file).catch(() => null) : null;
+        return content ? { filename: p.name, content, contentType: p.type } : null;
+      }),
+    )
+  ).filter((a) => a !== null);
+  const sent = await deliver({ subject, replyTo: m.reply_to, fields: m.fields, attachments });
+  markDelivered(m.id, sent);
+  return sent;
+}
+
+type Attachment = { filename: string; content: Buffer; contentType?: string };
+
+async function deliver({ subject, replyTo, fields, attachments }: { subject: string; replyTo: string; fields: Record<string, string>; attachments: Attachment[] }) {
   if (!transport) return false;
   const rows = Object.entries(fields).filter(([, v]) => v);
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
@@ -44,7 +64,7 @@ async function deliver({ subject, replyTo, fields, photos }: { subject: string; 
       subject: `${PREFIX}${subject}`.replace(/[\r\n]+/g, " "),
       text,
       html,
-      attachments: await Promise.all(photos.map(async (p) => ({ filename: p.name, content: Buffer.from(await p.arrayBuffer()), contentType: p.type || undefined }))),
+      attachments,
     });
     return true;
   } catch (e) {

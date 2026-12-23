@@ -4,7 +4,7 @@ export const it: Dictionary = {
   meta: {
     title: "Acquisto diamanti ad Anversa: vendere e comprare diamanti | Sothis",
     description:
-      "Venda i suoi diamanti, pietre colorate, orologi e gioielli a specialisti di Anversa. Valutazione gratuita, nessuna commissione, ritiro interamente assicurato. Acquisti online diamanti certificati.",
+      "Venda i suoi diamanti, pietre colorate, orologi e gioielli a specialisti di Anversa. Valutazione esperta, nessuna commissione, ritiro interamente assicurato. Acquisti online diamanti certificati.",
   },
   nav: {
     sell: "Venda il suo diamante",
@@ -16,7 +16,7 @@ export const it: Dictionary = {
     cart: "Carrello",
     sellToUs: "Venda a noi",
     sellJewellery: "Venda i suoi gioielli",
-    valuation: "Valutazione gratuita",
+    valuation: "Richieda una valutazione",
     buyFromUs: "Acquisti da noi",
     resources: "Guide",
     about: "Chi siamo",
@@ -39,7 +39,7 @@ export const it: Dictionary = {
     resourceLinks: [
       ["Vendere un anello di fidanzamento", "/sell-your-engagement-ring/"],
       ["Vendere un anello con diamante", "/sell-your-diamond-ring/"],
-      ["Valutazione gratuita in Belgio", "/free-diamond-valuation-belgium/"],
+      ["Valutazione di diamanti in Belgio", "/free-diamond-valuation-belgium/"],
       ["Calcolatore di valutazione", "/diamond-valuation-calculator/"],
       ["Vendere un diamante in Belgio", "/sell-your-diamond-belgium/"],
       ["Vendere senza certificato", "/sell-diamond-without-certificate/"],
@@ -56,9 +56,9 @@ export const it: Dictionary = {
     ],
     intro:
       "Valutazioni oneste, il miglior valore di mercato e spedizioni interamente assicurate, dal cuore del quartiere dei diamanti di Anversa.",
-    primary: "Richieda una valutazione gratuita",
+    primary: "Richieda una valutazione",
     secondary: "Scopra la collezione",
-    promises: ["Valutazione gratuita", "Nessuna commissione", "Ritiro interamente assicurato", "Pagamento rapido"],
+    promises: ["Valutazione esperta", "Nessuna commissione", "Ritiro interamente assicurato", "Pagamento rapido"],
     loupeLink: "Vedi questa pietra",
   },
   home: {
@@ -71,7 +71,7 @@ export const it: Dictionary = {
     sellInstead: ["Desidera vendere?", "Scopra come vendere"] as [string, string],
     buy: "Acquistare",
     sell: "Vendere",
-    valuationCta: "Richieda una valutazione gratuita",
+    valuationCta: "Richieda una valutazione",
   },
   // The homepage choice (Diamond | Jewellery), then Buy | Sell inside each: four journey pages.
   journeys: {
@@ -81,7 +81,7 @@ export const it: Dictionary = {
       cta: "Scopra i diamanti",
       instead: "Cerca gioielli?",
       metaTitle: "Diamanti: acquistare o vendere ad Anversa | Sothis Diamonds",
-      description: "Acquisti diamanti naturali certificati o venda i suoi a specialisti di Anversa. Valutazione gratuita, nessuna commissione, spedizione assicurata.",
+      description: "Acquisti diamanti naturali certificati o venda i suoi a specialisti di Anversa. Valutazione esperta, nessuna commissione, spedizione assicurata.",
       buy: {
         title: "Acquistare diamanti",
         body: "Diamanti naturali certificati dal nostro inventario di Anversa.",
@@ -91,10 +91,10 @@ export const it: Dictionary = {
       },
       sell: {
         title: "Venda il suo diamante",
-        body: "Diamanti e pietre colorate, sciolti o montati. Valutazione gratuita, nessuna commissione.",
+        body: "Diamanti e pietre colorate, sciolti o montati. Valutazione esperta, nessuna commissione.",
         cta: "Scopra come vendere",
         metaTitle: "Vendere il suo diamante ad Anversa | Sothis Diamonds",
-        description: "Venda diamanti e pietre colorate a specialisti di Anversa. Valutazione gratuita, nessuna commissione, ritiro interamente assicurato.",
+        description: "Venda diamanti e pietre colorate a specialisti di Anversa. Valutazione esperta, nessuna commissione, ritiro interamente assicurato.",
       },
     },
     jewellery: {
@@ -103,7 +103,7 @@ export const it: Dictionary = {
       cta: "Scopra i gioielli",
       instead: "Cerca diamanti sciolti?",
       metaTitle: "Gioielli: acquistare o vendere ad Anversa | Sothis Diamonds",
-      description: "Acquisti gioielli di pregio con diamanti naturali e gemme, o venda i suoi gioielli, orologi e pezzi antichi. Valutazione gratuita, nessuna commissione.",
+      description: "Acquisti gioielli di pregio con diamanti naturali e gemme, o venda i suoi gioielli, orologi e pezzi antichi. Valutazione esperta, nessuna commissione.",
       buy: {
         title: "Acquistare gioielli",
         body: "Gioielli di pregio con diamanti naturali e gemme, dalla nostra collezione di Anversa.",
@@ -113,10 +113,10 @@ export const it: Dictionary = {
       },
       sell: {
         title: "Venda i suoi gioielli",
-        body: "Anelli, collane, orologi e pezzi antichi. Valutazione gratuita, nessuna commissione.",
+        body: "Anelli, collane, orologi e pezzi antichi. Valutazione esperta, nessuna commissione.",
         cta: "Scopra come vendere",
         metaTitle: "Vendere gioielli e orologi ad Anversa | Sothis Diamonds",
-        description: "Venda anelli, collane, bracciali, orologi e gioielli antichi a specialisti di Anversa. Valutazione gratuita, nessuna commissione, ritiro interamente assicurato.",
+        description: "Venda anelli, collane, bracciali, orologi e gioielli antichi a specialisti di Anversa. Valutazione esperta, nessuna commissione, ritiro interamente assicurato.",
       },
     },
   },
@@ -290,7 +290,7 @@ export const it: Dictionary = {
     title: "Perché Sothis",
     items: [
       ["Gemmologi certificati", "Decenni di esperienza dietro ogni valutazione."],
-      ["Valutazioni gratuite e trasparenti", "Vede come arriviamo alla nostra offerta."],
+      ["Valutazioni trasparenti", "Vede come arriviamo alla nostra offerta."],
       ["Le migliori offerte di mercato", "Nessun intermediario e nessuna commissione."],
       ["Ritiro assicurato", "Ritiro gratuito e interamente assicurato con FedEx, UPS, Malca-Amit, Ferrari Group o Brink’s."],
       ["Rapidi dall’inizio alla fine", "Valutazioni rapide e pagamento rapido."],
@@ -317,8 +317,8 @@ export const it: Dictionary = {
     failed: "Qualcosa non ha funzionato. Riprovi o ci scriva.",
   },
   closing: {
-    title: "Pensa di vendere? Ottenga una valutazione esperta, gratuita e senza impegno.",
-    primary: "Richieda una valutazione gratuita",
+    title: "Pensa di vendere? Ottenga una valutazione esperta dai nostri gemmologi di Anversa.",
+    primary: "Richieda una valutazione",
     secondary: "Ci contatti",
   },
   footer: {
@@ -332,7 +332,7 @@ export const it: Dictionary = {
     rights: "Tutti i diritti riservati.",
     resourceLinks: [
       ["Calcolatore di valutazione", "/diamond-valuation-calculator/"],
-      ["Valutazione gratuita in Belgio", "/free-diamond-valuation-belgium/"],
+      ["Valutazione di diamanti in Belgio", "/free-diamond-valuation-belgium/"],
       ["Blog", "/blog/"],
     ],
     companyLinks: [
@@ -366,7 +366,7 @@ export const it: Dictionary = {
     pages: {
       diamond: {
         title: "Venda il suo diamante",
-        line: "Sciolto o montato, certificato o no: una valutazione esperta e gratuita da Anversa.",
+        line: "Sciolto o montato, certificato o no: una valutazione esperta da Anversa.",
         buys: ["Diamanti sciolti di ogni dimensione", "Anelli di fidanzamento e solitari", "Pietre certificate (GIA, IGI, HRD)", "Diamanti senza certificato", "Diamanti di colore fancy", "Tagli old mine e old European", "Gioielli firmati: Van Cleef & Arpels, Cartier, Bulgari"],
       },
       coloured: {
@@ -386,16 +386,16 @@ export const it: Dictionary = {
       },
       other: {
         title: "Venda i suoi gioielli",
-        line: "Anelli, collane, bracciali, orecchini e perle: una valutazione esperta e gratuita da Anversa.",
+        line: "Anelli, collane, bracciali, orecchini e perle: una valutazione esperta da Anversa.",
         buys: ["Anelli", "Collane e pendenti", "Bracciali", "Orecchini", "Perle", "Gioielli in oro e platino"],
       },
       general: {
         title: "Venda a Sothis Diamonds",
-        line: "Diamanti, pietre colorate, orologi e gioielli: una valutazione gratuita e senza impegno.",
+        line: "Diamanti, pietre colorate, orologi e gioielli: una valutazione esperta e un’offerta chiara.",
         buys: ["Diamanti", "Pietre colorate", "Orologi", "Gioielli antichi e firmati", "Altri gioielli"],
       },
     },
-    formTitle: "Ottenga la sua valutazione gratuita",
+    formTitle: "Ottenga la sua valutazione",
     stepsTitle: "Come funziona",
     buysTitle: "Che cosa acquistiamo",
     valuesTitle: "Perché Sothis",
@@ -410,11 +410,11 @@ export const it: Dictionary = {
     faqMore: "Altre domande? Un gemmologo risponde personalmente.",
     faqContact: "Ci contatti",
     faq: [
-      ["La valutazione è gratuita?", "Sì. Descrivere il suo pezzo e ricevere una valutazione non costa nulla. Un gemmologo esamina personalmente ogni richiesta, e Lei non ha alcun obbligo di accettare l’offerta che Le facciamo."],
+      ["Quanto costa una valutazione?", "100 USD, pagati online in modo sicuro quando invia la sua richiesta. Un gemmologo esamina personalmente ogni richiesta, e Lei non ha alcun obbligo di accettare l’offerta che Le facciamo."],
       ["Come invio il mio pezzo?", "Una volta accettata un’offerta, organizziamo un ritiro gratuito e interamente assicurato con FedEx, UPS, Malca-Amit, Ferrari Group o Brink’s dalla sua porta, così il suo pezzo è coperto per tutto il tragitto. Se preferisce, può anche portarcelo di persona ad Anversa."],
       ["Quando vengo pagato?", "Non appena il suo pezzo arriva e i nostri esperti lo hanno ispezionato e confermato che corrisponde alla descrizione, il pagamento va direttamente sul suo conto bancario. Non ci sono commissioni né costi nascosti: l’importo che offriamo è l’importo che riceve."],
       ["Mi serve un certificato?", "No. Un certificato GIA, IGI o HRD ci aiuta a formulare un’offerta più precisa, ma acquistiamo anche diamanti e gioielli senza certificato. I nostri gemmologi valutano direttamente le pietre non certificate all’arrivo del suo pezzo."],
-      ["E se non accetto l’offerta?", "Non succede nulla. L’offerta è senza impegno e non ci deve nulla."],
+      ["E se non accetto l’offerta?", "Non succede nulla. L’offerta è senza impegno e può semplicemente rifiutarla."],
       ["Acquistate diamanti di laboratorio?", "No. Acquistiamo solo diamanti naturali. Se non è sicuro che la sua pietra sia naturale, la descriva comunque e i nostri gemmologi glielo diranno."],
       ["Acquistate gioielli in argento?", "No. Acquistiamo gioielli in oro e platino, non pezzi in argento o rame."],
     ],
@@ -423,7 +423,7 @@ export const it: Dictionary = {
     title: "Calcolatore di valutazione dei diamanti",
     line: "Descriva il suo diamante passo dopo passo. Un gemmologo esamina ogni richiesta e risponde con una valutazione: non mostriamo prezzi automatici, perché due pietre con le stesse caratteristiche possono valere cifre molto diverse.",
     formTitle: "Descriva il suo diamante",
-    submit: "Ottenga la valutazione del gemmologo",
+    submit: "Continua al pagamento (100 USD)",
     summary: "La sua pietra",
     articleTitle: "Come si valutano i diamanti",
     cut: "Qualità del taglio",
@@ -448,8 +448,12 @@ export const it: Dictionary = {
     back: "Indietro",
     stoneColourHint: "Scelga il colore più vicino alla sua pietra, soprattutto per i diamanti fancy e le gemme colorate.",
     clearColour: "Cancella colore",
-    submit: "Richiedi la valutazione",
-    sending: "Invio in corso…",
+    submit: "Continua al pagamento (100 USD)",
+    sending: "Apertura del pagamento sicuro…",
+    feeNote: "Costo della valutazione: 100 USD, pagati online in modo sicuro quando invia la sua richiesta.",
+    paidTitle: "Pagamento ricevuto",
+    paidBody: "Grazie. La sua richiesta di valutazione (riferimento {ref}) è stata pagata ed è ora nelle mani dei nostri gemmologi. La contatteremo a breve.",
+    cancelled: "Il pagamento non è stato completato, quindi la sua richiesta non è stata inviata. Può riprovare: i suoi dati sono ancora compilati, ma aggiunga di nuovo le sue foto.",
     required: "Obbligatorio",
     optional: "facoltativo",
     itemType: "Che cosa vende?",
@@ -526,15 +530,15 @@ export const it: Dictionary = {
     depth: "Profondità",
     related: "Pietre simili",
     sellTitle: "Possiede una pietra come questa?",
-    sellBody: "Acquistiamo diamanti di ogni dimensione. Ottenga una valutazione gratuita e senza impegno dai nostri gemmologi di Anversa.",
-    sellCta: "Richieda una valutazione gratuita",
+    sellBody: "Acquistiamo diamanti di ogni dimensione. Ottenga una valutazione esperta dai nostri gemmologi di Anversa.",
+    sellCta: "Richieda una valutazione",
     description: "Descrizione",
   },
   notFound: {
     title: "Questa pagina non c’è",
     body: "Il link potrebbe essere vecchio o errato. Ecco alcuni buoni punti da cui continuare:",
     home: "Torna alla homepage",
-    sell: "Richieda una valutazione gratuita",
+    sell: "Richieda una valutazione",
     shop: "Scopra la collezione",
     building: "Questa pagina è in fase di rinnovo e tornerà a breve.",
   },
@@ -553,10 +557,10 @@ export const it: Dictionary = {
     quick: "Risposta rapida",
     faq: "Domande frequenti",
     guides: "Altre guide alla vendita",
-    formTitle: "Richieda una valutazione gratuita",
+    formTitle: "Richieda una valutazione",
     valuationTitle: "Curioso di sapere quanto vale il suo diamante?",
-    valuationBody: "Invii qualche foto e alcuni dettagli. Un gemmologo risponde con una valutazione gratuita e senza impegno.",
-    valuationCta: "Richieda una valutazione gratuita",
+    valuationBody: "Invii qualche foto e alcuni dettagli. Un gemmologo risponde con una valutazione e un’offerta chiara.",
+    valuationCta: "Richieda una valutazione",
     prev: "Pagina precedente",
     next: "Pagina successiva",
     page: "Pagina {n}",
@@ -692,8 +696,8 @@ export const it: Dictionary = {
     inspection: "Ispezione",
     // Two paths
     sellTitle: "Venda i suoi gioielli",
-    sellBody: "Inizi con una valutazione gratuita e senza impegno.",
-    sellCta: "Richieda una valutazione gratuita",
+    sellBody: "Inizi con una valutazione esperta.",
+    sellCta: "Richieda una valutazione",
     buyTitle: "Scopra la nostra collezione",
     buyBody: "Diamanti certificati e gioielli di pregio.",
     buyCta: "Scopra la collezione",

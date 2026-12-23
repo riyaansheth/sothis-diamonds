@@ -4,7 +4,7 @@ export const nl: Dictionary = {
   meta: {
     title: "Diamantaankoper Antwerpen: diamanten verkopen & kopen | Sothis",
     description:
-      "Verkoop uw diamanten, gekleurde stenen, horloges en juwelen aan specialisten in Antwerpen. Gratis taxatie, geen commissie, volledig verzekerde ophaling. Koop gecertificeerde diamanten online.",
+      "Verkoop uw diamanten, gekleurde stenen, horloges en juwelen aan specialisten in Antwerpen. Deskundige taxatie, geen commissie, volledig verzekerde ophaling. Koop gecertificeerde diamanten online.",
   },
   nav: {
     sell: "Verkoop uw diamant",
@@ -16,7 +16,7 @@ export const nl: Dictionary = {
     cart: "Winkelmandje",
     sellToUs: "Verkoop aan ons",
     sellJewellery: "Verkoop uw juwelen",
-    valuation: "Gratis taxatie",
+    valuation: "Vraag een taxatie",
     buyFromUs: "Koop bij ons",
     resources: "Gidsen",
     about: "Over ons",
@@ -39,7 +39,7 @@ export const nl: Dictionary = {
     resourceLinks: [
       ["Een verlovingsring verkopen", "/sell-your-engagement-ring/"],
       ["Een diamanten ring verkopen", "/sell-your-diamond-ring/"],
-      ["Gratis taxatie in België", "/free-diamond-valuation-belgium/"],
+      ["Diamanttaxatie in België", "/free-diamond-valuation-belgium/"],
       ["Taxatiecalculator", "/diamond-valuation-calculator/"],
       ["Uw diamant verkopen in België", "/sell-your-diamond-belgium/"],
       ["Verkopen zonder certificaat", "/sell-diamond-without-certificate/"],
@@ -56,9 +56,9 @@ export const nl: Dictionary = {
     ],
     intro:
       "Eerlijke taxaties, de beste marktwaarde en volledig verzekerde verzending, vanuit het hart van de Antwerpse diamantwijk.",
-    primary: "Vraag een gratis taxatie",
+    primary: "Vraag een taxatie",
     secondary: "Ontdek de collectie",
-    promises: ["Gratis taxatie", "Geen commissie", "Volledig verzekerde ophaling", "Snelle betaling"],
+    promises: ["Deskundige taxatie", "Geen commissie", "Volledig verzekerde ophaling", "Snelle betaling"],
     loupeLink: "Bekijk deze steen",
   },
   home: {
@@ -71,7 +71,7 @@ export const nl: Dictionary = {
     sellInstead: ["Liever verkopen?", "Zo werkt verkopen"] as [string, string],
     buy: "Kopen",
     sell: "Verkopen",
-    valuationCta: "Vraag een gratis taxatie",
+    valuationCta: "Vraag een taxatie",
   },
   // The homepage choice (Diamond | Jewellery), then Buy | Sell inside each: four journey pages.
   journeys: {
@@ -81,7 +81,7 @@ export const nl: Dictionary = {
       cta: "Ontdek diamanten",
       instead: "Op zoek naar juwelen?",
       metaTitle: "Diamanten: kopen of verkopen in Antwerpen | Sothis Diamonds",
-      description: "Koop gecertificeerde natuurlijke diamanten of verkoop de uwe aan specialisten in Antwerpen. Gratis taxatie, geen commissie, verzekerde verzending.",
+      description: "Koop gecertificeerde natuurlijke diamanten of verkoop de uwe aan specialisten in Antwerpen. Deskundige taxatie, geen commissie, verzekerde verzending.",
       buy: {
         title: "Diamanten kopen",
         body: "Gecertificeerde natuurlijke diamanten uit onze Antwerpse voorraad.",
@@ -91,10 +91,10 @@ export const nl: Dictionary = {
       },
       sell: {
         title: "Verkoop uw diamant",
-        body: "Diamanten en gekleurde stenen, los of gezet. Gratis taxatie, geen commissie.",
+        body: "Diamanten en gekleurde stenen, los of gezet. Deskundige taxatie, geen commissie.",
         cta: "Zo werkt verkopen",
         metaTitle: "Uw diamant verkopen in Antwerpen | Sothis Diamonds",
-        description: "Verkoop diamanten en gekleurde stenen aan specialisten in Antwerpen. Gratis taxatie, geen commissie, volledig verzekerde ophaling.",
+        description: "Verkoop diamanten en gekleurde stenen aan specialisten in Antwerpen. Deskundige taxatie, geen commissie, volledig verzekerde ophaling.",
       },
     },
     jewellery: {
@@ -103,7 +103,7 @@ export const nl: Dictionary = {
       cta: "Ontdek juwelen",
       instead: "Op zoek naar losse diamanten?",
       metaTitle: "Juwelen: kopen of verkopen in Antwerpen | Sothis Diamonds",
-      description: "Koop fijne juwelen gezet met natuurlijke diamanten en edelstenen, of verkoop uw juwelen, horloges en antieke stukken. Gratis taxatie, geen commissie.",
+      description: "Koop fijne juwelen gezet met natuurlijke diamanten en edelstenen, of verkoop uw juwelen, horloges en antieke stukken. Deskundige taxatie, geen commissie.",
       buy: {
         title: "Juwelen kopen",
         body: "Fijne juwelen gezet met natuurlijke diamanten en edelstenen, uit onze Antwerpse collectie.",
@@ -113,10 +113,10 @@ export const nl: Dictionary = {
       },
       sell: {
         title: "Verkoop uw juwelen",
-        body: "Ringen, halskettingen, horloges en antieke stukken. Gratis taxatie, geen commissie.",
+        body: "Ringen, halskettingen, horloges en antieke stukken. Deskundige taxatie, geen commissie.",
         cta: "Zo werkt verkopen",
         metaTitle: "Uw juwelen en horloges verkopen in Antwerpen | Sothis Diamonds",
-        description: "Verkoop ringen, halskettingen, armbanden, horloges en antieke juwelen aan specialisten in Antwerpen. Gratis taxatie, geen commissie, volledig verzekerde ophaling.",
+        description: "Verkoop ringen, halskettingen, armbanden, horloges en antieke juwelen aan specialisten in Antwerpen. Deskundige taxatie, geen commissie, volledig verzekerde ophaling.",
       },
     },
   },
@@ -290,7 +290,7 @@ export const nl: Dictionary = {
     title: "Waarom Sothis",
     items: [
       ["Gecertificeerde gemmologen", "Tientallen jaren ervaring achter elke taxatie."],
-      ["Gratis, transparante taxaties", "U ziet hoe we tot ons bod komen."],
+      ["Transparante taxaties", "U ziet hoe we tot ons bod komen."],
       ["Topbiedingen", "Geen tussenpersonen en geen commissie."],
       ["Verzekerde ophaling", "Gratis, volledig verzekerde ophaling met FedEx, UPS, Malca-Amit, Ferrari Group of Brink’s."],
       ["Snel van begin tot eind", "Snelle taxaties en snelle betaling."],
@@ -317,8 +317,8 @@ export const nl: Dictionary = {
     failed: "Er ging iets mis. Probeer het opnieuw of mail ons.",
   },
   closing: {
-    title: "Overweegt u te verkopen? Vraag een deskundige taxatie, gratis en zonder verplichting.",
-    primary: "Vraag een gratis taxatie",
+    title: "Overweegt u te verkopen? Vraag een deskundige taxatie bij onze Antwerpse gemmologen.",
+    primary: "Vraag een taxatie",
     secondary: "Neem contact op",
   },
   footer: {
@@ -332,7 +332,7 @@ export const nl: Dictionary = {
     rights: "Alle rechten voorbehouden.",
     resourceLinks: [
       ["Taxatiecalculator", "/diamond-valuation-calculator/"],
-      ["Gratis taxatie in België", "/free-diamond-valuation-belgium/"],
+      ["Diamanttaxatie in België", "/free-diamond-valuation-belgium/"],
       ["Blog", "/blog/"],
     ],
     companyLinks: [
@@ -366,7 +366,7 @@ export const nl: Dictionary = {
     pages: {
       diamond: {
         title: "Verkoop uw diamant",
-        line: "Los of gezet, met of zonder certificaat: een gratis, deskundige taxatie vanuit Antwerpen.",
+        line: "Los of gezet, met of zonder certificaat: een deskundige taxatie vanuit Antwerpen.",
         buys: ["Losse diamanten van elke grootte", "Verlovings- en solitairringen", "Gecertificeerde stenen (GIA, IGI, HRD)", "Diamanten zonder certificaat", "Fancy gekleurde diamanten", "Old mine- en oud-Europese slijpvormen", "Gesigneerde juwelen: Van Cleef & Arpels, Cartier, Bulgari"],
       },
       coloured: {
@@ -386,16 +386,16 @@ export const nl: Dictionary = {
       },
       other: {
         title: "Verkoop uw juwelen",
-        line: "Ringen, halskettingen, armbanden, oorbellen en parels: een gratis, deskundige taxatie vanuit Antwerpen.",
+        line: "Ringen, halskettingen, armbanden, oorbellen en parels: een deskundige taxatie vanuit Antwerpen.",
         buys: ["Ringen", "Halskettingen en hangers", "Armbanden", "Oorbellen", "Parels", "Gouden en platina juwelen"],
       },
       general: {
         title: "Verkoop aan Sothis Diamonds",
-        line: "Diamanten, gekleurde stenen, horloges en juwelen: een gratis taxatie zonder verplichting.",
+        line: "Diamanten, gekleurde stenen, horloges en juwelen: een deskundige taxatie en een duidelijk bod.",
         buys: ["Diamanten", "Gekleurde stenen", "Horloges", "Antieke en gesigneerde juwelen", "Andere juwelen"],
       },
     },
-    formTitle: "Vraag uw gratis taxatie",
+    formTitle: "Vraag uw taxatie",
     stepsTitle: "Zo werkt het",
     buysTitle: "Wat we kopen",
     valuesTitle: "Waarom Sothis",
@@ -410,11 +410,11 @@ export const nl: Dictionary = {
     faqMore: "Nog iets anders? Een gemmoloog antwoordt u persoonlijk.",
     faqContact: "Neem contact op",
     faq: [
-      ["Is de taxatie gratis?", "Ja. Uw stuk beschrijven en een taxatie ontvangen kost niets. Een gemmoloog bekijkt elke aanvraag persoonlijk, en u bent niet verplicht ons bod te aanvaarden."],
+      ["Wat kost een taxatie?", "US$ 100, veilig online betaald wanneer u uw aanvraag verstuurt. Een gemmoloog bekijkt elke aanvraag persoonlijk, en u bent niet verplicht ons bod te aanvaarden."],
       ["Hoe verstuur ik mijn stuk?", "Zodra u een bod aanvaardt, regelen we een gratis, volledig verzekerde ophaling aan uw deur met FedEx, UPS, Malca-Amit, Ferrari Group of Brink’s, zodat uw stuk de hele weg verzekerd is. Wilt u liever, dan kunt u het ook persoonlijk bij ons in Antwerpen brengen."],
       ["Wanneer word ik betaald?", "Zodra uw stuk aankomt en onze experts het hebben gekeurd en bevestigd dat het overeenkomt met de beschrijving, gaat de betaling rechtstreeks naar uw bankrekening. Er zijn geen commissies of verborgen kosten: het bedrag dat we bieden is het bedrag dat u ontvangt."],
       ["Heb ik een certificaat nodig?", "Nee. Een rapport van GIA, IGI of HRD helpt ons een preciezer bod te doen, maar we kopen ook diamanten en juwelen zonder. Onze gemmologen beoordelen stenen zonder certificaat zelf wanneer uw stuk aankomt."],
-      ["Wat als ik het bod niet aanvaard?", "Dan gebeurt er niets. Het bod is vrijblijvend, en u bent ons niets verschuldigd."],
+      ["Wat als ik het bod niet aanvaard?", "Dan gebeurt er niets. Het bod is vrijblijvend, en u mag het gewoon weigeren."],
       ["Kopen jullie labdiamanten?", "Nee. We kopen alleen natuurlijke diamanten. Weet u niet zeker of uw steen natuurlijk is, beschrijf hem dan toch en onze gemmologen zeggen het u."],
       ["Kopen jullie zilveren juwelen?", "Nee. We kopen gouden en platina juwelen, geen stukken in zilver of koper."],
     ],
@@ -423,7 +423,7 @@ export const nl: Dictionary = {
     title: "Taxatiecalculator voor diamanten",
     line: "Beschrijf uw diamant stap voor stap. Een gemmoloog bekijkt elke aanvraag en antwoordt met een taxatie: we tonen geen automatische prijzen, want twee stenen met dezelfde gradaties kunnen heel verschillend in waarde zijn.",
     formTitle: "Beschrijf uw diamant",
-    submit: "Vraag mijn deskundige taxatie",
+    submit: "Doorgaan naar betaling (US$ 100)",
     summary: "Uw steen",
     articleTitle: "Hoe diamanten worden gewaardeerd",
     cut: "Slijpkwaliteit",
@@ -448,8 +448,12 @@ export const nl: Dictionary = {
     back: "Terug",
     stoneColourHint: "Kies de kleur die het dichtst bij uw steen ligt, vooral bij fancy gekleurde diamanten en gekleurde edelstenen.",
     clearColour: "Kleur wissen",
-    submit: "Vraag mijn taxatie aan",
-    sending: "Bezig met verzenden…",
+    submit: "Doorgaan naar betaling (US$ 100)",
+    sending: "Beveiligde betaling wordt geopend…",
+    feeNote: "Taxatiekosten: US$ 100, veilig online betaald wanneer u uw aanvraag verstuurt.",
+    paidTitle: "Betaling ontvangen",
+    paidBody: "Dank u. Uw taxatieaanvraag (referentie {ref}) is betaald en ligt bij onze gemmologen. We nemen binnenkort contact met u op.",
+    cancelled: "De betaling is niet voltooid, dus uw aanvraag is niet verstuurd. U kunt het opnieuw proberen: uw gegevens staan nog ingevuld, maar voeg uw foto’s opnieuw toe.",
     required: "Verplicht",
     optional: "optioneel",
     itemType: "Wat verkoopt u?",
@@ -526,15 +530,15 @@ export const nl: Dictionary = {
     depth: "Diepte",
     related: "Vergelijkbare stenen",
     sellTitle: "Hebt u zelf zo’n steen?",
-    sellBody: "We kopen diamanten van elke grootte. Vraag een gratis, vrijblijvende taxatie bij onze gemmologen in Antwerpen.",
-    sellCta: "Vraag een gratis taxatie",
+    sellBody: "We kopen diamanten van elke grootte. Vraag een deskundige taxatie bij onze gemmologen in Antwerpen.",
+    sellCta: "Vraag een taxatie",
     description: "Beschrijving",
   },
   notFound: {
     title: "Deze pagina bestaat niet",
     body: "De link is misschien verouderd of verkeerd getypt. Hier kunt u verder:",
     home: "Terug naar de homepage",
-    sell: "Vraag een gratis taxatie",
+    sell: "Vraag een taxatie",
     shop: "Ontdek de collectie",
     building: "Deze pagina wordt vernieuwd en is binnenkort terug.",
   },
@@ -553,10 +557,10 @@ export const nl: Dictionary = {
     quick: "Kort antwoord",
     faq: "Veelgestelde vragen",
     guides: "Meer verkoopgidsen",
-    formTitle: "Vraag een gratis taxatie aan",
+    formTitle: "Vraag een taxatie aan",
     valuationTitle: "Benieuwd wat uw diamant waard is?",
-    valuationBody: "Stuur een paar foto’s en gegevens. Een gemmoloog antwoordt met een gratis, vrijblijvende taxatie.",
-    valuationCta: "Vraag een gratis taxatie",
+    valuationBody: "Stuur een paar foto’s en gegevens. Een gemmoloog antwoordt met een taxatie en een duidelijk bod.",
+    valuationCta: "Vraag een taxatie",
     prev: "Vorige pagina",
     next: "Volgende pagina",
     page: "Pagina {n}",
@@ -692,8 +696,8 @@ export const nl: Dictionary = {
     inspection: "Keuring",
     // Two paths
     sellTitle: "Verkoop uw juwelen",
-    sellBody: "Begin met een gratis, vrijblijvende taxatie.",
-    sellCta: "Vraag een gratis taxatie",
+    sellBody: "Begin met een deskundige taxatie.",
+    sellCta: "Vraag een taxatie",
     buyTitle: "Ontdek onze collectie",
     buyBody: "Ontdek gecertificeerde diamanten en fijne juwelen.",
     buyCta: "Ontdek de collectie",

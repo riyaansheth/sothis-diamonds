@@ -54,7 +54,9 @@ function Row({ m, replies, back, status }: { m: Message; replies: Reply[]; back:
           <span className="block truncate">{m.subject}</span>
           <span className="block truncate text-sm text-platinum-2">
             {[name, m.reply_to].filter(Boolean).join(" · ")}
-            {!m.delivered && <span className="ml-2 text-red-400">email not delivered</span>}
+            {m.payment === "pending" && <span className="ml-2 text-amber-400">awaiting payment</span>}
+            {m.payment === "paid" && <span className="ml-2 text-emerald-400">fee paid</span>}
+            {!m.delivered && m.payment !== "pending" && <span className="ml-2 text-red-400">email not delivered</span>}
             {replies.length > 0 && <span className="ml-2 text-emerald-400">replied</span>}
           </span>
         </span>

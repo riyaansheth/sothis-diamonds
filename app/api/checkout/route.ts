@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { allProducts, displayName } from "@/lib/products";
 import { hasLocale } from "@/lib/i18n";
 import { site } from "@/lib/site";
+import { createCheckout } from "@/lib/stripe";
 
 // Checkout: validates the order, prices it from the catalogue (never from the browser) and opens a
 // Stripe Checkout session, charged in EUR (the Stripe account's currency). Without STRIPE_SECRET_KEY
@@ -12,15 +13,6 @@ const BILLING = ["bill_firstName", "bill_lastName", "bill_address", "bill_postco
 // ponytail: one cap for every method; above it the order is paid by bank transfer by arrangement.
 // Raise or split per method once the client has agreed limits with Stripe.
 const MAX_ONLINE_EUR = 25_000;
-
-/** Stripe's form encoding: nested objects and arrays as a[b][0][c]=v. */
-function form(value: unknown, key = "", out = new URLSearchParams()) {
-  if (value === undefined) return out;
-  if (value !== null && typeof value === "object") {
-    for (const [k, v] of Object.entries(value)) form(v, key ? `${key}[${k}]` : k, out);
-  } else out.append(key, String(value));
-  return out;
-}
 
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -60,10 +52,9 @@ export async function POST(request: Request) {
     billing: body.sameBilling === false ? address("bill_") : "same as shipping",
   };
 
-  const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
-    body: form({
+  const url = await createCheckout(
+    key,
+    {
       mode: "payment",
       // Stripe's page in the language the order was placed in (/fr/..., /nl/...); English has no prefix.
       locale: (hasLocale(back.split("/")[1] ?? "") ? back.split("/")[1] : "en") as "en" | "fr" | "nl" | "de" | "it" | "es",
@@ -77,13 +68,9 @@ export async function POST(request: Request) {
       payment_intent_data: { metadata: details, description: `Sothis Diamonds: ${details.skus}` },
       success_url: `${origin}${back}?paid={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}${back}`,
-    }),
-  });
-  const session = await res.json();
-  if (!res.ok) {
-    // The error only: never the customer's details.
-    console.error(`[checkout] stripe ${res.status}: ${session?.error?.message ?? "unknown error"}`);
-    return NextResponse.json({ error: "Payment could not be started." }, { status: 502 });
-  }
-  return NextResponse.json({ connected: true, url: session.url });
+    },
+    "checkout",
+  );
+  if (!url) return NextResponse.json({ error: "Payment could not be started." }, { status: 502 });
+  return NextResponse.json({ connected: true, url });
 }

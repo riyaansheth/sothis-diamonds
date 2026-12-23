@@ -1,9 +1,11 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
-import { sendForm } from "@/lib/mail";
+import { markPaid, message } from "@/lib/inbox";
+import { sendForm, sendSaved } from "@/lib/mail";
 
 // Stripe tells us when an order is paid; the shop gets a "New order" email at info@ (as the old site's
-// WooCommerce did). Called by Stripe, not the browser, so it arrives even if the customer closes the tab.
+// WooCommerce did). A paid valuation fee (metadata.kind "valuation") sends the saved valuation request,
+// with its photos, instead. Called by Stripe, not the browser, so it arrives even if the customer closes the tab.
 // Needs STRIPE_WEBHOOK_SECRET (the endpoint's signing secret) next to STRIPE_SECRET_KEY on the server.
 
 const TOLERANCE_S = 300;
@@ -48,6 +50,7 @@ export async function POST(request: Request) {
   if (!paidNow && event.type !== "checkout.session.async_payment_succeeded") return NextResponse.json({ received: true });
 
   const s = event.data.object;
+  if (s.metadata?.kind === "valuation") return valuationPaid(s, event.livemode);
   const res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${s.id}/line_items?limit=100`, { headers: { Authorization: `Bearer ${key}` } });
   const lines = res.ok ? ((await res.json()).data as { description: string; amount_total: number; currency: string }[]) : [];
   const m = s.metadata ?? {};
@@ -73,5 +76,22 @@ export async function POST(request: Request) {
   });
   // Not sent: a 500 makes Stripe retry later (it retries for up to three days).
   console.info(`[order] ${s.id} emailed=${delivered}`);
+  return delivered ? NextResponse.json({ received: true }) : NextResponse.json({ error: "Email failed." }, { status: 500 });
+}
+
+/** The valuation fee is paid: mark the saved request paid and email it to the shop (once; a retried event
+ *  after a successful email changes nothing). */
+async function valuationPaid(s: Session, livemode: boolean) {
+  const id = Number(s.metadata?.message);
+  const saved = message(id);
+  if (!saved) {
+    console.error(`[valuation] paid session ${s.id} has no saved request ${id}`);
+    return NextResponse.json({ received: true });
+  }
+  if (saved.payment === "paid" && saved.delivered) return NextResponse.json({ received: true });
+  const link = s.payment_intent ? `https://dashboard.stripe.com/${livemode ? "" : "test/"}payments/${s.payment_intent}` : s.id;
+  const m = markPaid(id, `Paid ${money(s.amount_total, s.currency)} online (${link})`)!;
+  const delivered = await sendSaved(m, `${m.subject} [fee paid]${livemode ? "" : " [Stripe test mode]"}`);
+  console.info(`[valuation] ${saved.fields.reference ?? id} paid, emailed=${delivered}`);
   return delivered ? NextResponse.json({ received: true }) : NextResponse.json({ error: "Email failed." }, { status: 500 });
 }

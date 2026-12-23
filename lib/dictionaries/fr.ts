@@ -4,7 +4,7 @@ export const fr: Dictionary = {
   meta: {
     title: "Achat de diamants à Anvers : vendre et acheter | Sothis",
     description:
-      "Vendez vos diamants, pierres de couleur, montres et bijoux à des spécialistes anversois. Estimation gratuite, sans commission, enlèvement entièrement assuré. Achetez des diamants certifiés en ligne.",
+      "Vendez vos diamants, pierres de couleur, montres et bijoux à des spécialistes anversois. Estimation d’expert, sans commission, enlèvement entièrement assuré. Achetez des diamants certifiés en ligne.",
   },
   nav: {
     sell: "Vendre votre diamant",
@@ -16,7 +16,7 @@ export const fr: Dictionary = {
     cart: "Panier",
     sellToUs: "Nous vendre",
     sellJewellery: "Vendre vos bijoux",
-    valuation: "Estimation gratuite",
+    valuation: "Obtenir une estimation",
     buyFromUs: "Acheter chez nous",
     resources: "Guides",
     about: "À propos",
@@ -39,7 +39,7 @@ export const fr: Dictionary = {
     resourceLinks: [
       ["Vendre une bague de fiançailles", "/sell-your-engagement-ring/"],
       ["Vendre une bague en diamant", "/sell-your-diamond-ring/"],
-      ["Estimation gratuite en Belgique", "/free-diamond-valuation-belgium/"],
+      ["Estimation de diamant en Belgique", "/free-diamond-valuation-belgium/"],
       ["Calculateur d’estimation", "/diamond-valuation-calculator/"],
       ["Vendre votre diamant en Belgique", "/sell-your-diamond-belgium/"],
       ["Vendre sans certificat", "/sell-diamond-without-certificate/"],
@@ -56,9 +56,9 @@ export const fr: Dictionary = {
     ],
     intro:
       "Des estimations honnêtes, la meilleure valeur du marché et une expédition entièrement assurée, au cœur du quartier diamantaire d’Anvers.",
-    primary: "Obtenir une estimation gratuite",
+    primary: "Obtenir une estimation",
     secondary: "Découvrir la collection",
-    promises: ["Estimation gratuite", "Sans commission", "Enlèvement entièrement assuré", "Paiement rapide"],
+    promises: ["Estimation d’expert", "Sans commission", "Enlèvement entièrement assuré", "Paiement rapide"],
     loupeLink: "Voir cette pierre",
   },
   home: {
@@ -71,7 +71,7 @@ export const fr: Dictionary = {
     sellInstead: ["Vous souhaitez vendre ?", "Comment vendre"] as [string, string],
     buy: "Acheter",
     sell: "Vendre",
-    valuationCta: "Obtenir une estimation gratuite",
+    valuationCta: "Obtenir une estimation",
   },
   // The homepage choice (Diamond | Jewellery), then Buy | Sell inside each: four journey pages.
   journeys: {
@@ -81,7 +81,7 @@ export const fr: Dictionary = {
       cta: "Découvrir les diamants",
       instead: "Vous cherchez des bijoux ?",
       metaTitle: "Diamants : acheter ou vendre à Anvers | Sothis Diamonds",
-      description: "Achetez des diamants naturels certifiés ou vendez les vôtres à des spécialistes anversois. Estimation gratuite, sans commission, expédition assurée.",
+      description: "Achetez des diamants naturels certifiés ou vendez les vôtres à des spécialistes anversois. Estimation d’expert, sans commission, expédition assurée.",
       buy: {
         title: "Acheter des diamants",
         body: "Des diamants naturels certifiés, issus de notre stock à Anvers.",
@@ -91,10 +91,10 @@ export const fr: Dictionary = {
       },
       sell: {
         title: "Vendre votre diamant",
-        body: "Diamants et pierres de couleur, sur papier ou sertis. Estimation gratuite, sans commission.",
+        body: "Diamants et pierres de couleur, sur papier ou sertis. Estimation d’expert, sans commission.",
         cta: "Comment vendre",
         metaTitle: "Vendre votre diamant à Anvers | Sothis Diamonds",
-        description: "Vendez diamants et pierres de couleur à des spécialistes anversois. Estimation gratuite, sans commission, enlèvement entièrement assuré.",
+        description: "Vendez diamants et pierres de couleur à des spécialistes anversois. Estimation d’expert, sans commission, enlèvement entièrement assuré.",
       },
     },
     jewellery: {
@@ -103,7 +103,7 @@ export const fr: Dictionary = {
       cta: "Découvrir les bijoux",
       instead: "Vous cherchez des diamants sur papier ?",
       metaTitle: "Bijoux : acheter ou vendre à Anvers | Sothis Diamonds",
-      description: "Achetez de la haute joaillerie sertie de diamants naturels et de pierres précieuses, ou vendez vos bijoux, montres et pièces anciennes. Estimation gratuite, sans commission.",
+      description: "Achetez de la haute joaillerie sertie de diamants naturels et de pierres précieuses, ou vendez vos bijoux, montres et pièces anciennes. Estimation d’expert, sans commission.",
       buy: {
         title: "Acheter des bijoux",
         body: "Des bijoux sertis de diamants naturels et de pierres précieuses, issus de notre collection anversoise.",
@@ -113,10 +113,10 @@ export const fr: Dictionary = {
       },
       sell: {
         title: "Vendre vos bijoux",
-        body: "Bagues, colliers, montres et pièces anciennes. Estimation gratuite, sans commission.",
+        body: "Bagues, colliers, montres et pièces anciennes. Estimation d’expert, sans commission.",
         cta: "Comment vendre",
         metaTitle: "Vendre vos bijoux et montres à Anvers | Sothis Diamonds",
-        description: "Vendez bagues, colliers, bracelets, montres et bijoux anciens à des spécialistes anversois. Estimation gratuite, sans commission, enlèvement entièrement assuré.",
+        description: "Vendez bagues, colliers, bracelets, montres et bijoux anciens à des spécialistes anversois. Estimation d’expert, sans commission, enlèvement entièrement assuré.",
       },
     },
   },
@@ -290,7 +290,7 @@ export const fr: Dictionary = {
     title: "Pourquoi Sothis",
     items: [
       ["Gemmologues certifiés", "Des décennies d’expérience derrière chaque estimation."],
-      ["Estimations gratuites et transparentes", "Vous voyez comment nous établissons notre offre."],
+      ["Estimations transparentes", "Vous voyez comment nous établissons notre offre."],
       ["Les meilleures offres du marché", "Sans intermédiaires et sans commission."],
       ["Enlèvement assuré", "Enlèvement gratuit et entièrement assuré avec FedEx, UPS, Malca-Amit, Ferrari Group ou Brink’s."],
       ["Rapide du début à la fin", "Estimations rapides et paiement rapide."],
@@ -317,8 +317,8 @@ export const fr: Dictionary = {
     failed: "Une erreur s’est produite. Réessayez ou écrivez-nous.",
   },
   closing: {
-    title: "Vous pensez vendre ? Obtenez une estimation d’expert, gratuite et sans engagement.",
-    primary: "Obtenir une estimation gratuite",
+    title: "Vous pensez vendre ? Obtenez une estimation d’expert de nos gemmologues anversois.",
+    primary: "Obtenir une estimation",
     secondary: "Nous contacter",
   },
   footer: {
@@ -332,7 +332,7 @@ export const fr: Dictionary = {
     rights: "Tous droits réservés.",
     resourceLinks: [
       ["Calculateur d’estimation", "/diamond-valuation-calculator/"],
-      ["Estimation gratuite en Belgique", "/free-diamond-valuation-belgium/"],
+      ["Estimation de diamant en Belgique", "/free-diamond-valuation-belgium/"],
       ["Blog", "/blog/"],
     ],
     companyLinks: [
@@ -366,7 +366,7 @@ export const fr: Dictionary = {
     pages: {
       diamond: {
         title: "Vendre votre diamant",
-        line: "Sur papier ou serti, certifié ou non : une estimation d’expert gratuite, depuis Anvers.",
+        line: "Sur papier ou serti, certifié ou non : une estimation d’expert, depuis Anvers.",
         buys: ["Diamants sur papier de toute taille", "Bagues de fiançailles et solitaires", "Pierres certifiées (GIA, IGI, HRD)", "Diamants sans certificat", "Diamants de couleur fantaisie", "Tailles anciennes et européennes anciennes", "Bijoux signés : Van Cleef & Arpels, Cartier, Bulgari"],
       },
       coloured: {
@@ -386,16 +386,16 @@ export const fr: Dictionary = {
       },
       other: {
         title: "Vendre vos bijoux",
-        line: "Bagues, colliers, bracelets, boucles d’oreilles et perles : une estimation d’expert gratuite, depuis Anvers.",
+        line: "Bagues, colliers, bracelets, boucles d’oreilles et perles : une estimation d’expert, depuis Anvers.",
         buys: ["Bagues", "Colliers et pendentifs", "Bracelets", "Boucles d’oreilles", "Perles", "Bijoux en or et en platine"],
       },
       general: {
         title: "Vendre à Sothis Diamonds",
-        line: "Diamants, pierres de couleur, montres et bijoux : une estimation gratuite et sans engagement.",
+        line: "Diamants, pierres de couleur, montres et bijoux : une estimation d’expert et une offre claire.",
         buys: ["Diamants", "Pierres de couleur", "Montres", "Bijoux anciens et signés", "Autres bijoux"],
       },
     },
-    formTitle: "Obtenez votre estimation gratuite",
+    formTitle: "Obtenez votre estimation",
     stepsTitle: "Comment ça marche",
     buysTitle: "Ce que nous achetons",
     valuesTitle: "Pourquoi Sothis",
@@ -410,11 +410,11 @@ export const fr: Dictionary = {
     faqMore: "Une autre question ? Un gemmologue vous répond personnellement.",
     faqContact: "Nous contacter",
     faq: [
-      ["L’estimation est-elle gratuite ?", "Oui. Décrire votre pièce et recevoir une estimation ne coûte rien. Un gemmologue examine personnellement chaque demande, et vous n’êtes nullement tenu d’accepter l’offre que nous vous faisons."],
+      ["Combien coûte une estimation ?", "100 $ US, payés en ligne de manière sécurisée lorsque vous envoyez votre demande. Un gemmologue examine personnellement chaque demande, et vous n’êtes nullement tenu d’accepter l’offre que nous vous faisons."],
       ["Comment envoyer ma pièce ?", "Dès que vous acceptez une offre, nous organisons un enlèvement gratuit et entièrement assuré à votre domicile avec FedEx, UPS, Malca-Amit, Ferrari Group ou Brink’s, afin que votre pièce soit couverte tout au long du trajet. Si vous préférez, vous pouvez aussi nous l’apporter en personne à Anvers."],
       ["Quand suis-je payé ?", "Dès que votre pièce est arrivée et que nos experts l’ont inspectée et ont confirmé qu’elle correspond à la description, le paiement est versé directement sur votre compte bancaire. Aucune commission ni aucun frais caché : le montant offert est le montant que vous recevez."],
       ["Ai-je besoin d’un certificat ?", "Non. Un rapport GIA, IGI ou HRD nous aide à formuler une offre plus précise, mais nous achetons aussi des diamants et des bijoux sans certificat. Nos gemmologues évaluent eux-mêmes les pierres non certifiées à l’arrivée de votre pièce."],
-      ["Et si je n’accepte pas l’offre ?", "Rien ne se passe. L’offre est sans engagement, et vous ne nous devez rien."],
+      ["Et si je n’accepte pas l’offre ?", "Rien ne se passe. L’offre est sans engagement, et vous êtes libre de la refuser."],
       ["Achetez-vous des diamants de synthèse ?", "Non. Nous achetons uniquement des diamants naturels. Si vous ne savez pas si votre pierre est naturelle, décrivez-la quand même et nos gemmologues vous le diront."],
       ["Achetez-vous des bijoux en argent ?", "Non. Nous achetons des bijoux en or et en platine, pas de pièces en argent ou en cuivre."],
     ],
@@ -423,7 +423,7 @@ export const fr: Dictionary = {
     title: "Calculateur d’estimation de diamant",
     line: "Décrivez votre diamant étape par étape. Un gemmologue examine chaque demande et vous répond avec une estimation : nous n’affichons pas de prix automatiques, car deux pierres aux caractéristiques identiques peuvent avoir des valeurs très différentes.",
     formTitle: "Décrivez votre diamant",
-    submit: "Obtenir mon estimation d’expert",
+    submit: "Continuer vers le paiement (100 $ US)",
     summary: "Votre pierre",
     articleTitle: "Comment les diamants sont estimés",
     cut: "Qualité de taille",
@@ -448,8 +448,12 @@ export const fr: Dictionary = {
     back: "Retour",
     stoneColourHint: "Choisissez la couleur la plus proche de votre pierre, en particulier pour les diamants de couleur fantaisie et les pierres de couleur.",
     clearColour: "Effacer la couleur",
-    submit: "Demander mon estimation",
-    sending: "Envoi…",
+    submit: "Continuer vers le paiement (100 $ US)",
+    sending: "Ouverture du paiement sécurisé…",
+    feeNote: "Frais d’estimation : 100 $ US, payés en ligne de manière sécurisée lorsque vous envoyez votre demande.",
+    paidTitle: "Paiement reçu",
+    paidBody: "Merci. Votre demande d’estimation (référence {ref}) est réglée et entre les mains de nos gemmologues. Nous vous contacterons très bientôt.",
+    cancelled: "Le paiement n’a pas abouti, votre demande n’a donc pas été envoyée. Vous pouvez réessayer : vos informations sont toujours remplies, mais veuillez ajouter à nouveau vos photos.",
     required: "Obligatoire",
     optional: "facultatif",
     itemType: "Que vendez-vous ?",
@@ -526,15 +530,15 @@ export const fr: Dictionary = {
     depth: "Profondeur",
     related: "Pierres similaires",
     sellTitle: "Vous possédez une pierre comme celle-ci ?",
-    sellBody: "Nous achetons des diamants de toute taille. Obtenez une estimation gratuite et sans engagement de nos gemmologues anversois.",
-    sellCta: "Obtenir une estimation gratuite",
+    sellBody: "Nous achetons des diamants de toute taille. Obtenez une estimation d’expert de nos gemmologues anversois.",
+    sellCta: "Obtenir une estimation",
     description: "Description",
   },
   notFound: {
     title: "Cette page est introuvable",
     body: "Le lien est peut-être ancien ou mal saisi. Voici de bons points de départ :",
     home: "Retour à l’accueil",
-    sell: "Obtenir une estimation gratuite",
+    sell: "Obtenir une estimation",
     shop: "Découvrir la collection",
     building: "Cette page est en cours de refonte et sera bientôt de retour.",
   },
@@ -553,10 +557,10 @@ export const fr: Dictionary = {
     quick: "Réponse rapide",
     faq: "Questions fréquentes",
     guides: "Autres guides de vente",
-    formTitle: "Demander une estimation gratuite",
+    formTitle: "Demander une estimation",
     valuationTitle: "Curieux de connaître la valeur de votre diamant ?",
-    valuationBody: "Envoyez quelques photos et détails. Un gemmologue vous répond avec une estimation gratuite et sans engagement.",
-    valuationCta: "Obtenir une estimation gratuite",
+    valuationBody: "Envoyez quelques photos et détails. Un gemmologue vous répond avec une estimation et une offre claire.",
+    valuationCta: "Obtenir une estimation",
     prev: "Page précédente",
     next: "Page suivante",
     page: "Page {n}",
@@ -692,8 +696,8 @@ export const fr: Dictionary = {
     inspection: "Inspection",
     // Two paths
     sellTitle: "Vendre vos bijoux",
-    sellBody: "Commencez par une estimation gratuite et sans engagement.",
-    sellCta: "Obtenir une estimation gratuite",
+    sellBody: "Commencez par une estimation d’expert.",
+    sellCta: "Obtenir une estimation",
     buyTitle: "Découvrir notre collection",
     buyBody: "Découvrez des diamants certifiés et des bijoux de haute joaillerie.",
     buyCta: "Découvrir la collection",

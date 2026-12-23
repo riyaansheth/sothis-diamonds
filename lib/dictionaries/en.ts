@@ -2,7 +2,7 @@ export const en = {
   meta: {
     title: "Diamond Buyer Antwerp: Sell & Buy Diamonds | Sothis",
     description:
-      "Sell your diamonds, coloured stones, watches and jewellery to Antwerp specialists. Free valuation, no commission, fully insured pickup. Shop certified diamonds online.",
+      "Sell your diamonds, coloured stones, watches and jewellery to Antwerp specialists. Expert valuation, no commission, fully insured pickup. Shop certified diamonds online.",
   },
   nav: {
     sell: "Sell your diamond",
@@ -14,7 +14,7 @@ export const en = {
     cart: "Cart",
     sellToUs: "Sell to us",
     sellJewellery: "Sell your jewellery",
-    valuation: "Free valuation",
+    valuation: "Get a valuation",
     buyFromUs: "Buy from us",
     resources: "Guides",
     about: "About",
@@ -37,7 +37,7 @@ export const en = {
     resourceLinks: [
       ["Sell an engagement ring", "/sell-your-engagement-ring/"],
       ["Sell a diamond ring", "/sell-your-diamond-ring/"],
-      ["Free valuation in Belgium", "/free-diamond-valuation-belgium/"],
+      ["Diamond valuation in Belgium", "/free-diamond-valuation-belgium/"],
       ["Valuation calculator", "/diamond-valuation-calculator/"],
       ["Sell your diamond in Belgium", "/sell-your-diamond-belgium/"],
       ["Sell without a certificate", "/sell-diamond-without-certificate/"],
@@ -54,9 +54,9 @@ export const en = {
     ],
     intro:
       "Honest valuations, top market value and fully insured shipping, from the heart of Antwerp’s diamond district.",
-    primary: "Get a free valuation",
+    primary: "Get a valuation",
     secondary: "Explore the collection",
-    promises: ["Free valuation", "No commission", "Fully insured pickup", "Fast payment"],
+    promises: ["Expert valuation", "No commission", "Fully insured pickup", "Fast payment"],
     loupeLink: "View this stone",
   },
   home: {
@@ -69,7 +69,7 @@ export const en = {
     sellInstead: ["Selling instead?", "See how selling works"] as [string, string],
     buy: "Buy",
     sell: "Sell",
-    valuationCta: "Get a free valuation",
+    valuationCta: "Get a valuation",
   },
   // The homepage choice (Diamond | Jewellery), then Buy | Sell inside each: four journey pages.
   journeys: {
@@ -79,7 +79,7 @@ export const en = {
       cta: "Explore diamonds",
       instead: "Looking for jewellery?",
       metaTitle: "Diamonds: Buy or Sell in Antwerp | Sothis Diamonds",
-      description: "Buy certified natural diamonds or sell yours to Antwerp specialists. Free valuation, no commission, insured shipping.",
+      description: "Buy certified natural diamonds or sell yours to Antwerp specialists. Expert valuation, no commission, insured shipping.",
       buy: {
         title: "Buy diamonds",
         body: "Certified natural diamonds from our Antwerp inventory.",
@@ -89,10 +89,10 @@ export const en = {
       },
       sell: {
         title: "Sell your diamond",
-        body: "Diamonds and coloured stones, loose or set. Free valuation, no commission.",
+        body: "Diamonds and coloured stones, loose or set. Expert valuation, no commission.",
         cta: "See how selling works",
         metaTitle: "Sell Your Diamond in Antwerp | Sothis Diamonds",
-        description: "Sell diamonds and coloured stones to Antwerp specialists. Free valuation, no commission, fully insured pickup.",
+        description: "Sell diamonds and coloured stones to Antwerp specialists. Expert valuation, no commission, fully insured pickup.",
       },
     },
     jewellery: {
@@ -101,7 +101,7 @@ export const en = {
       cta: "Explore jewellery",
       instead: "Looking for loose diamonds?",
       metaTitle: "Jewellery: Buy or Sell in Antwerp | Sothis Diamonds",
-      description: "Buy fine jewellery set with natural diamonds and gemstones, or sell your jewellery, watches and antique pieces. Free valuation, no commission.",
+      description: "Buy fine jewellery set with natural diamonds and gemstones, or sell your jewellery, watches and antique pieces. Expert valuation, no commission.",
       buy: {
         title: "Buy jewellery",
         body: "Fine jewellery set with natural diamonds and gemstones, from our Antwerp collection.",
@@ -111,10 +111,10 @@ export const en = {
       },
       sell: {
         title: "Sell your jewellery",
-        body: "Rings, necklaces, watches and antique pieces. Free valuation, no commission.",
+        body: "Rings, necklaces, watches and antique pieces. Expert valuation, no commission.",
         cta: "See how selling works",
         metaTitle: "Sell Your Jewellery & Watches in Antwerp | Sothis Diamonds",
-        description: "Sell rings, necklaces, bracelets, watches and antique jewellery to Antwerp specialists. Free valuation, no commission, fully insured pickup.",
+        description: "Sell rings, necklaces, bracelets, watches and antique jewellery to Antwerp specialists. Expert valuation, no commission, fully insured pickup.",
       },
     },
   },
@@ -288,7 +288,7 @@ export const en = {
     title: "Why Sothis",
     items: [
       ["Certified gemmologists", "Decades of experience behind every valuation."],
-      ["Free, transparent valuations", "You see how we reach our offer."],
+      ["Transparent valuations", "You see how we reach our offer."],
       ["Top market offers", "No middlemen and no commission."],
       ["Insured pickup", "Free, fully insured collection with FedEx, UPS, Malca-Amit, Ferrari Group or Brink’s."],
       ["Fast from start to finish", "Quick valuations and quick payment."],
@@ -315,8 +315,8 @@ export const en = {
     failed: "Something went wrong. Please try again or email us.",
   },
   closing: {
-    title: "Thinking of selling? Get an expert valuation, free and without obligation.",
-    primary: "Get a free valuation",
+    title: "Thinking of selling? Get an expert valuation from our Antwerp gemmologists.",
+    primary: "Get a valuation",
     secondary: "Contact us",
   },
   footer: {
@@ -330,7 +330,7 @@ export const en = {
     rights: "All rights reserved.",
     resourceLinks: [
       ["Valuation calculator", "/diamond-valuation-calculator/"],
-      ["Free valuation in Belgium", "/free-diamond-valuation-belgium/"],
+      ["Diamond valuation in Belgium", "/free-diamond-valuation-belgium/"],
       ["Blog", "/blog/"],
     ],
     companyLinks: [
@@ -364,7 +364,7 @@ export const en = {
     pages: {
       diamond: {
         title: "Sell your diamond",
-        line: "Loose or set, certified or not: a free, expert valuation from Antwerp.",
+        line: "Loose or set, certified or not: an expert valuation from Antwerp.",
         buys: ["Loose diamonds of any size", "Engagement and solitaire rings", "Certified stones (GIA, IGI, HRD)", "Diamonds without a certificate", "Fancy colour diamonds", "Old mine and old European cuts", "Signed jewellery: Van Cleef & Arpels, Cartier, Bulgari"],
       },
       coloured: {
@@ -384,16 +384,16 @@ export const en = {
       },
       other: {
         title: "Sell your jewellery",
-        line: "Rings, necklaces, bracelets, earrings and pearls: a free, expert valuation from Antwerp.",
+        line: "Rings, necklaces, bracelets, earrings and pearls: an expert valuation from Antwerp.",
         buys: ["Rings", "Necklaces and pendants", "Bracelets", "Earrings", "Pearls", "Gold and platinum jewellery"],
       },
       general: {
         title: "Sell to Sothis Diamonds",
-        line: "Diamonds, coloured stones, watches and jewellery: a free, no-obligation valuation.",
+        line: "Diamonds, coloured stones, watches and jewellery: an expert valuation and a clear offer.",
         buys: ["Diamonds", "Coloured stones", "Watches", "Antique and signed jewellery", "Other jewellery"],
       },
     },
-    formTitle: "Get your free valuation",
+    formTitle: "Get your valuation",
     stepsTitle: "How it works",
     buysTitle: "What we buy",
     valuesTitle: "Why Sothis",
@@ -408,11 +408,11 @@ export const en = {
     faqMore: "Anything else? A gemmologist replies personally.",
     faqContact: "Contact us",
     faq: [
-      ["Is the valuation free?", "Yes. Describing your piece and receiving a valuation costs nothing. A gemmologist reviews every request personally, and you're under no obligation to accept the offer we make."],
+      ["How much does a valuation cost?", "US$100, paid securely online when you send your request. A gemmologist reviews every request personally, and you're under no obligation to accept the offer we make."],
       ["How do I send my piece?", "Once you accept an offer, we arrange a free, fully insured pickup with FedEx, UPS, Malca-Amit, Ferrari Group or Brink’s from your door, so your piece is covered the whole way. If you prefer, you can also bring it to us in person in Antwerp."],
       ["When do I get paid?", "As soon as your piece arrives and our experts have inspected it and confirmed it matches the description, payment goes directly to your bank account. There are no commissions or hidden fees: the amount we offer is the amount you receive."],
       ["Do I need a certificate?", "No. A GIA, IGI or HRD report helps us give a more precise offer, but we also buy diamonds and jewellery without one. Our gemmologists assess uncertified stones themselves when your piece arrives."],
-      ["What if I don't accept the offer?", "Nothing happens. The offer is without obligation, and you don't owe us anything."],
+      ["What if I don't accept the offer?", "Nothing happens. The offer is without obligation, and you're free to decline it."],
       ["Do you buy lab-grown diamonds?", "No. We only buy natural diamonds. If you're not sure whether your stone is natural, describe it anyway and our gemmologists will tell you."],
       ["Do you buy silver jewellery?", "No. We buy gold and platinum jewellery, not silver or copper pieces."],
     ],
@@ -421,7 +421,7 @@ export const en = {
     title: "Diamond valuation calculator",
     line: "Describe your diamond step by step. A gemmologist reviews every request and replies with a valuation: we don't show automatic prices, because two stones with the same grades can be worth very different amounts.",
     formTitle: "Describe your diamond",
-    submit: "Get my expert-reviewed valuation",
+    submit: "Continue to payment (US$100)",
     summary: "Your stone",
     articleTitle: "How diamonds are valued",
     cut: "Cut grade",
@@ -446,8 +446,12 @@ export const en = {
     back: "Back",
     stoneColourHint: "Pick the colour closest to your stone, especially for fancy colour diamonds and coloured gems.",
     clearColour: "Clear colour",
-    submit: "Request my valuation",
-    sending: "Sending…",
+    submit: "Continue to payment (US$100)",
+    sending: "Opening secure payment…",
+    feeNote: "Valuation fee: US$100, paid securely online when you send your request.",
+    paidTitle: "Payment received",
+    paidBody: "Thank you. Your valuation request (reference {ref}) is paid and with our gemmologists. We’ll contact you soon.",
+    cancelled: "Payment wasn’t completed, so your request hasn’t been sent. You can try again: your details are still filled in, but please add your photos again.",
     required: "Required",
     optional: "optional",
     itemType: "What are you selling?",
@@ -524,15 +528,15 @@ export const en = {
     depth: "Depth",
     related: "Similar stones",
     sellTitle: "Own a stone like this?",
-    sellBody: "We buy diamonds of every size. Get a free, no-obligation valuation from our Antwerp gemmologists.",
-    sellCta: "Get a free valuation",
+    sellBody: "We buy diamonds of every size. Get an expert valuation from our Antwerp gemmologists.",
+    sellCta: "Get a valuation",
     description: "Description",
   },
   notFound: {
     title: "This page isn’t here",
     body: "The link may be old or mistyped. These are good places to continue:",
     home: "Back to the homepage",
-    sell: "Get a free valuation",
+    sell: "Get a valuation",
     shop: "Explore the collection",
     building: "This page is being rebuilt and will be back shortly.",
   },
@@ -551,10 +555,10 @@ export const en = {
     quick: "Quick answer",
     faq: "Frequently asked questions",
     guides: "More selling guides",
-    formTitle: "Request a free valuation",
+    formTitle: "Request a valuation",
     valuationTitle: "Curious what your diamond is worth?",
-    valuationBody: "Send a few photos and details. A gemmologist replies with a free, no-obligation valuation.",
-    valuationCta: "Get a free valuation",
+    valuationBody: "Send a few photos and details. A gemmologist replies with a valuation and a clear offer.",
+    valuationCta: "Get a valuation",
     prev: "Previous page",
     next: "Next page",
     page: "Page {n}",
@@ -690,8 +694,8 @@ export const en = {
     inspection: "Inspection",
     // Two paths
     sellTitle: "Sell your jewellery",
-    sellBody: "Begin with a free, no-obligation valuation.",
-    sellCta: "Get a free valuation",
+    sellBody: "Begin with an expert valuation.",
+    sellCta: "Get a valuation",
     buyTitle: "Explore our collection",
     buyBody: "Discover certified diamonds and fine jewellery.",
     buyCta: "Explore the collection",

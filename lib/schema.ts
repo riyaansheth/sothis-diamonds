@@ -23,7 +23,7 @@ export function businessGraph(lang: string) {
         url: site.url,
         logo: `${site.url}/brand/logo.webp`,
         image: `${site.url}/brand/og-default.jpg`,
-        description: "Diamond and jewellery buyer and seller in the Antwerp diamond district: free valuations and certified diamonds.",
+        description: "Diamond and jewellery buyer and seller in the Antwerp diamond district: expert valuations and certified diamonds.",
         email: site.email,
         telephone: site.phones,
         vatID: "BE0713898620",

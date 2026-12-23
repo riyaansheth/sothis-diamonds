@@ -4,7 +4,7 @@ export const es: Dictionary = {
   meta: {
     title: "Compra de diamantes en Amberes: venta y compra | Sothis",
     description:
-      "Venda sus diamantes, piedras de color, relojes y joyas a especialistas de Amberes. Valoración gratuita, sin comisiones, recogida totalmente asegurada. Compre diamantes certificados online.",
+      "Venda sus diamantes, piedras de color, relojes y joyas a especialistas de Amberes. Valoración experta, sin comisiones, recogida totalmente asegurada. Compre diamantes certificados online.",
   },
   nav: {
     sell: "Venda su diamante",
@@ -16,7 +16,7 @@ export const es: Dictionary = {
     cart: "Carrito",
     sellToUs: "Véndanos",
     sellJewellery: "Venda sus joyas",
-    valuation: "Valoración gratuita",
+    valuation: "Solicite una valoración",
     buyFromUs: "Cómprenos",
     resources: "Guías",
     about: "Quiénes somos",
@@ -39,7 +39,7 @@ export const es: Dictionary = {
     resourceLinks: [
       ["Vender un anillo de compromiso", "/sell-your-engagement-ring/"],
       ["Vender un anillo de diamantes", "/sell-your-diamond-ring/"],
-      ["Valoración gratuita en Bélgica", "/free-diamond-valuation-belgium/"],
+      ["Valoración de diamantes en Bélgica", "/free-diamond-valuation-belgium/"],
       ["Calculadora de valoración", "/diamond-valuation-calculator/"],
       ["Vender su diamante en Bélgica", "/sell-your-diamond-belgium/"],
       ["Vender sin certificado", "/sell-diamond-without-certificate/"],
@@ -56,9 +56,9 @@ export const es: Dictionary = {
     ],
     intro:
       "Valoraciones honestas, el mejor valor de mercado y envío totalmente asegurado, desde el corazón del barrio de los diamantes de Amberes.",
-    primary: "Solicite una valoración gratuita",
+    primary: "Solicite una valoración",
     secondary: "Descubra la colección",
-    promises: ["Valoración gratuita", "Sin comisiones", "Recogida totalmente asegurada", "Pago rápido"],
+    promises: ["Valoración experta", "Sin comisiones", "Recogida totalmente asegurada", "Pago rápido"],
     loupeLink: "Ver esta piedra",
   },
   home: {
@@ -71,7 +71,7 @@ export const es: Dictionary = {
     sellInstead: ["¿Prefiere vender?", "Cómo funciona la venta"] as [string, string],
     buy: "Comprar",
     sell: "Vender",
-    valuationCta: "Solicite una valoración gratuita",
+    valuationCta: "Solicite una valoración",
   },
   // The homepage choice (Diamond | Jewellery), then Buy | Sell inside each: four journey pages.
   journeys: {
@@ -81,7 +81,7 @@ export const es: Dictionary = {
       cta: "Descubra los diamantes",
       instead: "¿Busca joyas?",
       metaTitle: "Diamantes: compra y venta en Amberes | Sothis Diamonds",
-      description: "Compre diamantes naturales certificados o venda los suyos a especialistas de Amberes. Valoración gratuita, sin comisiones, envío asegurado.",
+      description: "Compre diamantes naturales certificados o venda los suyos a especialistas de Amberes. Valoración experta, sin comisiones, envío asegurado.",
       buy: {
         title: "Comprar diamantes",
         body: "Diamantes naturales certificados de nuestro inventario en Amberes.",
@@ -91,10 +91,10 @@ export const es: Dictionary = {
       },
       sell: {
         title: "Venda su diamante",
-        body: "Diamantes y piedras de color, sueltos o engastados. Valoración gratuita, sin comisiones.",
+        body: "Diamantes y piedras de color, sueltos o engastados. Valoración experta, sin comisiones.",
         cta: "Cómo funciona la venta",
         metaTitle: "Venda su diamante en Amberes | Sothis Diamonds",
-        description: "Venda diamantes y piedras de color a especialistas de Amberes. Valoración gratuita, sin comisiones, recogida totalmente asegurada.",
+        description: "Venda diamantes y piedras de color a especialistas de Amberes. Valoración experta, sin comisiones, recogida totalmente asegurada.",
       },
     },
     jewellery: {
@@ -103,7 +103,7 @@ export const es: Dictionary = {
       cta: "Descubra las joyas",
       instead: "¿Busca diamantes sueltos?",
       metaTitle: "Joyería: compra y venta en Amberes | Sothis Diamonds",
-      description: "Compre alta joyería con diamantes naturales y piedras preciosas, o venda sus joyas, relojes y piezas antiguas. Valoración gratuita, sin comisiones.",
+      description: "Compre alta joyería con diamantes naturales y piedras preciosas, o venda sus joyas, relojes y piezas antiguas. Valoración experta, sin comisiones.",
       buy: {
         title: "Comprar joyas",
         body: "Alta joyería con diamantes naturales y piedras preciosas, de nuestra colección de Amberes.",
@@ -113,10 +113,10 @@ export const es: Dictionary = {
       },
       sell: {
         title: "Venda sus joyas",
-        body: "Anillos, collares, relojes y piezas antiguas. Valoración gratuita, sin comisiones.",
+        body: "Anillos, collares, relojes y piezas antiguas. Valoración experta, sin comisiones.",
         cta: "Cómo funciona la venta",
         metaTitle: "Venda sus joyas y relojes en Amberes | Sothis Diamonds",
-        description: "Venda anillos, collares, pulseras, relojes y joyería antigua a especialistas de Amberes. Valoración gratuita, sin comisiones, recogida totalmente asegurada.",
+        description: "Venda anillos, collares, pulseras, relojes y joyería antigua a especialistas de Amberes. Valoración experta, sin comisiones, recogida totalmente asegurada.",
       },
     },
   },
@@ -290,7 +290,7 @@ export const es: Dictionary = {
     title: "Por qué Sothis",
     items: [
       ["Gemólogos certificados", "Décadas de experiencia detrás de cada valoración."],
-      ["Valoraciones gratuitas y transparentes", "Usted ve cómo llegamos a nuestra oferta."],
+      ["Valoraciones transparentes", "Usted ve cómo llegamos a nuestra oferta."],
       ["Las mejores ofertas del mercado", "Sin intermediarios y sin comisiones."],
       ["Recogida asegurada", "Recogida gratuita y totalmente asegurada con FedEx, UPS, Malca-Amit, Ferrari Group o Brink’s."],
       ["Rapidez de principio a fin", "Valoraciones rápidas y pago rápido."],
@@ -317,8 +317,8 @@ export const es: Dictionary = {
     failed: "Algo ha fallado. Inténtelo de nuevo o escríbanos.",
   },
   closing: {
-    title: "¿Piensa vender? Obtenga una valoración experta, gratuita y sin compromiso.",
-    primary: "Solicite una valoración gratuita",
+    title: "¿Piensa vender? Obtenga una valoración experta de nuestros gemólogos de Amberes.",
+    primary: "Solicite una valoración",
     secondary: "Contáctenos",
   },
   footer: {
@@ -332,7 +332,7 @@ export const es: Dictionary = {
     rights: "Todos los derechos reservados.",
     resourceLinks: [
       ["Calculadora de valoración", "/diamond-valuation-calculator/"],
-      ["Valoración gratuita en Bélgica", "/free-diamond-valuation-belgium/"],
+      ["Valoración de diamantes en Bélgica", "/free-diamond-valuation-belgium/"],
       ["Blog", "/blog/"],
     ],
     companyLinks: [
@@ -366,7 +366,7 @@ export const es: Dictionary = {
     pages: {
       diamond: {
         title: "Venda su diamante",
-        line: "Suelto o engastado, con o sin certificado: una valoración experta y gratuita desde Amberes.",
+        line: "Suelto o engastado, con o sin certificado: una valoración experta desde Amberes.",
         buys: ["Diamantes sueltos de cualquier tamaño", "Anillos de compromiso y solitarios", "Piedras certificadas (GIA, IGI, HRD)", "Diamantes sin certificado", "Diamantes de color fantasía", "Tallas mina antigua y europea antigua", "Joyas de firma: Van Cleef & Arpels, Cartier, Bulgari"],
       },
       coloured: {
@@ -386,16 +386,16 @@ export const es: Dictionary = {
       },
       other: {
         title: "Venda sus joyas",
-        line: "Anillos, collares, pulseras, pendientes y perlas: una valoración experta y gratuita desde Amberes.",
+        line: "Anillos, collares, pulseras, pendientes y perlas: una valoración experta desde Amberes.",
         buys: ["Anillos", "Collares y colgantes", "Pulseras", "Pendientes", "Perlas", "Joyas de oro y platino"],
       },
       general: {
         title: "Venda a Sothis Diamonds",
-        line: "Diamantes, piedras de color, relojes y joyas: una valoración gratuita y sin compromiso.",
+        line: "Diamantes, piedras de color, relojes y joyas: una valoración experta y una oferta clara.",
         buys: ["Diamantes", "Piedras de color", "Relojes", "Joyería antigua y de firma", "Otras joyas"],
       },
     },
-    formTitle: "Solicite su valoración gratuita",
+    formTitle: "Solicite su valoración",
     stepsTitle: "Cómo funciona",
     buysTitle: "Qué compramos",
     valuesTitle: "Por qué Sothis",
@@ -410,11 +410,11 @@ export const es: Dictionary = {
     faqMore: "¿Algo más? Un gemólogo le responde personalmente.",
     faqContact: "Contáctenos",
     faq: [
-      ["¿La valoración es gratuita?", "Sí. Describir su pieza y recibir una valoración no cuesta nada. Un gemólogo revisa personalmente cada solicitud, y usted no tiene ninguna obligación de aceptar la oferta que le hagamos."],
+      ["¿Cuánto cuesta una valoración?", "100 USD, pagados online de forma segura al enviar su solicitud. Un gemólogo revisa personalmente cada solicitud, y usted no tiene ninguna obligación de aceptar la oferta que le hagamos."],
       ["¿Cómo envío mi pieza?", "Una vez que acepte una oferta, organizamos una recogida gratuita y totalmente asegurada en su domicilio con FedEx, UPS, Malca-Amit, Ferrari Group o Brink’s, de modo que su pieza está cubierta durante todo el trayecto. Si lo prefiere, también puede traérnosla en persona a Amberes."],
       ["¿Cuándo cobro?", "En cuanto su pieza llega y nuestros expertos la han inspeccionado y confirmado que coincide con la descripción, el pago se realiza directamente a su cuenta bancaria. No hay comisiones ni costes ocultos: el importe que ofrecemos es el importe que usted recibe."],
       ["¿Necesito un certificado?", "No. Un informe GIA, IGI o HRD nos ayuda a hacer una oferta más precisa, pero también compramos diamantes y joyas sin él. Nuestros gemólogos evalúan ellos mismos las piedras sin certificar cuando llega su pieza."],
-      ["¿Y si no acepto la oferta?", "No pasa nada. La oferta es sin compromiso y no nos debe nada."],
+      ["¿Y si no acepto la oferta?", "No pasa nada. La oferta es sin compromiso y puede rechazarla sin más."],
       ["¿Compran diamantes de laboratorio?", "No. Solo compramos diamantes naturales. Si no está seguro de que su piedra sea natural, descríbala de todos modos y nuestros gemólogos se lo dirán."],
       ["¿Compran joyas de plata?", "No. Compramos joyas de oro y platino, no piezas de plata ni de cobre."],
     ],
@@ -423,7 +423,7 @@ export const es: Dictionary = {
     title: "Calculadora de valoración de diamantes",
     line: "Describa su diamante paso a paso. Un gemólogo revisa cada solicitud y responde con una valoración: no mostramos precios automáticos, porque dos piedras con los mismos grados pueden valer cantidades muy distintas.",
     formTitle: "Describa su diamante",
-    submit: "Obtener mi valoración experta",
+    submit: "Continuar al pago (100 USD)",
     summary: "Su piedra",
     articleTitle: "Cómo se valoran los diamantes",
     cut: "Grado de talla",
@@ -448,8 +448,12 @@ export const es: Dictionary = {
     back: "Atrás",
     stoneColourHint: "Elija el color más parecido al de su piedra, sobre todo en diamantes de color fantasía y gemas de color.",
     clearColour: "Borrar color",
-    submit: "Solicitar mi valoración",
-    sending: "Enviando…",
+    submit: "Continuar al pago (100 USD)",
+    sending: "Abriendo el pago seguro…",
+    feeNote: "Coste de la valoración: 100 USD, pagados online de forma segura al enviar su solicitud.",
+    paidTitle: "Pago recibido",
+    paidBody: "Gracias. Su solicitud de valoración (referencia {ref}) está pagada y en manos de nuestros gemólogos. Nos pondremos en contacto con usted en breve.",
+    cancelled: "El pago no se completó, así que su solicitud no se ha enviado. Puede intentarlo de nuevo: sus datos siguen rellenados, pero vuelva a añadir sus fotos.",
     required: "Obligatorio",
     optional: "opcional",
     itemType: "¿Qué desea vender?",
@@ -526,15 +530,15 @@ export const es: Dictionary = {
     depth: "Profundidad",
     related: "Piedras similares",
     sellTitle: "¿Tiene una piedra como esta?",
-    sellBody: "Compramos diamantes de todos los tamaños. Obtenga una valoración gratuita y sin compromiso de nuestros gemólogos de Amberes.",
-    sellCta: "Solicite una valoración gratuita",
+    sellBody: "Compramos diamantes de todos los tamaños. Obtenga una valoración experta de nuestros gemólogos de Amberes.",
+    sellCta: "Solicite una valoración",
     description: "Descripción",
   },
   notFound: {
     title: "Esta página no existe",
     body: "Puede que el enlace sea antiguo o esté mal escrito. Estos son buenos lugares para continuar:",
     home: "Volver a la página de inicio",
-    sell: "Solicite una valoración gratuita",
+    sell: "Solicite una valoración",
     shop: "Descubra la colección",
     building: "Esta página se está renovando y volverá en breve.",
   },
@@ -553,10 +557,10 @@ export const es: Dictionary = {
     quick: "Respuesta rápida",
     faq: "Preguntas frecuentes",
     guides: "Más guías de venta",
-    formTitle: "Solicite una valoración gratuita",
+    formTitle: "Solicite una valoración",
     valuationTitle: "¿Quiere saber cuánto vale su diamante?",
-    valuationBody: "Envíe unas fotos y algunos datos. Un gemólogo le responderá con una valoración gratuita y sin compromiso.",
-    valuationCta: "Solicite una valoración gratuita",
+    valuationBody: "Envíe unas fotos y algunos datos. Un gemólogo le responderá con una valoración y una oferta clara.",
+    valuationCta: "Solicite una valoración",
     prev: "Página anterior",
     next: "Página siguiente",
     page: "Página {n}",
@@ -692,8 +696,8 @@ export const es: Dictionary = {
     inspection: "Inspección",
     // Two paths
     sellTitle: "Venda sus joyas",
-    sellBody: "Empiece con una valoración gratuita y sin compromiso.",
-    sellCta: "Solicite una valoración gratuita",
+    sellBody: "Empiece con una valoración experta.",
+    sellCta: "Solicite una valoración",
     buyTitle: "Descubra nuestra colección",
     buyBody: "Diamantes certificados y alta joyería.",
     buyCta: "Descubra la colección",

@@ -21,6 +21,8 @@ export type Message = {
   photos: Photo[];
   delivered: boolean;
   read_at: string | null;
+  /** Paid valuations: "pending" until Stripe confirms, then "paid". Null for everything else. */
+  payment: "pending" | "paid" | null;
 };
 
 export const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), ".data");
@@ -57,12 +59,13 @@ function open() {
   // Added later: when an admin first opened the message (null = unread).
   const cols = db.prepare("PRAGMA table_info(messages)").all() as { name: string }[];
   if (!cols.some((c) => c.name === "read_at")) db.exec("ALTER TABLE messages ADD COLUMN read_at TEXT");
+  if (!cols.some((c) => c.name === "payment")) db.exec("ALTER TABLE messages ADD COLUMN payment TEXT");
   return db;
 }
 
 /** Saves a message before it is emailed; returns its id (null if saving failed). `ref` (a Stripe session)
  *  makes a retried webhook update the same row instead of adding a copy. */
-export async function record({ kind, subject, replyTo, fields, photos, ref }: { kind: Kind; subject: string; replyTo: string; fields: Record<string, string>; photos: File[]; ref?: string }) {
+export async function record({ kind, subject, replyTo, fields, photos, ref, payment }: { kind: Kind; subject: string; replyTo: string; fields: Record<string, string>; photos: File[]; ref?: string; payment?: "pending" }) {
   try {
     const d = open();
     if (ref) {
@@ -79,8 +82,8 @@ export async function record({ kind, subject, replyTo, fields, photos, ref }: { 
       saved.push({ name: p.name.slice(0, 200), file, type: p.type || "application/octet-stream", size: p.size });
     }
     const r = d
-      .prepare("INSERT INTO messages (created_at, kind, subject, reply_to, fields, photos, ref) VALUES (?, ?, ?, ?, ?, ?, ?)")
-      .run(new Date().toISOString(), kind, subject, replyTo, JSON.stringify(fields), JSON.stringify(saved), ref ?? null);
+      .prepare("INSERT INTO messages (created_at, kind, subject, reply_to, fields, photos, ref, payment) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+      .run(new Date().toISOString(), kind, subject, replyTo, JSON.stringify(fields), JSON.stringify(saved), ref ?? null, payment ?? null);
     return Number(r.lastInsertRowid);
   } catch (e) {
     console.error(`[inbox] save failed: ${(e as Error).message}`);
@@ -110,6 +113,15 @@ export function message(id: number) {
   return row ? parse(row) : null;
 }
 
+/** Stripe confirmed a valuation fee: marks it paid and adds the payment line to its fields. */
+export function markPaid(id: number, note: string) {
+  const m = message(id);
+  if (!m) return null;
+  const fields = { ...m.fields, payment: note };
+  open().prepare("UPDATE messages SET payment = 'paid', fields = ? WHERE id = ?").run(JSON.stringify(fields), id);
+  return { ...m, fields, payment: "paid" as const };
+}
+
 /** A reply written on the admin page, saved before it is emailed so the text is never lost. */
 export function addReply({ messageId, to, subject, body }: { messageId: number; to: string; subject: string; body: string }) {
   const r = open()
@@ -135,6 +147,9 @@ export function repliesFor(ids: number[]) {
 
 type Row = Omit<Message, "fields" | "photos" | "delivered"> & { fields: string; photos: string; delivered: number };
 const parse = (r: Row): Message => ({ ...r, fields: JSON.parse(r.fields), photos: JSON.parse(r.photos), delivered: r.delivered === 1 });
+
+/** A saved photo's bytes, for emailing a message after it was saved (paid valuations). */
+export const photoPath = (p: Photo) => (p.file.includes("..") ? null : path.join(FILES_DIR, p.file));
 
 /** Newest first; `q` searches subject, sender and every field. */
 export function list({ kind, read, q, page, perPage = 50 }: { kind?: string; read?: boolean; q?: string; page: number; perPage?: number }) {
