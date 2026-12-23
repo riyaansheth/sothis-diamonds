@@ -14,6 +14,7 @@ export async function POST(request: Request) {
   const email = String(form.get("email") ?? "").trim().slice(0, 200);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !form.get("consent")) return NextResponse.json({ error: "Invalid request." }, { status: 422 });
   const delivered = await sendForm({
+    kind: "newsletter",
     subject: "Newsletter sign-up",
     replyTo: email,
     fields: { email, consent: "Agreed to receive emails (website form)", date: new Date().toISOString(), page: request.headers.get("referer") ?? "" },

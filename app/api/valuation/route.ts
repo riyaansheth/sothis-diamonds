@@ -35,6 +35,7 @@ export async function POST(request: Request) {
   const ref = `SD-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 
   const delivered = await sendForm({
+    kind: "valuation",
     subject: `Valuation request ${ref}: ${type}${request_.carat ? ` ${request_.carat} ct` : ""} from ${request_.name}`,
     replyTo: request_.email,
     fields: { reference: ref, type, ...request_ },

@@ -53,6 +53,8 @@ export async function POST(request: Request) {
   const m = s.metadata ?? {};
 
   const delivered = await sendForm({
+    kind: "order",
+    ref: s.id,
     subject: `New order: ${money(s.amount_total, s.currency)}${m.skus ? ` (${m.skus})` : ""}${event.livemode ? "" : " [Stripe test mode]"}`,
     replyTo: s.customer_details?.email ?? s.customer_email ?? "",
     fields: {

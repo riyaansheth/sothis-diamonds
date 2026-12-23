@@ -23,6 +23,7 @@ export async function POST(request: Request) {
 
   const fields = Object.fromEntries(["name", "email", "phone", "contactBy", "lang"].map((k) => [k, str(k)]));
   const delivered = await sendForm({
+    kind: "contact",
     subject: `Website message from ${str("name", 80)}`,
     replyTo: str("email"),
     fields: { ...fields, message: str("message", 4000) },

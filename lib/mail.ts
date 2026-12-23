@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { site } from "./site";
+import { record, markDelivered, type Kind } from "./inbox";
 
 // Form deliveries to the shop inbox, info@sothisdiamonds.com (where the old site sent every form and
 // order), over SMTP. The login is set only on the server (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS;
@@ -19,8 +20,16 @@ const transport = mailConfigured
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
-/** Emails a form to the shop; the visitor's address is the Reply-To. Returns whether it was sent. */
-export async function sendForm({ subject, replyTo, fields, photos }: { subject: string; replyTo: string; fields: Record<string, string>; photos: File[] }) {
+/** Emails a form to the shop; the visitor's address is the Reply-To. Returns whether it was sent.
+ *  Every message is also saved for the admin page first (lib/inbox), even if the email then fails. */
+export async function sendForm({ kind, ref, subject, replyTo, fields, photos }: { kind: Kind; ref?: string; subject: string; replyTo: string; fields: Record<string, string>; photos: File[] }) {
+  const id = await record({ kind, ref, subject, replyTo, fields, photos });
+  const sent = await deliver({ subject, replyTo, fields, photos });
+  markDelivered(id, sent);
+  return sent;
+}
+
+async function deliver({ subject, replyTo, fields, photos }: { subject: string; replyTo: string; fields: Record<string, string>; photos: File[] }) {
   if (!transport) return false;
   const rows = Object.entries(fields).filter(([, v]) => v);
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
