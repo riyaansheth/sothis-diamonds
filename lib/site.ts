@@ -14,9 +14,9 @@ export const site = {
   // Prices are stored in USD (old site's base currency); EUR rate taken from the old currency switcher.
   // ponytail: fixed rate, switch to a live ECB rate before launch.
   eurPerUsd: 0.8665,
-  // Paid when a valuation request is sent (Stripe Checkout, in US dollars; Adaptive Pricing shows it in
-  // the visitor's currency). Set by the client on 2026-12-23; it used to be free.
-  valuationFeeUsd: 100,
+  // Paid when a valuation request is sent (Stripe Checkout, in euros; Adaptive Pricing shows it in the
+  // visitor's currency). Set by the client on 2026-12-23 (was US$100 until 2026-12-24); it used to be free.
+  valuationFeeEur: 99,
 };
 
 export const telHref = (phone: string) => `tel:${phone.replace(/\s/g, "")}`;

@@ -24,12 +24,12 @@ export function GET() {
 
   const body = `# ${site.name}
 
-> Diamond and jewellery buyer and seller at ${site.address.street}, ${site.address.postcode} ${site.address.city}, Belgium, in the Antwerp diamond district. Sothis buys diamonds, coloured stones, watches, antique and designer jewellery (expert valuation for a US$100 fee, no commission) and sells certified diamonds and fine jewellery online.
+> Diamond and jewellery buyer and seller at ${site.address.street}, ${site.address.postcode} ${site.address.city}, Belgium, in the Antwerp diamond district. Sothis buys diamonds, coloured stones, watches, antique and designer jewellery (expert valuation for a €99 fee, no commission) and sells certified diamonds and fine jewellery online.
 
 Key facts:
 - Address: ${site.address.street}, ${site.address.postcode} ${site.address.city}, Belgium
 - Contact: ${site.email}, ${site.phones.join(", ")}
-- Selling to Sothis: valuation by gemmologists (US$100 fee, paid online with the request); clear, no-obligation offer; no commission
+- Selling to Sothis: valuation by gemmologists (€99 fee, paid online with the request); clear, no-obligation offer; no commission
 - Buying from Sothis: ${stones.length} diamonds in stock, ${certified.length} with grading reports (${labs}), plus fine jewellery
 - Natural diamonds only: no lab-grown diamonds or simulants, bought or sold
 - Jewellery metals: 18k gold and platinum; no silver or copper

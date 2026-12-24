@@ -8,7 +8,7 @@ import { checkPhotos } from "@/lib/photos";
 import { limited } from "@/lib/rateLimit";
 
 // Valuation requests from the sell pages and the calculator, validated server-side. A valuation costs
-// site.valuationFeeUsd (US$100): the request is saved (admin page, "awaiting payment") and the visitor is
+// site.valuationFeeEur (€99): the request is saved (admin page, "awaiting payment") and the visitor is
 // sent to Stripe Checkout; the shop is emailed with the photos only once Stripe confirms the payment
 // (app/api/stripe-webhook). Without STRIPE_SECRET_KEY it is emailed straight away, as before.
 
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ref, delivered });
   }
 
-  const id = await record({ ...message, fields: { ...message.fields, payment: `awaiting US$${site.valuationFeeUsd}` }, payment: "pending" });
+  const id = await record({ ...message, fields: { ...message.fields, payment: `awaiting €${site.valuationFeeEur}` }, payment: "pending" });
   if (id == null) return NextResponse.json({ error: "Could not save the request." }, { status: 500 });
 
   // Back to the page the form is on; Stripe's page in the visitor's language.
@@ -71,7 +71,7 @@ export async function POST(request: Request) {
       line_items: [
         {
           quantity: 1,
-          price_data: { currency: "usd", unit_amount: site.valuationFeeUsd * 100, product_data: { name: "Expert valuation", description: `Valuation request ${ref}` } },
+          price_data: { currency: "eur", unit_amount: site.valuationFeeEur * 100, product_data: { name: "Expert valuation", description: `Valuation request ${ref}` } },
         },
       ],
       metadata: meta,
