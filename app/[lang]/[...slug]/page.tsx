@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { pageBySlug, postBySlug, posts, seoForUrl, termBySlug, type Doc } from "@/lib/content";
+import { localizedDoc, pageBySlug, postBySlug, posts, seoForUrl, termBySlug, type Doc } from "@/lib/content";
 import { getDictionary, hasLocale, localePath, type Locale } from "@/lib/i18n";
 import { ProductPage } from "@/components/templates/ProductPage";
 import { AboutPage } from "@/components/templates/AboutPage";
@@ -81,8 +81,14 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[...slug]"
   const found = load(lang, slug);
   if (!found) return {};
   const { route } = found;
-  const seo = seoForUrl(href("en", route)) ?? {};
-  let title = seo.title || `${titleFor(route) ?? ""} | Sothis Diamonds`;
+  // Guides and posts can be translated; a translated doc carries its own title/excerpt/SEO for this language.
+  const translatable =
+    route.kind === "post" ? postBySlug(route.slug)
+    : route.kind === "page" && GUIDES.includes(route.slug) ? pageBySlug(route.slug)
+    : undefined;
+  const trans = translatable && localizedDoc(translatable, found.lang);
+  const seo = { ...(seoForUrl(href("en", route)) ?? {}), ...(trans?.seo ?? {}) };
+  let title = seo.title || `${(trans?.title ?? titleFor(route)) ?? ""} | Sothis Diamonds`;
   let description = seo.description;
   let image: string | undefined;
 
@@ -100,7 +106,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[...slug]"
     }
   }
   if (route.kind === "post" || (route.kind === "page" && GUIDES.includes(route.slug))) {
-    const doc = route.kind === "post" ? postBySlug(route.slug) : pageBySlug(route.slug);
+    const doc = trans ?? (route.kind === "post" ? postBySlug(route.slug) : pageBySlug(route.slug));
     if (doc) {
       description ||= docMeta(doc).description;
       if (doc.featured_image) image = mediaUrl(doc.featured_image);
@@ -185,12 +191,13 @@ export default async function CatchAll({ params }: PageProps<"/[lang]/[...slug]"
     return <BlogPage lang={found.lang} category={name} crumbs={[home, blog, { label: name, href: href(found.lang, route) }]} />;
   }
   if (route.kind === "post") {
-    const doc = postBySlug(route.slug);
-    if (!doc) notFound();
+    const raw = postBySlug(route.slug);
+    if (!raw) notFound();
+    const doc = localizedDoc(raw, found.lang);
     return <ArticlePage doc={doc} lang={found.lang} kind="post" crumbs={[home, blog, { label: doc.title, href: href(found.lang, route) }]} />;
   }
   if (route.kind === "page" && GUIDES.includes(route.slug)) {
-    const doc = pageBySlug(route.slug)!;
+    const doc = localizedDoc(pageBySlug(route.slug)!, found.lang);
     return <ArticlePage doc={doc} lang={found.lang} kind="guide" crumbs={[home, { label: doc.title, href: href(found.lang, route) }]} />;
   }
 

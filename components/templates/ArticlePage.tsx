@@ -5,7 +5,7 @@ import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { PostCard, type PostSummary } from "@/components/PostCard";
 import { ValuationForm } from "@/components/ValuationForm";
 import { parseArticle, readingMinutes, text, type Article } from "@/lib/article";
-import { pageBySlug, posts, type Doc } from "@/lib/content";
+import { localizedDoc, pageBySlug, posts, type Doc } from "@/lib/content";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { mediaUrl } from "@/lib/products";
 import { href, localiseLinks } from "@/lib/routes";
@@ -49,8 +49,9 @@ function relatedPosts(doc: Doc) {
     .map((x) => x.p);
 }
 
-export function postSummary(p: Doc, lang: Locale): PostSummary {
+export function postSummary(post: Doc, lang: Locale): PostSummary {
   const t = getDictionary(lang).blog;
+  const p = localizedDoc(post, lang);
   return {
     slug: p.slug,
     href: href(lang, { kind: "post", slug: p.slug }),
@@ -69,7 +70,7 @@ export function ArticlePage({ doc, lang, crumbs, kind }: { doc: Doc; lang: Local
   const hero = kind === "post" && doc.featured_image ? mediaUrl(doc.featured_image) : a.hero;
 
   const related = kind === "post" ? relatedPosts(doc).map((p) => postSummary(p, lang)) : [];
-  const guides = kind === "guide" ? GUIDES.filter((g) => g !== doc.slug).map((g) => pageBySlug(g)).filter((g): g is Doc => Boolean(g)) : [];
+  const guides = kind === "guide" ? GUIDES.filter((g) => g !== doc.slug).map((g) => pageBySlug(g)).filter((g): g is Doc => Boolean(g)).map((g) => localizedDoc(g, lang)) : [];
 
   const jsonLd = [
     articleSchema({
